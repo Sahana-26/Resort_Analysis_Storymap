@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A STORY OF RESORT AREA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <!-- Mapbox GL JS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- top navbar start -->
+    <nav class="navbar" id="start-nav">
+        <div>
+            <img src="images/logo.png" alt="Boche 1000 acre logo" class="navbar-logo ms-2" />
+        </div>
+        <div class="d-flex m-2">
+            <div style="font-size: 1.4rem; cursor: pointer;">
+                <i class="fas fa-share-alt me-4"></i>
+            </div>
+            <div style="font-size: 1.4rem; cursor: pointer;">
+                <i class="fas fa-ellipsis-h me-2"></i>
+            </div>
+        </div>
+    </nav>
+    <!-- top navbar end -->
+
+    <!-- hero img start -->
+    <div class="hero position-relative">
+  <video
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src="images/intro.mp4" type="video/mp4" />
+    <!-- optional fallback text -->
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+    <!-- hero img end -->
+
+    <div class="photographer">
+        <!-- <h6>Replace with Resort / Author Name</h6> -->
+    </div>
+
+    <!-- sticky menu bar start -->
+    <div class="sticky-top bg-dark d-flex" style="z-index: 1030;">
+        <button class="btn btn-dark me-2" id="scroll-left" aria-label="Scroll navbar left">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <ul class="map-list d-flex flex-row align-items-center justify-content-start">
+            <li><a href="#section-01">Master plan</a></li>
+            <li><a href="#section-02">Average_Wind_Speed_Layout</a></li>
+            <li><a href="#section-03">Contour_Layout</a></li>
+            <li><a href="#section-04">CS_Forest_layout</a></li>
+            <li><a href="#section-05">Fire_Exposure_Index</a></li>
+            <li><a href="#section-06">Fire_Outbreak_Layout</a></li>
+            <li><a href="#section-07">Fire_Risk_Layout</a></li>
+            <li><a href="#section-08">Flood_Drought_Layout</a></li>
+            <li><a href="#section-09">Humidity</a></li>
+            <li><a href="#section-10">Landslide_Layout</a></li>
+            <li><a href="#section-11">LST_layout</a></li>
+            <li><a href="#section-12">LULC</a></li>
+            <li><a href="#section-13">Pool_layout</a></li>
+            <li><a href="#section-14">Precipitation</a></li>
+            <li><a href="#section-15">Road Map</a></li>
+            <li><a href="#section-16">Site_Suitability</a></li>
+            <li><a href="#section-17">Slope</a></li>
+            <li><a href="#section-18">Soil_Depth</a></li>
+            <li><a href="#section-19">Soil_Porosity</a></li>
+            <li><a href="#section-20">Temperature</a></li>
+            <li><a href="#section-21">Total_Carbon_Seq_Layout</a></li>
+            <li><a href="#section-22">TWI</a></li>
+            <li><a href="#section-23">Waayanad Historical Landslide</a></li>
+        </ul>
+        <button class="btn btn-dark ms-2" id="scroll-right" aria-label="Scroll navbar right">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    <!-- sticky menu bar end -->
+
+    <!-- intro / article start -->
+    <article class="w-60">
+        <div>
+            <p>
+                <strong>Resort Storymap (Template):</strong> This version mirrors the forest storymap architecture:
+                a sticky horizontal navbar, sticky maps with a scrolling left panel, and a fixed legend that updates
+                as you scroll through sections.
+            </p>
+        </div>
+        <div>
+            <p>
+                All 23 map sections are rendered from Mapbox <em>tileset_id</em> overlays using a single common style:
+                <code>mapbox://styles/midhunagsrt/cm6kc68v700lm01qxdh3x60t1</code>.
+            </p>
+        </div>
+    </article>
+    <!-- intro / article end -->
+
+
+    <!-- master plan -->
+    <section id="section-01" class="story-section">
+        <div class="story-map-block">
+            <div id="map-01" class="map-container" data-legend="legend-01" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"> MASTER PLAN</h5>
+                        <p class="card-text">
+                           
+The Land Use and Land Cover (LULC) analysis provides a comprehensive understanding of the existing landscape characteristics within the study area. By integrating spatial mapping with area-based statistical assessment, this analysis highlights the distribution of major land-use categories and their corresponding ground-level features. The LULC map, supported by category-wise and feature-wise area statistics, serves as a critical baseline for evaluating environmental sensitivity, development potential, and sustainable land-use planning. This interpretation forms the basis for identifying suitable zones for conservation, infrastructure development, and eco-tourism-oriented activities within the project area.
+
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div id="legend-01" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Land Use and Land Cover (LULC) assessment covers a total extent of 4,146,913.81 sq.m (1,024.72 acres). The landscape is predominantly characterized by plantation land use with limited built-up footprint and moderate forest/survey land, indicating a largely eco-sensitive setting with low-density development potential.
+At the category level, plantation land use is the dominant component. Cardamom (Plantation) occupies 1,977,076.75 sq.m (488.55 acres), accounting for 47.68% of the total area, while Tea (Plantation) covers 1,367,735.29 sq.m (337.97 acres), accounting for 32.98%. Together, plantations occupy 3,344,812.04 sq.m (826.52 acres), forming 80.66% of the total area. This dominance reflects a productive plantation landscape suitable for eco-tourism-linked development models that maintain green cover and minimize land transformation.
+Survey / Forest land accounts for 423,650.86 sq.m (104.69 acres), representing 10.22% of the total area. These zones indicate relatively undisturbed or less-modified land and are important for ecological stability, biodiversity support, slope protection, and microclimate regulation. Such areas are best suited for conservation, nature trails, controlled recreation, and buffer zoning.
+
+            </p>
+        </div>
+    </section>
+    <!-- master plan end -->
+
+
+    <!-- Average_Wind_Speed_Layout -->
+    <section id="section-02" class="story-section">
+        <div class="story-map-block">
+            <div id="map-02" class="map-container" data-legend="legend-02" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">AVERAGE WIND SPEED</h5>
+                        <p class="card-text">
+                            The Average Wind Speed map depicts the spatial variation of mean wind velocity across the Boche 1000 Acre Resort area. The color gradation represents zones ranging from very low wind speed to moderate–high wind speed, highlighting the influence of terrain configuration, elevation differences, vegetation density, and built structures on local wind patterns. Wind speed is an important climatic parameter that affects thermal comfort, ventilation potential, structural design, and outdoor activity planning within the resort.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-02" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                In the western portion of the study area, wind speeds are predominantly low to very low. These zones are likely sheltered by terrain features and dense vegetation, resulting in reduced airflow. Such calm conditions enhance thermal comfort and are well suited for leisure spaces, cottages, and relaxation zones. However, limited wind movement may reduce natural ventilation, requiring thoughtful building orientation and design to maintain indoor comfort.
+The northern region shows a mix of low to moderate wind speed conditions. This indicates partially open terrain where airflow is present but not intense. These areas are generally favorable for light structures and recreational activities, as moderate wind contributes to comfort without causing structural or operational challenges. Architectural designs in this zone can effectively utilize natural ventilation.
+The central part of the resort, including areas around key facilities, is characterized mainly by moderate wind speeds. This reflects relatively open spaces and transitional terrain conditions that allow smoother air circulation. These zones are advantageous for maintaining pleasant microclimatic conditions, reducing humidity-related discomfort, and supporting outdoor communal areas.
+
+            </p>
+        </div>
+    </section>
+    <!-- Average_Wind_Speed_Layout end-->
+
+
+    <!-- Contour_Layout -->
+    <section id="section-03" class="story-section">
+        <div class="story-map-block">
+            <div id="map-03" class="map-container" data-legend="legend-03" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">CONTOURS</h5>
+                        <p class="card-text">
+                            Contour lines are imaginary lines drawn on a map that connect points of equal elevation above mean sea level and are used to represent the shape and relief of the land surface in a two-dimensional form. The spacing of these lines indicates terrain characteristics, where closely spaced contours denote steep slopes, widely spaced contours indicate gentle slopes or relatively flat areas, and closed or irregular patterns represent landforms such as hills, ridges, valleys, and depressions. The contour map of the study area reveals an undulating terrain with localized high and low elevation zones, reflecting natural topographic variability. By interpreting contour patterns, one can understand slope direction, elevation differences, drainage paths, and overall landform structure, making contour maps a fundamental base for slope, hydrological, flood, and landslide analyses, as well as for terrain evaluation, engineering planning, and land-use decision-making.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-03" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The contour map represents the topography of the study area using contour lines, which are continuous lines drawn to connect points of equal elevation above mean sea level, allowing the three-dimensional shape of the terrain to be visualized on a two-dimensional map. These lines are shown because elevation itself cannot be displayed directly on a flat surface, and contouring provides a clear way to depict variations in height, slope, and landform. Major contour lines (index contours) are drawn at larger elevation intervals, are usually darker or thicker, and often labeled with elevation values; they provide a clear reference for overall height and major landform patterns. Minor contour lines (intermediate contours) are thinner and drawn between major contours at smaller elevation intervals, capturing subtle changes in terrain and providing finer detail of slopes and surface undulations. Closely spaced contours indicate steep slopes, while widely spaced contours represent gentle slopes or flatter terrain, and closed contours denote hills or depressions. The effects of these contour values are critical for terrain interpretation, as they help identify ridges, valleys, drainage paths, slope stability, and elevation gradients, forming a fundamental base for slope analysis, hydrological modeling, flood assessment, landslide susceptibility studies, and informed land-use and engineering planning.
+            </p>
+        </div>
+    </section>
+    <!-- Contour_Layout end-->
+
+
+    <!-- CS_Forest_layout -->
+    <section id="section-04" class="story-section">
+        <div class="story-map-block">
+            <div id="map-04" class="map-container" data-legend="legend-04" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">CS Forest</h5>
+                        <p class="card-text">
+                           The Forest Carbon Stock Distribution map represents the spatial variation of forest-linked carbon storage within the Boche 1000 Acre Resort estate boundary by classifying the landscape into Low, Moderate, and High Carbon Stock zones. As indicated by the legend, High Carbon Stock areas are shown in green, Moderate Carbon Stock in a light cream/yellow tone, and Low Carbon Stock in orange, with major places marked separately and the estate boundary outlined for reference.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-04" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                From the spatial pattern, Moderate Carbon Stock (light cream/yellow) dominates most of the estate, suggesting extensive areas of mixed vegetation condition—likely including secondary growth, fragmented canopy, and transitional forest/plantation mosaics that store carbon at a stable but not peak level. The High Carbon Stock (green) patches occur widely as clusters and strips across the estate, indicating zones of denser canopy, healthier vegetation structure, and better biomass retention, which are critical for maintaining overall carbon reserves and ecological stability. Low Carbon Stock (orange) appears as scattered pockets, often aligning with more open or disturbed areas, reflecting reduced canopy density, clearing/edge effects, or degraded vegetation conditions, and therefore lower carbon storage capacity.
+For management and planning, High Carbon Stock zones should be prioritized for strict conservation and minimal disturbance, as they contribute disproportionately to total carbon storage. Moderate zones can support controlled activities, but should be managed with green buffering, enrichment planting, and disturbance limitation to prevent carbon decline. Low Carbon zones are the best candidates for restoration interventions (assisted regeneration, native afforestation, soil/vegetation improvement) to increase sequestration potential and strengthen long-term climate resilience of the estate. 
+            </p>
+        </div>
+    </section>
+    <!-- CS_Forest_layout end-->
+
+
+    <!-- Fire_Exposure_Index -->
+    <section id="section-05" class="story-section">
+        <div class="story-map-block">
+            <div id="map-05" class="map-container" data-legend="legend-05" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">FIRE EXPOSURE INDEX</h5>
+                        <p class="card-text">
+                            A Fire Exposure Index (FEI) map is a thematic map that shows the spatial distribution of potential fire risk within an area by combining multiple factors that influence the likelihood of fire ignition and spread, such as vegetation type and density, terrain (slope and aspect), dryness or moisture conditions, and accessibility. The map does not show actual fires, but rather identifies areas that are more or less exposed to fire hazards under favourable conditions. We create a Fire Exposure Index map to identify very low to very high fire risk zones, support land-use and site planning, guide the placement of infrastructure and facilities, and assist in fire prevention, mitigation, and emergency preparedness. In hilly and forested regions like the study area, this map is especially important for reducing damage to property and ecosystems, improving safety, planning fuel-management measures, and supporting informed decision-making for sustainable development and disaster risk management.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-05" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Fire Exposure Index map represents the spatial variation of potential fire risk across the Boche 1000 Acre Resort area by integrating factors such as vegetation cover, terrain characteristics, and environmental conditions that influence fire ignition and spread. The colour gradient from light green to dark red indicates an increasing level of fire exposure, where light green areas represent very low to low fire risk, typically associated with moist zones, sparse or less flammable vegetation, gentle terrain, or areas with better natural fire resistance and management accessibility. Yellow to light orange tones indicate moderate fire exposure, reflecting transitional areas with seasonal dryness, mixed vegetation, and moderate fuel availability that may support fire spread under favorable conditions. Dark orange to dark red areas represent high to very high fire exposure, commonly linked to dense or dry vegetation, steeper slopes, higher fuel continuity, and reduced moisture, where fires can ignite easily and spread rapidly with greater intensity. The effects of increasing fire exposure values are critical for planning and management, as very low and low risk zones are relatively safer for development and routine activities, moderate risk zones require preventive measures and monitoring, and high to very high risk zones demand strict fire management strategies, fuel reduction, controlled access, and emergency preparedness to minimize potential damage to infrastructure, ecology, and human safety.
+            </p>
+        </div>
+    </section>
+    <!-- Fire_Exposure_Index end -->
+
+
+    <!-- Fire_Outbreak_Layout -->
+    <section id="section-06" class="story-section">
+        <div class="story-map-block">
+            <div id="map-06" class="map-container" data-legend="legend-06" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">FIRE OUTBREAK ESTIMATION </h5>
+                        <p class="card-text">
+                            A Fire Outbreak Estimation Map is a thematic map that predicts the likelihood and potential severity of fire occurrence and spread within an area by integrating factors such as vegetation type and fuel load, terrain characteristics (slope and aspect), moisture conditions, and environmental setting. The map does not show existing fires; instead, it highlights zones where fires are more likely to ignite and develop into outbreaks under favourable conditions. We create a Fire Outbreak Estimation Map to identify low, moderate, and high outbreak-prone areas, support risk-informed land-use and site planning, guide the placement and protection of infrastructure, and assist in fire prevention, mitigation, and emergency response planning. In forested and hilly regions, this map is especially important for reducing fire damage, prioritizing fuel management and monitoring efforts, improving preparedness, and supporting sustainable development and disaster risk reduction strategies.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-06" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Fire Outbreak Estimation map represents the probable intensity and likelihood of fire occurrence and spread across the Boche 1000 Acre Resort area based on terrain conditions, vegetation characteristics, and environmental factors influencing fire behaviour. The colour gradient from light yellow to orange to dark red indicates increasing levels of fire outbreak potential, where light yellow areas represent low outbreak zones with higher moisture availability, less continuous or less flammable vegetation, and relatively safer conditions with minimal fire spread potential. Orange areas indicate moderate outbreak zones, where seasonal dryness, mixed vegetation, and moderate fuel continuity can support fire ignition and limited spread under favourable conditions. Dark red areas represent high outbreak zones, characterized by dense or dry vegetation, higher fuel loads, steeper or complex terrain, and reduced moisture, where fires can ignite easily, spread rapidly, and become difficult to control. The effects of these values are crucial for site planning and risk management, as low outbreak zones are comparatively safe for routine activities and development, moderate outbreak zones require monitoring and preventive measures, and high outbreak zones demand strict fire control strategies, fuel management, controlled access, and emergency preparedness to reduce potential damage to life, infrastructure, and the surrounding environment.
+            </p>
+        </div>
+    </section>
+    <!-- Fire_Outbreak_Layout end -->
+
+
+    <!-- Fire_Risk_Layout -->
+    <section id="section-07" class="story-section">
+        <div class="story-map-block">
+            <div id="map-07" class="map-container" data-legend="legend-07" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">FIRE RISK ASSESSMENT</h5>
+                        <p class="card-text">
+                            A Fire Risk Assessment Map is a thematic map that evaluates and depicts the overall likelihood and potential severity of fire hazards within an area by integrating multiple factors such as fire exposure, fire outbreak potential, vegetation type and fuel load, terrain characteristics, and environmental conditions. The map does not represent active fires; instead, it classifies the landscape into very low, low, moderate, high, and very high fire risk zones, indicating where fires are more likely to occur and cause damage. We create a Fire Risk Assessment Map to support informed land-use and site planning, guide the safe placement and design of infrastructure, prioritize fire prevention and mitigation measures, and enhance emergency preparedness and response planning. In forested and hilly regions, this map is especially important for minimizing risks to life and property, protecting ecological resources, managing fuel loads, and promoting sustainable development through proactive disaster risk management.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-07" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Fire Risk Assessment map represents the overall level of fire hazard and potential impact across the Boche 1000 Acre Resort area by integrating fire exposure, outbreak potential, vegetation characteristics, and terrain conditions. The color gradient from light yellow to dark red indicates an increasing degree of fire risk, where light yellow areas represent very low to low fire risk, typically associated with higher moisture availability, less flammable vegetation, gentler terrain, and comparatively stable conditions. Orange tones indicate moderate fire risk, reflecting areas with seasonal dryness, mixed vegetation, and sufficient fuel continuity that can support fire ignition and limited spread under favorable conditions. Dark red areas represent high to very high fire risk, commonly linked to dense or dry vegetation, higher fuel loads, steeper or complex terrain, and reduced moisture, where fires can ignite easily, spread rapidly, and cause severe damage. The effects of these values are critical for decision-making, as very low and low risk zones are relatively safer for development and routine activities, moderate risk zones require preventive measures and monitoring, and high to very high risk zones demand strict fire management strategies, controlled development, fuel reduction, and strong emergency preparedness to minimize risks to life, property, and the environment.
+            </p>
+        </div>
+    </section>
+    <!-- Fire_Risk_Layout end -->
+
+
+    <!-- Flood_Drought_Layout start -->
+    <section id="section-08" class="story-section">
+        <div class="story-map-block">
+            <div id="map-08" class="map-container" data-legend="legend-08" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">FLOOD AND DROUGHT</h5>
+                        <p class="card-text">
+                            A Flood and Drought Map is a thematic map that identifies and displays areas susceptible to hydrological extremes, namely flooding and drought, based on terrain characteristics, drainage patterns, water accumulation potential, and moisture conditions. The map does not show actual flood or drought events; instead, it highlights zones where excess water accumulation may lead to flooding and areas where limited water availability may result in drought stress. We create a Flood and Drought Map to support sustainable land-use planning, water resource management, and disaster risk reduction, helping planners and decision-makers understand where water-related hazards are most likely to occur. This map is especially important for guiding infrastructure development, designing drainage and water-harvesting systems, prioritizing flood mitigation and drought management measures, protecting ecosystems, and improving preparedness and resilience against climate variability and extreme rainfall or dry conditions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-08" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Flood and Drought map represents the spatial variation of hydrological extremes, showing areas prone to drought conditions as well as zones susceptible to flooding across the study area. The colour scheme from dark black to light blue indicates a transition from drought-dominated risk to flood-dominated risk, where dark black areas represent severe drought or very high drought risk, typically associated with elevated terrain, well-drained soils, low water retention, and limited surface runoff, leading to water scarcity and stress on vegetation and water supply. Brown to light yellow shades indicate moderate to low drought risk or safe/transition zones, reflecting balanced moisture conditions with relatively stable hydrology. Light green areas represent moderate flood risk, often occurring in gently sloping or concave terrains where seasonal water accumulation takes place, while light blue areas indicate severe flood or very high flood risk, commonly found in low-lying zones, valley bottoms, and drainage convergence areas where runoff accumulates rapidly during heavy rainfall. The effects of these values are significant for planning and management: very high drought risk zones require water conservation and drought-resilient land use, low-risk zones are relatively stable for development, and high to very high flood risk zones demand strict drainage planning, flood mitigation measures, controlled construction, and preparedness strategies to reduce damage to infrastructure, ecosystems, and human activities.
+            </p>
+        </div>
+    </section>
+    <!-- Flood_Drought_Layout end -->
+
+
+    <!-- Humidity start -->
+    <section id="section-09" class="story-section">
+        <div class="story-map-block">
+            <div id="map-09" class="map-container" data-legend="legend-09" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">ANNUAL MEAN RELATIVE HUMIDITY</h5>
+                        <p class="card-text">
+                            The Annual Mean Relative Humidity map illustrates the spatial distribution of average atmospheric moisture across the Boche 1000 Acre Resort area. The color gradation represents a transition from very low to very high relative humidity zones, reflecting the influence of topography, vegetation cover, proximity to built-up areas, and local micro-climatic conditions. Relative humidity plays a crucial role in human comfort, building material performance, landscape planning, and long-term climatological assessment of the site.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-09" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                In the western part of the study area, relative humidity levels are predominantly high to very high. These zones are likely associated with dense vegetation cover, relatively undisturbed terrain, and reduced exposure to built-up heat sources. High humidity in this region supports rich vegetation growth and contributes to a cooler microclimate, making it suitable for natural landscapes, eco-tourism features, and open recreational spaces. However, prolonged high humidity may require careful consideration in building material selection to prevent moisture-related deterioration.
+The northern region shows moderate to high relative humidity conditions. This indicates a balanced microclimate with sufficient atmospheric moisture but less saturation compared to the western zones. Such conditions are generally favorable for both vegetation and limited infrastructure development, offering acceptable thermal comfort levels with manageable moisture impacts. Proper ventilation and drainage design can effectively mitigate humidity-related concerns in this area.
+
+            </p>
+        </div>
+    </section>
+    <!-- Humidity end -->
+
+
+    <!-- Landslide_occurance_Layout start -->
+    <section id="section-10" class="story-section">
+        <div class="story-map-block">
+            <div id="map-10" class="map-container" data-legend="legend-10" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">LANDSLIDE ECHO-CHANGE ASSESSMENT<h5>
+                        <p class="card-text">
+                            A Landslide Echo-Change Assessment Map is a thematic map that identifies and evaluates areas of landslide susceptibility by detecting terrain changes and geomorphic responses (echo-changes) caused by factors such as slope instability, surface deformation, moisture variation, and past or incipient landslide activity. The term echo-change refers to subtle changes in terrain behaviour often captured through terrain models, surface roughness, drainage response, and landform modification that indicate zones where the ground has responded to stress or instability. This map does not show active landslides alone; instead, it highlights areas that are stable, moderately unstable, or highly prone to future landslide activity.
+We create a Landslide Echo-Change Assessment Map to understand slope stability conditions, identify high-risk zones, and support hazard-informed planning and mitigation. It is especially important in hilly and landslide-prone regions for guiding land-use decisions, infrastructure placement, slope stabilization measures, drainage planning, and disaster preparedness. By identifying low to very high susceptibility zones, the map helps reduce risks to life and property, supports early warning and monitoring strategies, and promotes sustainable and safe development in terrain-sensitive environments.
+
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-10" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Landslide Echo-Change Assessment Map represents the spatial distribution of landslide susceptibility and terrain response to geomorphic and hydrological changes, derived from factors such as slope, terrain roughness, drainage behavior, moisture accumulation, and evidence of past landslide activity (echo-change zones). The color scheme from dark green to dark brown indicates increasing susceptibility levels, where dark green areas represent low susceptibility, corresponding to gentle slopes, relatively stable terrain, good drainage, and minimal surface disturbance, making them generally safe for development and routine activities. Light green to yellow shades indicate moderate susceptibility, reflecting moderately sloping terrain with seasonal moisture influence and limited instability potential under intense rainfall. Orange to brown tones denote high susceptibility, associated with steeper slopes, higher runoff concentration, and reduced soil or rock stability, while dark brown areas represent very high susceptibility, highlighting zones of severe instability such as steep or concave slopes, saturated or weathered materials, and areas showing echo-change signatures of past or active landslide movements. The effects of these susceptibility values are critical for hazard management and planning, as low-susceptibility zones are suitable for infrastructure development, moderate zones require careful design and drainage control, and high to very high susceptibility zones demand strict land-use regulation, slope stabilization, continuous monitoring, and avoidance where possible to minimize risks to life, property, and the environment.
+            </p>
+        </div>
+    </section>
+    <!-- Landslide_occurance_Layout end -->
+
+
+    <!-- LST_layout start -->
+    <section id="section-11" class="story-section">
+        <div class="story-map-block">
+            <div id="map-11" class="map-container" data-legend="legend-11" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">LAND SURFACE TEMPERATURE</h5>
+                        <p class="card-text">
+                            The Land Surface Temperature (LST) map illustrates the spatial variation of surface heating across the Boche 1000 Acre Resort area. The color gradations represent a transition from very low and low LST zones (blue shades) to high and very high LST zones (orange to red shades). This temperature variation reflects differences in vegetation density, surface material characteristics, moisture availability, terrain exposure, and localized human influence, all of which are important for microclimate-sensitive resort planning and sustainable development. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-11" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                In the western part of the study area, LST is predominantly low to very low, indicating relatively cooler surface conditions. These zones are typically associated with better vegetation cover, higher moisture retention, and reduced surface exposure, which helps limit heat buildup. Such areas are favorable for eco-sensitive development, nature trails, outdoor recreation, and guest zones that benefit from naturally cooler microclimates. 
+The central region shows a largely low LST background with small scattered variations, suggesting generally stable surface conditions with moderate shading and moisture presence. These areas can support development, but planning should still prioritize green buffers, shaded circulation corridors, and climate-responsive building placement to preserve thermal comfort. 
+The eastern and south-eastern portions of the site exhibit high to very high LST patches, indicating localized heat concentration or “hotspot” zones. These warmer surfaces are commonly linked to lower vegetation cover, exposed soil/rock surfaces, drier ground conditions, or higher solar exposure, which can increase thermal stress and reduce outdoor comfort. Such zones may require heat-mitigation measures such as enhanced plantation, soil stabilization, reflective paving, shaded sit-outs, and careful selection of construction materials to reduce heat absorption.
+
+            </p>
+        </div>
+    </section>
+    <!-- LST_layout end -->
+
+
+    <!-- LULC start -->
+    <section id="section-12" class="story-section">
+        <div class="story-map-block">
+            <div id="map-12" class="map-container" data-legend="legend-12" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">LAND USE AND LAND COVER</h5>
+                        <p class="card-text">
+                            The Land Use and Land Cover (LULC) analysis provides a comprehensive understanding of the existing landscape characteristics within the Boche 1000 Acre Resort area. By integrating spatial mapping with area-based statistical assessment, this analysis highlights the distribution of major land-use categories and their corresponding ground-level features. The LULC map, supported by category-wise and detailed feature-wise area statistics, serves as a critical baseline for evaluating environmental sensitivity, development potential, and sustainable land-use planning. This interpretation forms the basis for identifying suitable zones for conservation, infrastructure development, and eco-tourism-oriented activities within the study area.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-12" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Land Use and Land Cover (LULC) assessment of the Boche 1000 Acre Resort area covers a total extent of 4,146,913.81 sq.m (1,024.72 acres). The landscape is predominantly characterized by plantation and natural land covers, with limited built-up and water-related features, indicating a largely eco-sensitive and low-density development environment.
+At a category level, plantation land use forms the dominant component, occupying 80.66% of the total area, comprising Cardamom plantations (47.68% | 488.55 acres) and Tea plantations (32.98% | 337.97 acres). This dominance reflects an economically productive landscape that also supports agro-forestry, eco-tourism, and landscape-integrated resort development.
+Forest and survey land accounts for 10.22% (104.69 acres), representing relatively undisturbed natural zones that contribute to biodiversity conservation, slope stability, and microclimatic regulation. These areas are best suited for conservation-oriented activities, trekking routes, and low-impact recreation.
+Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating minimal existing development. A detailed breakdown of built-up components shows that this category includes buildings, tea factories, parking areas, roads, check dams, water storage structures, public utilities, adventure spots, and bird sanctuary-related infrastructure. Among these, road networks alone account for 25.46 acres (2.48%), supporting accessibility without excessive land transformation.
+
+            </p>
+        </div>
+    </section>
+    <!-- LULC end -->
+
+
+    <!-- Pool_layout start -->
+    <section id="section-13" class="story-section">
+        <div class="story-map-block">
+            <div id="map-13" class="map-container" data-legend="legend-13" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">PROPOSAL FOR POOL CONSTRUCTION</h5>
+                        <p class="card-text">
+                            The layout identifies pool development suitability within the Boche 1000 Acre Resort estate boundary. The green patch represents the final suitability output, indicating the broader zone that meets the selected criteria for pool construction. Within this suitable zone, the two blue polygons represent the final shortlisted pool-suitable locations (recommended candidate footprints) derived after applying the final selection step.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-13" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                Among these two shortlisted options, the site located closer to the bungalow region is the most suitable. This candidate falls within the core of the high-suitability zone (green) and is therefore considered the preferred location for pool planning and design, while the second blue polygon remains an alternate suitable option. The surrounding green suitability area can be treated as a supporting buffer for micro-adjustments in pool siting, access, and auxiliary facility planning, with final confirmation recommended through field verification.
+            </p>
+        </div>
+    </section>
+    <!-- Pool_layout end -->
+
+
+    <!-- Precipitation start -->
+    <section id="section-14" class="story-section">
+        <div class="story-map-block">
+            <div id="map-14" class="map-container" data-legend="legend-14" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">ANNUAL MEAN PRECIPITATION</h5>
+                        <p class="card-text">
+                            The Annual Mean Precipitation map illustrates the spatial distribution of long-term average rainfall across the Boche 1000 Acre Resort area. The variation in precipitation intensity reflects the influence of local topography, elevation, and micro-climatic conditions, which play a critical role in controlling surface runoff, soil moisture availability, drainage behavior, and overall site suitability for development.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-14" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+               The western part of the study area is characterized by low to very low annual precipitation, indicating relatively drier conditions. These zones experience reduced surface runoff and lower soil moisture availability, which may limit natural vegetation growth but also reduce the risk of waterlogging and erosion. Such conditions are generally favorable for development, provided adequate water supply planning is ensured.
+The northern region shows a transition from low to moderate precipitation, suggesting balanced rainfall conditions. These areas receive sufficient rainfall to support vegetation while maintaining manageable drainage characteristics. However, seasonal rainfall concentration may still lead to localized runoff, necessitating controlled drainage measures in developed zones.
+
+            </p>
+        </div>
+    </section>
+    <!-- Precipitation end -->
+
+
+    <!-- Road Map start -->
+    <section id="section-15" class="story-section">
+        <div class="story-map-block">
+            <div id="map-15" class="map-container" data-legend="legend-15" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">ROAD NETWORK</h5>
+                        <p class="card-text">
+                            The Road Network map depicts the spatial distribution and hierarchy of transportation routes across the Boche 1000 Acre Resort area, classified into primary, secondary, and tertiary roads. This classification reflects varying levels of accessibility, connectivity, and usage, which are critical for transportation planning, emergency access, tourism development, and recreational activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-15" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The eastern part of the study area is well-served by a network of primary and secondary roads, indicating good road connectivity and efficient transportation access. These roads provide reliable vehicular movement and facilitate smooth access to major locations within and around the site, making this region highly suitable for resort infrastructure, service facilities, and logistics movement.
+The central and northern regions also contain a combination of primary and secondary roads, forming a well-connected internal transportation network. These corridors support regular traffic flow, ease of movement for visitors and service vehicles, and effective connectivity between different zones of the resort area, enhancing overall accessibility.
+
+            </p>
+        </div>
+    </section>
+    <!-- Road Map end -->
+
+
+    <!-- Site_Suitability start -->
+    <section id="section-16" class="story-section">
+        <div class="story-map-block">
+            <div id="map-16" class="map-container" data-legend="legend-16" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">SITE SUITABILITY</h5>
+                        <p class="card-text">
+                            The Site Suitability map presents an integrated assessment of land suitability for future construction across the Boche 1000 Acre Resort area, derived from the combined influence of terrain, soil depth, soil porosity, drainage characteristics, and other controlling factors. The classification highlights zones of non-suitability, moderate suitability, and favorable suitability, supporting informed planning and development decisions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-16" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The western part of the study area is predominantly classified as non-suitable for construction. This region corresponds to areas with shallow soil depth, low porosity, and potentially unfavorable terrain conditions, which collectively limit structural stability and increase construction constraints. These zones are best preserved for natural buffers, open spaces, ecological conservation, or minimal intervention uses.
+The northern region also exhibits largely non-suitable conditions, with only limited isolated pockets of moderate suitability. The dominance of unsuitable zones indicates restrictive ground conditions, likely influenced by terrain variability and subsurface limitations, making large-scale development inadvisable without significant engineering interventions.
+
+            </p>
+        </div>
+    </section>
+    <!-- Site_Suitability end -->
+
+
+    <!-- Slope start -->
+    <section id="section-17" class="story-section">
+        <div class="story-map-block">
+            <div id="map-17" class="map-container" data-legend="legend-17" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">SLOPE</h5>
+                        <p class="card-text">
+                            A Slope Map is a thematic map that shows the rate of change of elevation across a landscape, indicating how steep or gentle the terrain is at each location, usually derived from a digital elevation model (DEM). It classifies the land surface into categories such as nearly flat, gentle, moderate, steep, and very steep slopes, helping to visualize terrain steepness in a clear and spatial manner. We create a Slope Map to support terrain analysis, land-use planning, and hazard assessment, as slope strongly influences surface runoff, soil erosion, drainage behavior, landslide susceptibility, construction suitability, and infrastructure design. In hilly and mountainous areas, the slope map is essential for identifying stable zones for development, areas requiring slope management and drainage control, and high-risk zones where steep terrain increases the likelihood of erosion and landslides, thereby enabling safer and more sustainable planning and decision-making.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-17" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The slope map represents the spatial variation in terrain steepness across the study area, derived from the digital elevation model, and illustrates how rapidly elevation changes over distance. The colour gradient from light brown to dark brown indicates increasing slope angle, where very light brown shades represent nearly flat terrain, typically associated with valley floors and gentle uplands that are stable, well suited for construction, agriculture, and infrastructure development. Light to medium brown tones indicate gentle to moderate slopes, reflecting undulating terrain where runoff begins to increase and careful land-use planning is required. Darker brown shades represent steep slopes, and the darkest brown areas indicate very steep slopes, commonly found along ridges, escarpments, and dissected hill sides, where erosion potential, surface runoff velocity, and slope instability are high. The effects of these slope values are critical, as nearly flat and gentle slopes are generally safe and suitable for development, moderate slopes require slope management and drainage control, and steep to very steep slopes pose significant constraints due to increased risk of erosion, landslides, construction difficulty, and higher costs, making the slope map an essential base layer for terrain evaluation, hazard assessment, and sustainable land-use planning.
+            </p>
+        </div>
+    </section>
+    <!-- Slope end -->
+
+
+    <!-- Soil_Depth start -->
+    <section id="section-18" class="story-section">
+        <div class="story-map-block">
+            <div id="map-18" class="map-container" data-legend="legend-18" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">SOIL DEPTH</h5>
+                        <p class="card-text">
+                           The Soil Depth map illustrates the spatial variation of soil thickness across the Boche 1000 Acre Resort area, with color gradations representing a transition from very shallow soils to very deep soils. This variation reflects differences in weathering, terrain stability, and subsurface material conditions that directly influence construction suitability and land-use planning.
+
+
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-18" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                In the eastern part of the study area, soils are predominantly very shallow to shallow, indicating limited soil cover over hard strata. These areas are generally associated with exposed or elevated terrain where erosion processes dominate, resulting in low moisture retention and restricted rooting depth. Such conditions may pose constraints for heavy construction and are more suitable for open spaces, landscaping, or low-load infrastructure.
+The northern region is characterized mainly by shallow to moderately deep soils, suggesting moderate weathering and partial soil development. These zones can support limited construction activities; however, foundation design may require careful consideration due to variable soil thickness and reduced bearing capacity in certain locations.
+The southern portion of the site exhibits a mixed soil depth pattern, ranging from shallow to deep soils. This variability indicates transitional terrain conditions where localized deeper soils provide better stability and moisture-holding capacity, while adjacent shallow zones may be more susceptible to erosion and surface runoff. Site-specific investigation is recommended before large-scale development.
+
+            </p>
+        </div>
+    </section>
+    <!-- Soil_Depth end -->
+
+
+    <!-- Soil_Porosity start -->
+    <section id="section-19" class="story-section">
+        <div class="story-map-block">
+            <div id="map-19" class="map-container" data-legend="legend-19" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">SOIL POROSITY</h5>
+                        <p class="card-text">
+                           The Soil Porosity map illustrates the spatial variation of pore space within the soil across the Boche 1000 Acre Resort area, indicating the soil’s capacity to store and transmit water and air. Variations in porosity reflect differences in soil texture, compaction, and subsurface structure, which directly influence drainage behaviour, moisture retention, and construction suitability.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-19" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                In the western part of the study area, soils are dominated by very low to low porosity classes. These zones are typically associated with compacted or coarse subsurface materials, resulting in limited water retention and rapid surface runoff. Such conditions may reduce infiltration and increase erosion potential, making these areas more suitable for open spaces, pathways, and low-intensity development, with appropriate drainage planning.
+The northern region is characterized by low to moderate porosity soils, indicating moderately compact soil conditions with controlled infiltration capacity. These areas can support development; however, localized drainage management may be required to prevent surface water accumulation during high rainfall events.
+The southern portion of the site exhibits a transition from moderate to high porosity, suggesting improved soil structure and greater pore connectivity. These conditions favor better infiltration and moisture availability, making the area suitable for landscaping, vegetation growth, and medium-scale construction, provided soil stability is maintained.
+
+            </p>
+        </div>
+    </section>
+    <!-- Soil_Porosity end -->
+
+
+    <!-- Temperature start -->
+    <section id="section-20" class="story-section">
+        <div class="story-map-block">
+            <div id="map-20" class="map-container" data-legend="legend-20" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">ANNUAL MEAN TEMPERATURE</h5>
+                        <p class="card-text">
+                            The Annual Mean Temperature map explains the spatial variation of long-term average temperature across the Boche 1000 Acre Resort area. Temperature differences within the site are influenced by terrain, elevation, vegetation cover, and micro-climatic conditions, which collectively affect thermal comfort, vegetation suitability, evapotranspiration, and planning considerations for resort development.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-20" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The western part of the study area is characterized by low to very low mean temperatures, indicating relatively cooler conditions. These zones are influenced by higher elevation, better vegetation cover, or enhanced airflow, contributing to a more comfortable microclimate. Such areas are well suited for open recreational spaces, eco-sensitive development, and low-density structures.
+The northern region exhibits moderate to high mean temperatures, reflecting transitional climatic conditions. These areas experience balanced thermal conditions that are generally favourable for construction and outdoor activities, provided adequate shading and ventilation are incorporated into design.
+The southern portion of the site records high to very high mean temperatures, indicating warmer conditions that may increase heat stress, evapotranspiration rates, and water demand. Development in these zones should integrate climate-responsive design measures, such as increased green cover, reflective materials, and passive cooling strategies.
+
+            </p>
+        </div>
+    </section>
+    <!-- Temperature end -->
+
+
+    <!-- Total_Carbon_Seq_Layout start -->
+    <section id="section-21" class="story-section">
+        <div class="story-map-block">
+            <div id="map-21" class="map-container" data-legend="legend-21" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">TOTAL CARBON STOCK DISTRIBUTION</h5>
+                        <p class="card-text">
+                            The Total Carbon Stock Distribution map depicts the spatial pattern of carbon storage across the Boche 1000 Acre Resort estate boundary by classifying the landscape into Low, Moderate, and High Carbon Stock zones. As shown in the legend, Low Carbon Stock areas are symbolized in light blue, Moderate Carbon Stock in light yellow, and High Carbon Stock in orange, with the estate boundary marked separately for reference. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-21" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                Overall, the estate is dominated by Moderate Carbon Stock (light yellow), indicating that a large portion of the site maintains baseline vegetation cover and soil carbon typical of mixed land conditions. Distinct High Carbon Stock (orange) patches occur as clustered pockets across the estate, representing zones of denser biomass and/or better-preserved vegetation structure that contribute disproportionately to total carbon storage. In contrast, Low Carbon Stock (light blue) areas appear as scattered patches and linear features, commonly associated with open/less vegetated surfaces, disturbed zones, or areas influenced by drainage/wet features and land-use openings, which store comparatively less carbon. From a planning and sustainability perspective, high-carbon zones should be prioritized for conservation and minimal disturbance, moderate zones are suitable for controlled development with compensatory green measures, and low-carbon zones offer the best opportunity for restoration/afforestation and carbon enhancement interventions to increase sequestration potential while supporting long-term climate-resilient site management.
+            </p>
+        </div>
+    </section>
+    <!-- Total_Carbon_Seq_Layout end -->
+
+
+    <!-- TWI start -->
+    <section id="section-22" class="story-section">
+        <div class="story-map-block">
+            <div id="map-22" class="map-container" data-legend="legend-22" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Topographic Wetness Index (TWI)</h5>
+                        <p class="card-text">
+                           The Topographic Wetness Index (TWI) is a terrain-based hydrological index that describes the spatial distribution of soil moisture based on topography.
+It quantifies how water accumulates at any location due to upslope contributing area and how fast it drains depending on slope.
+
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-22" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                The Topographic Wetness Index (TWI) map illustrates the spatial variation of potential soil moisture and surface water accumulation across the Boche 1000 Acre Resort area, with shades of blue indicating a progression from low risk to high risk conditions. Light blue areas represent low TWI values and low risk zones, typically found on ridges, hilltops, and steeper slopes where drainage is efficient, soil moisture is low, and the terrain is relatively stable, making these areas more suitable for construction and infrastructure. Moderate blue tones indicate moderate TWI values and moderate risk, where partial water accumulation can occur, leading to seasonal saturation, reduced soil strength, and localized erosion. Dark blue areas represent high to very high TWI values and high risk zones, commonly associated with valleys, concave slopes, and drainage paths where water accumulates persistently, resulting in high soil moisture, poor drainage, increased pore-water pressure, slope instability, and a greater likelihood of erosion, landslides, and waterlogging. Thus, increasing TWI values from light to dark blue reflect a transition from stable, well-drained terrain to hydrologically sensitive and potentially hazardous zones, making the TWI map an important tool for land-use planning and hazard assessment.
+            </p>
+        </div>
+    </section>
+    <!-- TWI end -->
+
+
+    <!-- Wayanad Historical Landslide start -->
+    <section id="section-23" class="story-section">
+        <div class="story-map-block">
+            <div id="map-23" class="map-container" data-legend="legend-23" data-tileset="midhunagsrt.bnq42xt6"></div>
+
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Wayanad Historical Landslide</h5>
+                        <p class="card-text">
+                           The Landslide Occurrence Map presents the spatial distribution of documented landslide events across Wayanad district, highlighting clusters of historical occurrences along with the recent 2024 landslide-affected zone. The mapped landslide points/polygons (tagged with years such as 2018, 2019, 2020, 2021, and 2024) indicate that landslides are not isolated incidents, but recurring hazards concentrated in specific terrain belts—strongly influenced by steep slopes, intense monsoonal rainfall, fragile soil–rock conditions, drainage concentration, and land-cover disturbances. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="legend-23" class="legend hidden">
+                <h6>Legend</h6>
+                <div class="legend-content">Loading…</div>
+            </div>
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+                A prominent observation from the map is the high-density landslide cluster in the southern–southeastern part of Wayanad, where a large contiguous patch is marked as the 2024 landslide origin / affected area. This suggests an active and highly susceptible zone where slope failures can occur at larger scales and potentially trigger cascading impacts such as debris flow, slope toe erosion, and drainage blockage. 
+In addition to the 2024 zone, multiple landslide occurrences from 2018 and 2019 are distributed across the district, with notable concentrations in several interior blocks, indicating that landslide susceptibility is widespread but becomes more intense in certain geomorphic settings. The repeated presence of events across multiple years points to recurring triggering conditions, especially during extreme rainfall periods, and indicates that similar terrain units may continue to experience failures in future monsoons. 
+
+            </p>
+        </div>
+    </section>
+    <!-- Wayanad Historical Landslide end -->
+
+
+    <script src="script.js"></script>
+</body>
+</html>

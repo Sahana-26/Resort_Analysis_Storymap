@@ -1,0 +1,775 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap'); /* Add Oswald font */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Playfair Display", serif;
+    color: white;
+}
+
+
+/* ---- Dark theme base ---- */
+html, body {
+  background: #000;
+  color: #fff;
+}
+
+body {
+  min-height: 100%;
+}
+
+article, .map-contents, .story-section {
+  background: #000;
+}
+
+/* If bootstrap is causing white backgrounds somewhere */
+.bg-white, .bg-light, .text-dark {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+/* ---- Navbar arrow layout ---- */
+/* IMPORTANT: set the parent of arrows + .map-list to position:relative
+   If your navbar wrapper has a class, apply it there.
+   If not, you can apply to the element that contains the arrows + .map-list. */
+.navbar, .map-nav, .nav-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #1b1f23;
+}
+
+/* reserve space so arrows don't cover first/last items */
+.map-list {
+  padding: 0 52px;
+}
+
+/* Arrow buttons */
+#scroll-left, #scroll-right {
+  display: flex;                 /* <-- NOT media-based anymore */
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  border: 0;
+  cursor: pointer;
+  z-index: 1100;
+  background: rgba(0,0,0,1);
+  color: #fff;
+  font-size: 22px;
+}
+
+/* left/right positions */
+#scroll-left  { left: 0; }
+#scroll-right { right: 0; }
+
+/* hidden state controlled by JS */
+.nav-arrow-hidden {
+  display: none !important;
+}
+
+/* disabled styling */
+/* #scroll-left:disabled,
+#scroll-right:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+} */
+
+/* Optional: make section gaps dark too */
+.map-container {
+  background-color: #0b0b0b;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.story-section {
+    scroll-margin-top: 10vh; /* offset for sticky navbar */
+}
+
+/* Legend helpers (optional) */
+.legend-content {
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+}
+
+.legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: #2ecc71;
+}
+
+.legend-meta {
+    opacity: 0.85;
+    font-size: 0.8rem;
+}
+
+
+h1,h2,h3,h4,h5,h6 {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 2px;
+}
+
+.hero {
+  width: 100%;
+  height: 92vh;          /* keep same height as your image */
+  overflow: hidden;      /* crop like object-fit cover */
+  position: relative;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* same as the image behavior */
+  display: block;
+}
+
+
+.hero-title, .hero-subtitle {
+    font-family: 'Oswald', sans-serif; /* Set font to Oswald */
+    color: #f0f0f0; /* Darker shade of grey for more contrast */
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8), -3px -3px 15px rgba(0, 0, 0, 0.8); /* Stronger and more pronounced shadow */
+}
+
+.hero-title {
+    font-size: 4rem; 
+}
+
+.hero-subtitle {
+    font-size: 2rem; 
+}
+
+.navbar-logo{
+  height: 34px;      /* adjust if you want bigger/smaller */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.photographer h6 {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+}
+
+.map-list {
+    margin-bottom: 0;
+}
+
+.map-list li {
+    list-style-type: none;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 0;
+    gap: 1rem;
+}
+
+.map-list li:hover {
+    border-radius: 0.8rem;
+    background-color: var(--bs-primary);
+    color:var(--bs-white);
+}
+
+/* Ensure the map-list is horizontally scrollable */
+.map-list {
+    white-space: nowrap; /* Prevent wrapping of list items */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    display: flex; /* Flex layout for horizontal arrangement */
+    flex-wrap: nowrap; /* No wrapping of items */
+}
+
+/* Hide scrollbar for better visuals on supported browsers */
+.map-list::-webkit-scrollbar {
+    display: none;
+}
+
+.map-list li a {
+    text-decoration: none;    /* Remove underline */
+    color: inherit;           /* Inherit the color from the parent (list item) */
+}
+
+.map-list li a:hover {
+    text-decoration: none;    /* Remove underline on hover */
+    color: inherit;           /* No color change on hover */
+}
+
+article {
+    font-size: large;
+    width: 60%;
+    margin: 0 auto;
+}
+
+article div p{
+    padding: 1.6em 1em;
+}
+
+article div:first-child {
+    border-bottom: 3px solid green;
+}
+
+article div:nth-child(3) {
+    border-left: 3px solid green;
+}
+
+.map-container {
+    width: 100%;
+    height: 90vh;
+    background-color: #0b0b0b;
+    position: sticky;
+    left: 0;
+    top: 8.5vh;
+    z-index: 0;}
+
+.map-sidebar .card {
+    display: flex;
+    flex-direction: column;
+    margin-left: 6rem;
+    margin-top: 24rem;
+    background-color: black;
+    color: white;
+    width: 24rem;
+    padding: 1rem;
+}
+
+/* Keep the 2nd card in the layout, but make it invisible */
+.map-sidebar .card:nth-child(2) {
+  opacity: 0;
+  visibility: hidden;     /* prevents text selection/clicks */
+  pointer-events: none;   /* avoid blocking map interactions */
+}
+
+
+.map-contents {
+    padding: 2rem;
+    font-size: large;
+    width: 60%;
+    margin: 0 auto;
+    text-align: justify;
+    clear: both; /* Clear any floating elements or sticky elements */
+}
+
+.contour-contents p b {
+    font-size: 2rem;
+    color: #93d908;
+}
+
+.first-word {
+    font-size: 3em;
+    float: left;
+    line-height: 1;
+    margin-right: 10px;
+    position: relative;
+    top: -11px; /* Adjust this value to move it further up */
+}    
+
+.styled-paragraph::first-letter {
+    font-size: 3em;
+    float: left;
+    line-height: 1;
+    margin-right: 10px;
+    position: relative;
+    top: -13px;
+}
+
+.legend {
+    position: fixed; /* Fixed at bottom-right */
+    bottom: 6rem;
+    right: 2.5rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    transition: opacity 0.3s ease-in-out;
+    
+}
+
+.karnataka {
+    position:relative;
+}
+
+/* Fancy Legend */
+.fancy-legend {
+    position: absolute;
+    top: 40%;
+    right: 10%;
+    z-index: 20;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fancy-legend div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.legend-line {
+    width: 300px;
+    height: 10px;
+    border-radius: 8px;
+    background: linear-gradient(to right, lightgreen, darkgreen);
+}
+
+.legend-heatmap-line {
+    width: 300px;
+    height: 10px;
+    border-radius: 8px;
+    background: linear-gradient(to right, rgb(255, 255, 0), rgb(253, 53, 186));
+}
+
+.heatmap-legend-con {
+    display: flex;
+    justify-content: space-between;
+}
+
+.hidden {
+    opacity: 0; /* Smooth fade-out */
+    pointer-events: none;
+}
+
+/* contour legned start */
+.legend #con1 {
+    display: inline-block;
+    background-color: #d97b08;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #con2 {
+    display: inline-block;
+    background-color: #dacc07;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #con3 {
+    display: inline-block;
+    background-color: #978b0c;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #con4 {
+    display: inline-block;
+    background-color: #8f6105;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #con5 {
+    display: inline-block;
+    background-color: #5f8316;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+input[type="checkbox"] {
+    margin-right: 2px; /* Adds 2px space between the checkbox and the next element */
+    vertical-align: middle; /* Aligns the checkbox vertically with the text */
+}
+/* contour legned end */
+
+/*legend for political and distribution*/
+.legend #p1, .legend #eda1 {
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    background-color: #93d908;
+} 
+
+.legend #eda2 {
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    background-color:#f0f0f0;
+} 
+/*legend for political and distribution*/
+
+
+/* EV legend start  */
+.legend #ev1 {
+    display: inline-block;
+    background-color: #f91aaf;
+    width: 12px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend #ev2 {
+    display: inline-block;
+    border: 2px solid #29ec13;
+    width: 24px;
+    height: 8px;
+    
+}
+
+.legend #ev3 {
+    display: inline-block;
+    border: 2px solid #FFFFFF;    
+    width: 24px;
+    height: 8px; 
+}
+/* EV legend end  */
+
+/* hexagon map legend start  */
+#hexamap-legend .hl1{
+    display: inline-block;
+    background-color: rgb(1, 152, 189);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+
+#hexamap-legend .hl2{
+    display: inline-block;
+    background-color:  rgb(73, 227, 206);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+
+#hexamap-legend .hl3{
+    display: inline-block;
+    background-color:rgb(216, 254, 181);    ;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+
+#hexamap-legend .hl4{
+    display: inline-block;
+    background-color:  rgb(254, 237, 177);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+
+#hexamap-legend .hl5{
+    display: inline-block;
+    background-color: rgb(254, 173, 84);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+
+#hexamap-legend .hl6{
+    display: inline-block;
+    background-color: rgb(209, 55, 78);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+} 
+/* hexagon map legend end  */
+
+
+/* karnataka legend start */
+#karnataka-legend .kar1 {
+    display: inline-block;
+    background-color: rgb(209, 55, 78);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+#karnataka-legend .kar2 {
+    display: inline-block;
+    background-color: rgb(255, 0, 197);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+#karnataka-legend .kar3 {
+    display: inline-block;
+    background-color: rgb(179, 148, 86);
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* karnataka legend end */
+
+
+/* legend slope start */
+.legend #slope1 {
+    display: inline-block;
+    background-color: #D7C29E;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #slope2 {
+    display: inline-block;
+    background-color: #FFBEEB;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #slope3 {
+    display: inline-block;
+    background-color: #D7C29E;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #slope4 {
+    display: inline-block;
+    background-color: #E60000;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.legend #slope5 {
+    display: inline-block;
+    background-color: black;
+    width: 50px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* legend slope start */
+
+/* --- Alt style toggle control (iOS-like) --- */
+.alt-style-ctrl.mapboxgl-ctrl-group {
+  padding: 6px;
+  background: rgba(0,0,0,0.55);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.alt-style-toggle {
+  position: relative;
+  width: 54px;
+  height: 20px;
+  display: inline-block;
+}
+
+.alt-style-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.alt-style-toggle .slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  background: #8a8a8a;
+  transition: 0.2s ease-in-out;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.18);
+}
+
+.alt-style-toggle .slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 20px;
+  left: 3px;
+  top: 1px;
+  border-radius: 50%;
+  background: #e9eef5;
+  transition: 0.2s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.alt-style-toggle .on-text {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #fff;
+  opacity: 0;
+  transition: 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+.alt-style-toggle input:checked + .slider {
+  background: #10d63a; /* green ON */
+}
+
+.alt-style-toggle input:checked + .slider:before {
+  transform: translateX(34px);
+}
+
+.alt-style-toggle input:checked + .slider .on-text {
+  opacity: 1;
+}
+
+
+/* Layer stack icon button (Mapbox control style) */
+.layerstack-btn{
+  background-image: url("icons/layerstack-duotone.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 32px 30px;
+}
+
+
+/* ON state = darker filled top card look */
+.layerstack-btn.is-on {
+  background-image: url("icons/layerstack-duotone.svg");
+}
+
+/* Optional: give it a subtle highlight ring when ON */
+.mapboxgl-ctrl-group .layerstack-btn.is-on {
+  box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.85);
+}
+
+
+
+
+/* ------------------------------------------------------------------------- */
+/* For tablet screens (width 768px and below) */
+@media (max-width: 768px) {
+    .map-sidebar .card {
+      width: 100vw; /* Occupy full width */
+      margin-top: 26rem;
+      margin-left: 0;
+    }
+
+    .legend{
+        bottom: 0.5rem;
+        right: 0.5rem;
+    }
+
+    .photographer h6 {
+        bottom: 1px;
+        right: 10px;
+    }
+    
+  }
+  
+  /* For mobile screens (width 480px and below) */
+  @media (max-width: 480px) {
+
+    h1,h2,h3,h4,h5,h6 {
+        font-family: 'Oswald', sans-serif;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 3rem; 
+    }
+    
+    .hero-subtitle {
+        font-size: 1.5rem; 
+    }
+
+    article {
+        font-size: medium;
+        width: 92%;
+        margin: 0 auto;
+        text-align: justify;
+    }
+    
+    article div p{
+        padding: 0.5em 1em;
+    }
+
+    .map-sidebar .card {
+      width: 100vw; /* Occupy full width */
+      margin-left: 0;
+      margin-top: 32rem;
+    }
+
+    .legend{
+        bottom: 0.5rem;
+        right: 0.5rem;
+    }
+
+    .map-contents {
+        padding: 1rem;
+        font-size: medium;
+        width: 90%;
+        margin: 0 auto;
+        text-align: justify;
+        clear: both; /* Clear any floating elements or sticky elements */
+        
+    }
+
+    .photographer h6 {
+        bottom: 1px;
+        right: 10px;
+    }
+  }
+
+
+  /* ---------- Custom legend rows (colored box + label) ---------- */
+.legend-title{
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.legend-items{
+  display: grid;
+  gap: 0.4rem;
+}
+
+.legend-item{
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.legend-swatch{
+  width: 14px;
+  height: 14px;
+  border-radius: 3px; /* box shape */
+  border: 1px solid rgba(255,255,255,0.55);
+  flex: 0 0 14px;
+  background: transparent; /* actual color comes from inline style */
+}
+
+.legend-label{
+  font-size: 0.85rem;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.legend-note{
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
