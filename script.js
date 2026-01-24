@@ -1,9 +1,11 @@
 // Resort Storymap - Mapbox implementation (23 sections)
-// Common style for all maps:
+
+// Common style for maps that use tileset overlays:
 const COMMON_MAP_STYLE = 'mapbox://styles/midhunagsrt/cmknkihv1002001sdhxmmgsqh';
 
 // Mapbox token
-mapboxgl.accessToken = 'pk.eyJ1IjoibWlkaHVuYWdzcnQiLCJhIjoiY2xvZDltY29jMDRmeDJqbWxzMjA1bXo0dCJ9.Sl1qAid2pq6viD8pZUMIOw';
+mapboxgl.accessToken =
+  'pk.eyJ1IjoibWlkaHVuYWdzcnQiLCJhIjoiY2xvZDltY29jMDRmeDJqbWxzMjA1bXo0dCJ9.Sl1qAid2pq6viD8pZUMIOw';
 
 // EXTRA overlays from local GeoJSON files (toggle ON/OFF)
 const EXTRA_GEOJSON = {
@@ -13,261 +15,201 @@ const EXTRA_GEOJSON = {
   river: 'data/river.geojson'
 };
 
-const SECTIONS = [
-  { sectionId: "section-01", mapId: "map-01", legendId: "legend-01", title: "Master Plan", tilesetId: "midhunagsrt.93gdauwk" },
-  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average_Wind_Speed_Layout", tilesetId: "midhunagsrt.digo73mr" },
-  { sectionId: "section-03", mapId: "map-03", legendId: "legend-03", title: "Contour_Layout", tilesetId: "midhunagsrt.bnq42xt6" },
-  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "CS_Forest_layout", tilesetId: "midhunagsrt.0j16n4of" },
-  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire_Exposure_Index", tilesetId: "midhunagsrt.5t5plgi7" },
-  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire_Outbreak_Layout", tilesetId: "midhunagsrt.0ulvfqa4" },
-  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire_Risk_Layout", tilesetId: "midhunagsrt.50qi6xo3" },
-  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood_Drought_Layout", tilesetId: "midhunagsrt.35cgh5sg" },
-  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Humidity", tilesetId: "midhunagsrt.97h7mf8t" },
-  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide_Layout", tilesetId: "midhunagsrt.73pn9tr7" },
-  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "LST_layout", tilesetId: "midhunagsrt.au6p1i2a" },
-  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "LULC", tilesetId: "midhunagsrt.93gdauwk" },
-  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Pool_layout", tilesetId: "midhunagsrt.cbstqah7" },
-  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Precipitation", tilesetId: "midhunagsrt.8cdpyrn9" },
-  { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Map", tilesetId: "midhunagsrt.7s6vilpv" },
-  { sectionId: "section-16", mapId: "map-16", legendId: "legend-16", title: "Site_Suitability", tilesetId: "midhunagsrt.bnq42xt6" },
-  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd" },
-  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil_Depth", tilesetId: "midhunagsrt.91dj41ih" },
-  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil_Porosity", tilesetId: "midhunagsrt.aixyrn1p" },
-  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Temperature", tilesetId: "midhunagsrt.47fa35yf" },
-  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total_Carbon_Seq_Layout", tilesetId: "midhunagsrt.bnq42xt6" },
-  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.bnq42xt6" },
-  { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", tilesetId: "midhunagsrt.bnq42xt6" }
+/* --------------------------- CUSTOM LEGENDS DATA --------------------------- */
+/**
+ * Keys must match section.title exactly
+ * If not found, legend will show placeholder.
+ */
+const CUSTOM_LEGENDS = {
+    'Master Plan': [
+    { color: '#e7fb8e', label: 'Tea' },
+    { color: '#37b363', label: 'Cardamom' },
+    { color: '#2a7312', label: 'Survey' },
+    { color: '#e7fb8e', label: 'Tea Factory' },
+    { color: '#eac88b', label: 'Others' },
+    { color: '#e34a52', label: 'Adventure Spot' },
+    { color: '#c8d5b4', label: 'Bird Sanctuary' },
+    // { color: '#bfbaba', label: 'Public Toilet' },
+    // { color: '#737373', label: 'Parking Lot' },
+    // { color: '#b4b1b1', label: 'Parking' },
+    // { color: '#27cece', label: 'Pond' },
+    // { color: '#17d9bf', label: 'Check Dam' },
+    // { color: '#bab5b5', label: 'Water Storage' },
+
+    // ✅ lines in legend
+    { color: '#2e9cea', label: 'River', type: 'line' },
+    { color: '#f1fd1c', label: 'Road', type: 'line' },
+
+    { color: '#bdbbbe', label: 'Building' },
+  ],
+  'Average Wind Speed': [
+    { color: '#f6ffd6', label: 'Low Risk' },
+    { color: '#ffffcc', label: 'Very Low Risk' },
+    { color: '#f2f498', label: 'Moderate Risk' },
+    { color: '#fdff00', label: 'High Risk' },
+    { color: '#e4e800', label: 'Very High Risk' }
+  ],
+  'Forest Carbon Stock Distribution': [
+    { color: '#FFF5B4', label: 'Low Carbon Stock' },
+    { color: '#FF924C', label: 'Moderate Carbon Stock' },
+    { color: '#46B535', label: 'High Carbon Stock' }
+  ],
+  'Fire Exposure Index': [
+    { color: '#9BCC00', label: 'Very Low' },
+    { color: '#6BA300', label: 'Low Risk' },
+    { color: '#FFEBC0', label: 'Moderate' },
+    { color: '#FFA690', label: 'High Risk' },
+    { color: '#A85924', label: 'Very High Risk' }
+  ],
+  'Fire Outbreak Estimation': [
+    { color: '#FEE08A', label: 'Low Outbreak' },
+    { color: '#FC8D58', label: 'Moderate Outbreak' },
+    { color: '#D73027', label: 'High Outbreak' }
+  ],
+  'Fire Risk Assessment': [
+    { color: '#ffffcb', label: 'Very Low Risk' },
+    { color: '#fed976', label: 'Low Risk' },
+    { color: '#fd8d3c', label: 'Moderate Risk' },
+    { color: '#e61a1a', label: 'High Risk' },
+    { color: '#ac002d', label: 'Very High Risk' }
+  ],
+  'Flood and Drought Map': [
+    { color: '#4e4e4e', label: 'Severe Drought' },
+    { color: '#d2be93', label: 'Moderate' },
+    { color: '#ffffbe', label: 'Safe Zone' },
+    { color: '#caffb2', label: 'Moderate Flood' },
+    { color: '#6273cc', label: 'Severe Flood' }
+  ],
+  'Annual Mean Relative Humidity': [
+    { color: '#FF1A00', label: 'Very Low' },
+    { color: '#FFD500', label: 'Low' },
+    { color: '#C6FF9B', label: 'Moderate' },
+    { color: '#5AD7FF', label: 'High' },
+    { color: '#560BFF', label: 'Very High' }
+  ],
+  'Landslide Echo-change Assessment': [
+    { color: '#6E9955', label: 'Low Susceptibility' },
+    { color: '#CCF09B', label: 'Moderate' },
+    { color: '#F5D283', label: 'High' },
+    { color: '#B07F73', label: 'Very High' }
+  ],
+  'Land Surface Temperature': [
+    { color: '#4977B8', label: 'Very Low' },
+    { color: '#93C3E0', label: 'Low' },
+    { color: '#FFFEBF', label: 'Moderate' },
+    { color: '#FD8D53', label: 'High' },
+    { color: '#D6321F', label: 'Very High' }
+  ],
+  'Proposal for Pool Construction': [
+    { color: '#c7e786', label: 'Proposed Suitability Zone' }
+  ],
+  'Annual Mean Precipitation': [
+    { color: '#B5E6FA', label: 'Very Low' },
+    { color: '#60BAF2', label: 'Low' },
+    { color: '#3D97E0', label: 'Moderate' },
+    { color: '#2689DE', label: 'High' },
+    { color: '#0165CD', label: 'Very High' }
+  ],
+  'Site Suitability': [
+    { color: '#000000', label: 'No Suitability' },
+    { color: '#ff0000', label: 'Peripheral Suitability' },
+    { color: '#fad59a', label: 'Favourable Suitability' }
+  ],
+  'Slope': [
+    { color: '#F9F1CA', label: 'Nearly Flat' },
+    { color: '#E8D295', label: 'Gentle Slope' },
+    { color: '#D1A74E', label: 'Moderate Slope' },
+    { color: '#A36A0F', label: 'Steep Slope' },
+    { color: '#000000', label: 'Very Steep Slope' }
+  ],
+  'Soil Depth': [
+    { color: '#f2e7dd', label: 'Very Shallow' },
+    { color: '#F2E7DD', label: 'Shallow Soil' },
+    { color: '#F6D7AE', label: 'Moderate Soil' },
+    { color: '#FBBFAB', label: 'Deep Soil' },
+    { color: '#f58577', label: 'Very Deep Soil' }
+  ],
+  'Soil Porosity': [
+    { color: '#FEF8E8', label: 'Low' },
+    { color: '#FFF2B3', label: 'Moderate' },
+    { color: '#FBD6A2', label: 'High' },
+    { color: '#FDB6AB', label: 'Class 4' }, // placeholder label
+    { color: '#FC8A92', label: 'Class 5' }  // placeholder label
+  ],
+  'Annual Mean Temperature': [
+    { color: '#0066ff', label: 'Very Low' },
+    { color: '#5ad7ff', label: 'Low' },
+    { color: '#b7ffaf', label: 'Moderate' },
+    { color: '#ffd500', label: 'High' },
+    { color: '#ff1a00', label: 'Very High' }
+  ],
+  'Total Carbon Stock Distribution': [
+    { color: '#6397D6', label: 'Low Carbon Stock' },
+    { color: '#FEDB86', label: 'Moderate Carbon Stock' },
+    { color: '#E98D44', label: 'High Carbon Stock' }
+  ],
+  'Topographic Wetness Index (TWI)': [
+    { color: '#a9c6eb', label: 'Low Risk' },
+    { color: '#4eb0ff', label: 'Very Low' },
+    { color: '#2872b8', label: 'Very High' }
+  ]
+};
+
+// placeholder if no legend is provided
+const PLACEHOLDER_LEGEND = [
+  { color: '#888888', label: 'Legend item (add later)' }
 ];
 
-/* ------------------------ CUSTOM LEGENDS (PER SECTION) ------------------------ */
+/* ------------------------------ SECTIONS SETUP ----------------------------- */
 /**
- * If a section doesn't have colors yet, placeholder items are added.
- * Update anytime by editing LEGEND_CONFIG below.
+ * For these 3 sections: use styleUrl instead of tilesetId overlay.
  */
-const LEGEND_CONFIG = {
-  "section-01": {
+const SECTIONS = [
+  {
+    sectionId: "section-01",
+    mapId: "map-01",
+    legendId: "legend-01",
     title: "Master Plan",
-    items: [
-      { label: "Placeholder item 1", color: "#888888" },
-      { label: "Placeholder item 2", color: "#555555" }
-    ]
+    styleUrl: "mapbox://styles/midhunagsrt/cmkmkjeul00h701quennih57e"
   },
+  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr" },
+  { sectionId: "section-03", mapId: "map-03", legendId: "legend-03", title: "Contours", tilesetId: "midhunagsrt.bnq42xt6" },
+  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of" },
+  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7" },
+  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4" },
+  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire Risk Assessment", tilesetId: "midhunagsrt.50qi6xo3" },
+  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood and Drought Map", tilesetId: "midhunagsrt.35cgh5sg" },
+  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t" },
+  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7" },
+  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a" },
+  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", tilesetId: "midhunagsrt.93gdauwk" },
+  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7" },
+  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9" },
+  { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", tilesetId: "midhunagsrt.7s6vilpv" },
 
-  "section-02": {
-    title: "Average Wind Speed",
-    items: [
-      { label: "Low risk", color: "#f6ffd6" },
-      { label: "Very low risk", color: "#ffffcc" },
-      { label: "Moderate risk", color: "#f2f498" },
-      { label: "High risk", color: "#fdff00" },
-      { label: "Very high risk", color: "#e4e800" }
-    ]
-  },
-
-  "section-03": {
-    title: "Contours",
-    items: [
-      { label: "Placeholder item 1", color: "#888888" },
-      { label: "Placeholder item 2", color: "#555555" }
-    ]
-  },
-
-  "section-04": {
-    title: "CS Forest",
-    items: [
-      { label: "Low carbon stock", color: "#FFF5B4" },
-      { label: "Moderate carbon stock", color: "#FF924C" },
-      { label: "High carbon stock", color: "#46B535" }
-    ]
-  },
-
-  "section-05": {
-    title: "Fire Exposure Index",
-    items: [
-      { label: "Very low", color: "#9BCC00" },
-      { label: "Low risk", color: "#6BA300" },
-      { label: "Moderate", color: "#FFEBC0" },
-      { label: "High risk", color: "#FFA690" },
-      { label: "Very high risk", color: "#A85924" }
-    ]
-  },
-
-  "section-06": {
-    title: "Fire Outbreak Estimation",
-    items: [
-      { label: "Low outbreak", color: "#FEE08A" },
-      { label: "Moderate outbreak", color: "#FC8D58" },
-      { label: "High outbreak", color: "#D73027" }
-    ]
-  },
-
-  "section-07": {
-    title: "Fire Risk Assessment",
-    items: [
-      { label: "Very low risk", color: "#ffffcb" },
-      { label: "Low risk", color: "#fed976" },
-      { label: "Moderate risk", color: "#fd8d3c" },
-      { label: "High risk", color: "#e61a1a" },
-      { label: "Very high risk", color: "#ac002d" }
-    ]
-  },
-
-  "section-08": {
-    title: "Flood and Drought",
-    items: [
-      { label: "Severe drought", color: "#4e4e4e" },
-      { label: "Moderate", color: "#d2be93" },
-      { label: "Safe zone", color: "#ffffbe" },
-      { label: "Moderate flood", color: "#caffb2" },
-      { label: "Severe flood", color: "#6273cc" }
-    ]
-  },
-
-  "section-09": {
-    title: "Annual Mean Relative Humidity",
-    items: [
-      { label: "Very low", color: "#FF1A00" },
-      { label: "Low", color: "#FFD500" },
-      { label: "Moderate", color: "#C6FF9B" },
-      { label: "High", color: "#5AD7FF" },
-      { label: "Very high", color: "#560BFF" }
-    ]
-  },
-
-  "section-10": {
-    title: "Landslide Echo-Change Assessment",
-    items: [
-      { label: "Low susceptibility", color: "#6E9955" },
-      { label: "Moderate", color: "#CCF09B" },
-      { label: "High", color: "#F5D283" },
-      { label: "Very high", color: "#B07F73" }
-    ]
-  },
-
-  "section-11": {
-    title: "Land Surface Temperature (LST)",
-    items: [
-      { label: "Very low", color: "#4977B8" },
-      { label: "Low", color: "#93C3E0" },
-      { label: "Moderate", color: "#FFFEBF" },
-      { label: "High", color: "#FD8D53" },
-      { label: "Very high", color: "#D6321F" }
-    ]
-  },
-
-  "section-12": {
-    title: "Land Use and Land Cover (LULC)",
-    items: [
-      { label: "Placeholder item 1", color: "#888888" },
-      { label: "Placeholder item 2", color: "#555555" }
-    ]
-  },
-
-  "section-13": {
-    title: "Pool Construction Proposal",
-    items: [
-      { label: "Proposed suitability zone", color: "#c7e786" }
-    ]
-  },
-
-  "section-14": {
-    title: "Annual Mean Precipitation",
-    items: [
-      { label: "Very low", color: "#B5E6FA" },
-      { label: "Low", color: "#60BAF2" },
-      { label: "Moderate", color: "#3D97E0" },
-      { label: "High", color: "#2689DE" },
-      { label: "Very high", color: "#0165CD" }
-    ]
-  },
-
-  "section-15": {
-    title: "Road Network",
-    items: [
-      { label: "Placeholder item 1", color: "#888888" },
-      { label: "Placeholder item 2", color: "#555555" }
-    ]
-  },
-
-  "section-16": {
+  {
+    sectionId: "section-16",
+    mapId: "map-16",
+    legendId: "legend-16",
     title: "Site Suitability",
-    items: [
-      { label: "No suitability", color: "#000000" },
-      { label: "Peripheral suitability", color: "#ff0000" },
-      { label: "Favourable suitability", color: "#ffff00" }
-    ]
+    styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil" // ✅ replace with YOUR Site_Suitability style
   },
 
-  "section-17": {
-    title: "Slope",
-    items: [
-      { label: "Nearly flat", color: "#F9F1CA" },
-      { label: "Gentle slope", color: "#E8D295" },
-      { label: "Moderate slope", color: "#D1A74E" },
-      { label: "Steep slope", color: "#A36A0F" },
-      { label: "Very steep slope", color: "#000000" }
-    ]
-  },
+  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd" },
+  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih" },
+  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p" },
+  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf" },
+  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.bnq42xt6" },
+  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.bnq42xt6" },
 
-  "section-18": {
-    title: "Soil Depth",
-    items: [
-      { label: "Very shallow", color: "#f2e7dd" },
-      { label: "Shallow soil", color: "#F2E7DD" },
-      { label: "Moderate soil", color: "#F6D7AE" },
-      { label: "Deep soil", color: "#FBBFAB" },
-      { label: "Very deep soil", color: "#f58577" }
-    ]
-  },
-
-  "section-19": {
-    title: "Soil Porosity",
-    items: [
-      { label: "Low", color: "#FEF8E8" },
-      { label: "Moderate", color: "#FFF2B3" },
-      { label: "High", color: "#FBD6A2" },
-      { label: "Placeholder item 4", color: "#FDB6AB" },
-      { label: "Placeholder item 5", color: "#FC8A92" }
-    ]
-  },
-
-  "section-20": {
-    title: "Annual Mean Temperature",
-    items: [
-      { label: "Very low", color: "#0066ff" },
-      { label: "Low", color: "#5ad7ff" },
-      { label: "Moderate", color: "#b7ffaf" },
-      { label: "High", color: "#ffd500" },
-      { label: "Very high", color: "#ff1a00" }
-    ]
-  },
-
-  "section-21": {
-    title: "Total Carbon Stock Distribution",
-    items: [
-      { label: "Low carbon stock", color: "#6397D6" },
-      { label: "Moderate carbon stock", color: "#FEDB86" },
-      { label: "High carbon stock", color: "#E98D44" }
-    ]
-  },
-
-  "section-22": {
-    title: "Topographic Wetness Index (TWI)",
-    items: [
-      { label: "Low risk", color: "#a9c6eb" },
-      { label: "Very low", color: "#4eb0ff" },
-      { label: "Very high", color: "#2872b8" }
-    ]
-  },
-
-  "section-23": {
-    title: "Wayanad Historical Landslide",
-    items: [
-      { label: "Placeholder item 1", color: "#888888" },
-      { label: "Placeholder item 2", color: "#555555" }
-    ]
+  {
+    sectionId: "section-23",
+    mapId: "map-23",
+    legendId: "legend-23",
+    title: "Land Occurance Map",
+    styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r" // ✅ replace with YOUR Wayanad style
   }
-};
+];
 
 /* ---------------------------- NAV BAR SCROLLER ---------------------------- */
 function initNavbarScroller() {
@@ -352,66 +294,69 @@ function tilesetLooksVector(tilejson) {
 }
 
 /* --------------------------------- LEGEND -------------------------------- */
-function renderCustomLegend(legendEl, { title, items = [], note = "" }) {
-  if (!legendEl) return;
-  const contentEl = legendEl.querySelector(".legend-content");
-  if (!contentEl) return;
-
-  const rows = (items || []).map(it => `
-    <div class="legend-item">
-      <span class="legend-swatch" style="background:${safeHtml(it.color)}"></span>
-      <span class="legend-label">${safeHtml(it.label)}</span>
-    </div>
-  `).join("");
-
-  contentEl.innerHTML = `
-    <div class="legend-title">${safeHtml(title || "Legend")}</div>
-    <div class="legend-items">${rows}</div>
-    ${note ? `<div class="legend-note">${safeHtml(note)}</div>` : ""}
-  `;
+function getCustomLegendItems(title) {
+  return CUSTOM_LEGENDS[title] || null;
 }
 
-function updateLegend(legendEl, { sectionId, title, tilesetId, isVector, tilejson, error }) {
+function renderLegendItemsHtml(items) {
+  return (items || []).map(it => {
+    const type = String(it.type || 'box').toLowerCase();
+    const swatchClass =
+      type === 'line' ? 'legend-line-swatch' :
+      type === 'circle' ? 'legend-circle-swatch' :
+      'legend-box-swatch';
+
+    return `
+      <div class="legend-row">
+        <span class="${swatchClass}" style="--legend-color:${safeHtml(it.color)}"></span>
+        <span class="legend-label">${safeHtml(it.label)}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+
+
+function updateLegend(legendEl, opts) {
   if (!legendEl) return;
-
-  // ✅ Prefer custom legends by sectionId
-  const cfg = LEGEND_CONFIG?.[sectionId];
-  if (cfg && Array.isArray(cfg.items) && cfg.items.length) {
-    renderCustomLegend(legendEl, cfg);
-    return;
-  }
-
-  // fallback meta legend if needed
   const contentEl = legendEl.querySelector('.legend-content');
   if (!contentEl) return;
+
+  const { title, tilesetId, isVector, tilejson, error, styleUrl } = opts;
 
   if (error) {
     contentEl.innerHTML = `
       <div class="legend-meta"><strong>${safeHtml(title)}</strong></div>
-      <div class="legend-meta">Tileset: <code>${safeHtml(tilesetId)}</code></div>
       <div class="legend-meta">⚠️ ${safeHtml(error.message || String(error))}</div>
     `;
     return;
   }
 
+  const legendItems = getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
+
+  // Bounds (only if tilejson exists)
   const bounds = tilejson?.bounds;
   const boundsText = Array.isArray(bounds) && bounds.length === 4
     ? `${bounds.map(n => Number(n).toFixed(5)).join(', ')}`
     : null;
 
-  const vectorLayers = Array.isArray(tilejson?.vector_layers)
-    ? tilejson.vector_layers.map(v => v.id).filter(Boolean)
-    : [];
+  // show styleUrl OR tilesetId meta
+  const metaLine = styleUrl
+    ? `<div class="legend-meta">Style: <code>${safeHtml(styleUrl)}</code></div>`
+    : tilesetId
+      ? `<div class="legend-meta">Tileset: <code>${safeHtml(tilesetId)}</code></div>`
+      : '';
+
+  const overlayLine = tilesetId
+    ? `<div class="legend-meta">${isVector ? 'Vector' : 'Raster'} overlay</div>`
+    : '';
 
   contentEl.innerHTML = `
     <div class="legend-meta"><strong>${safeHtml(title)}</strong></div>
-    <div class="legend-meta">Tileset: <code>${safeHtml(tilesetId)}</code></div>
-    <div class="legend-row">
-      <span class="legend-swatch"></span>
-      <span>${isVector ? 'Vector' : 'Raster'} overlay</span>
+    <br>
+    <div class="legend-items">
+      ${renderLegendItemsHtml(legendItems)}
     </div>
-    ${boundsText ? `<div class="legend-meta">Bounds: ${safeHtml(boundsText)}</div>` : ''}
-    ${isVector && vectorLayers.length ? `<div class="legend-meta">Source layers: ${safeHtml(vectorLayers.join(', '))}</div>` : ''}
   `;
 }
 
@@ -420,14 +365,14 @@ function tilesetKeySafe(id) {
   return String(id).replace(/[^a-zA-Z0-9_-]/g, '_');
 }
 
-async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId }) {
+async function addTilesetOverlay(map, { title, tilesetId, legendId }) {
   const legendEl = document.getElementById(legendId);
 
   try {
     const tilejson = await fetchTilejsonCached(tilesetId);
     const isVector = tilesetLooksVector(tilejson);
 
-    updateLegend(legendEl, { sectionId, title, tilesetId, isVector, tilejson });
+    updateLegend(legendEl, { title, tilesetId, isVector, tilejson });
 
     // If EXTRA overlays are ON, insert section overlay BELOW them
     const beforeId = map.__extraBottomLayerId || findFirstSymbolLayerId(map);
@@ -453,7 +398,6 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
 
         const base = `section-${key}-${tilesetKeySafe(srcLayer)}`;
 
-        // polygon fill
         map.addLayer({
           id: `${base}-fill`,
           type: 'fill',
@@ -463,7 +407,6 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
           paint: { 'fill-color': '#2ecc71', 'fill-opacity': 0.12 }
         }, beforeId);
 
-        // polygon outline
         map.addLayer({
           id: `${base}-outline`,
           type: 'line',
@@ -474,7 +417,6 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
           paint: { 'line-color': '#ffffff', 'line-width': 0, 'line-opacity': 1 }
         }, beforeId);
 
-        // lines
         map.addLayer({
           id: `${base}-line`,
           type: 'line',
@@ -485,7 +427,6 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
           paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-opacity': 0.9 }
         }, beforeId);
 
-        // points
         map.addLayer({
           id: `${base}-circle`,
           type: 'circle',
@@ -518,7 +459,6 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
       }, beforeId);
     }
 
-    // fit view
     if (Array.isArray(tilejson.bounds) && tilejson.bounds.length === 4) {
       const [w, s, e, n] = tilejson.bounds;
       map.fitBounds([[w, s], [e, n]], { padding: 40, duration: 0 });
@@ -528,7 +468,7 @@ async function addTilesetOverlay(map, { sectionId, title, tilesetId, legendId })
     }
   } catch (error) {
     console.error(error);
-    updateLegend(legendEl, { sectionId, title, tilesetId, isVector: false, tilejson: null, error });
+    updateLegend(legendEl, { title, tilesetId, isVector: false, tilejson: null, error });
   }
 }
 
@@ -664,6 +604,7 @@ function normName(v) {
   return String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
+// Decide icon + color based on Name
 function classifyPoiByName(nameRaw) {
   const n = normName(nameRaw);
 
@@ -684,9 +625,7 @@ function classifyPoiByName(nameRaw) {
     { test: /factory|tea/, icon: 'factory', color: '#60a5fa', id: 'poi-factory' }
   ];
 
-  for (const r of rules) {
-    if (r.test.test(n)) return r;
-  }
+  for (const r of rules) if (r.test.test(n)) return r;
   return { icon: 'dot', color: '#e5e7eb', id: 'poi-default' };
 }
 
@@ -697,12 +636,17 @@ async function ensurePoiIconsForGeojson(map, poiGeojson) {
     const cls = classifyPoiByName(nm);
     needed.set(cls.id, cls);
   }
-
   needed.set('poi-default', { icon: 'dot', color: '#e5e7eb', id: 'poi-default' });
 
   for (const cls of needed.values()) {
     await addSvgIconToMap(map, cls.id, pinSvg(cls));
   }
+}
+
+function toTitleCase(s) {
+  return String(s ?? '')
+    .toLowerCase()
+    .replace(/\b\w/g, c => c.toUpperCase());
 }
 
 function decoratePoiGeojson(poiGeojson) {
@@ -735,23 +679,18 @@ async function enableExtraGeojsonOverlays(map) {
   {
     const srcId = `extra-${ns}-boundary-src`;
     const gj = await fetchGeojsonCached(EXTRA_GEOJSON.boundary);
-
     map.addSource(srcId, { type: 'geojson', data: gj });
 
     const fillId = `extra-${ns}-boundary-fill`;
     map.addLayer({
-      id: fillId,
-      type: 'fill',
-      source: srcId,
+      id: fillId, type: 'fill', source: srcId,
       paint: { 'fill-color': '#ffffff', 'fill-opacity': 0 }
     }, beforeId);
     trackBottomLayer(fillId);
 
     const outlineId = `extra-${ns}-boundary-outline`;
     map.addLayer({
-      id: outlineId,
-      type: 'line',
-      source: srcId,
+      id: outlineId, type: 'line', source: srcId,
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': '#000000', 'line-width': 4, 'line-opacity': 1 }
     }, beforeId);
@@ -767,9 +706,7 @@ async function enableExtraGeojsonOverlays(map) {
 
     const lineId = `extra-${ns}-road-line`;
     map.addLayer({
-      id: lineId,
-      type: 'line',
-      source: srcId,
+      id: lineId, type: 'line', source: srcId,
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': '#ffffff', 'line-width': 1, 'line-opacity': 0.9 }
     }, beforeId);
@@ -786,9 +723,7 @@ async function enableExtraGeojsonOverlays(map) {
 
     const lineId = `extra-${ns}-river-line`;
     map.addLayer({
-      id: lineId,
-      type: 'line',
-      source: srcId,
+      id: lineId, type: 'line', source: srcId,
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': '#60a5fa', 'line-width': 2, 'line-opacity': 0.95 }
     }, beforeId);
@@ -804,14 +739,11 @@ async function enableExtraGeojsonOverlays(map) {
     const poi = decoratePoiGeojson(raw);
 
     await ensurePoiIconsForGeojson(map, poi);
-
     map.addSource(srcId, { type: 'geojson', data: poi });
 
     const layerId = `extra-${ns}-poi-symbol`;
     map.addLayer({
-      id: layerId,
-      type: 'symbol',
-      source: srcId,
+      id: layerId, type: 'symbol', source: srcId,
       filter: ['==', ['geometry-type'], 'Point'],
       layout: {
         'icon-image': ['get', '_iconId'],
@@ -820,6 +752,7 @@ async function enableExtraGeojsonOverlays(map) {
         'icon-ignore-placement': true,
 
         'text-field': ['get', '_label'],
+        // labels show only after zoom 14:
         'text-size': [
           'interpolate', ['linear'], ['zoom'],
           0, 0,
@@ -861,7 +794,7 @@ function disableExtraGeojsonOverlays(map) {
   map.__extraBottomLayerId = null;
 }
 
-/* -------------------------- TOGGLE CONTROL (ON/OFF) ------------------------ */
+/* -------------------------- LAYER STACK CONTROL --------------------------- */
 class ExtraToggleControl {
   onAdd(map) {
     this._map = map;
@@ -897,7 +830,6 @@ class ExtraToggleControl {
     });
 
     this._container = container;
-    this._button = btn;
     return container;
   }
 
@@ -928,7 +860,7 @@ function saveCamera(sectionId, map) {
       bearing: map.getBearing(),
       pitch: map.getPitch()
     });
-  } catch (_) { }
+  } catch (_) {}
 }
 
 function destroyMapForIndex(idx) {
@@ -938,7 +870,7 @@ function destroyMapForIndex(idx) {
   if (!map) return;
 
   saveCamera(s.sectionId, map);
-  try { map.remove(); } catch (_) { }
+  try { map.remove(); } catch (_) {}
 
   mapsBySectionId.delete(s.sectionId);
   mapObjBySectionId.delete(s.sectionId);
@@ -963,7 +895,8 @@ async function ensureMapForIndex(idx) {
   const p = new Promise((resolve) => {
     const map = new mapboxgl.Map({
       container: s.mapId,
-      style: COMMON_MAP_STYLE,
+      // ✅ style per section if provided, else common base style
+      style: s.styleUrl || COMMON_MAP_STYLE,
       center: cam?.center || [76.12345, 11.5305],
       zoom: cam?.zoom ?? 13,
       bearing: cam?.bearing ?? 0,
@@ -975,12 +908,20 @@ async function ensureMapForIndex(idx) {
     map.on('moveend', () => saveCamera(s.sectionId, map));
 
     map.on('load', async () => {
-      await addTilesetOverlay(map, {
-        sectionId: s.sectionId,
-        title: s.title,
-        tilesetId: s.tilesetId,
-        legendId: s.legendId
-      });
+      // ✅ If this section uses a styleUrl, do NOT add tileset overlay.
+      if (s.styleUrl) {
+        const legendEl = document.getElementById(s.legendId);
+        updateLegend(legendEl, {
+          title: s.title,
+          styleUrl: s.styleUrl,
+          tilesetId: null,
+          isVector: false,
+          tilejson: null
+        });
+      } else {
+        await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
+      }
+
       mapsBySectionId.set(s.sectionId, map);
       resolve(map);
     });
@@ -1051,12 +992,6 @@ function initLegendObserver() {
     const el = document.getElementById(s.mapId);
     if (el) observer.observe(el);
   }
-}
-
-function toTitleCase(s) {
-  return String(s ?? '')
-    .toLowerCase()
-    .replace(/\b\w/g, c => c.toUpperCase());
 }
 
 /* --------------------------------- START ---------------------------------- */

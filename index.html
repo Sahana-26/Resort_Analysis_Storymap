@@ -17,14 +17,15 @@
 </head>
 <body>
     <!-- top navbar start -->
+
     <nav class="navbar" id="start-nav">
         <div>
             <img src="images/logo.png" alt="Boche 1000 acre logo" class="navbar-logo ms-2" />
         </div>
         <div class="d-flex m-2">
-            <div style="font-size: 1.4rem; cursor: pointer;">
+            <!-- <div style="font-size: 1.4rem; cursor: pointer;">
                 <i class="fas fa-share-alt me-4"></i>
-            </div>
+            </div> -->
             <div style="font-size: 1.4rem; cursor: pointer;">
                 <i class="fas fa-ellipsis-h me-2"></i>
             </div>
@@ -61,28 +62,28 @@
         </button>
         <ul class="map-list d-flex flex-row align-items-center justify-content-start">
             <li><a href="#section-01">Master plan</a></li>
-            <li><a href="#section-02">Average_Wind_Speed_Layout</a></li>
-            <li><a href="#section-03">Contour_Layout</a></li>
-            <li><a href="#section-04">CS_Forest_layout</a></li>
-            <li><a href="#section-05">Fire_Exposure_Index</a></li>
-            <li><a href="#section-06">Fire_Outbreak_Layout</a></li>
-            <li><a href="#section-07">Fire_Risk_Layout</a></li>
-            <li><a href="#section-08">Flood_Drought_Layout</a></li>
-            <li><a href="#section-09">Humidity</a></li>
-            <li><a href="#section-10">Landslide_Layout</a></li>
-            <li><a href="#section-11">LST_layout</a></li>
-            <li><a href="#section-12">LULC</a></li>
-            <li><a href="#section-13">Pool_layout</a></li>
-            <li><a href="#section-14">Precipitation</a></li>
-            <li><a href="#section-15">Road Map</a></li>
-            <li><a href="#section-16">Site_Suitability</a></li>
+            <li><a href="#section-02">Average Wind Speed</a></li>
+            <li><a href="#section-03">Contours</a></li>
+            <li><a href="#section-04">Forest Carbon Stock Distribution</a></li>
+            <li><a href="#section-05">Fire Exposure Index</a></li>
+            <li><a href="#section-06">Fire Outbreak Estimation</a></li>
+            <li><a href="#section-07">Fire Risk Assessment</a></li>
+            <li><a href="#section-08">Flood and Drought Map</a></li>
+            <li><a href="#section-09">Annual Mean Relative Humidity</a></li>
+            <li><a href="#section-10">Landslide Echo-change Assessment</a></li>
+            <li><a href="#section-11">Land Surface Temperature</a></li>
+            <li><a href="#section-12">Land Use and Land Cover</a></li>
+            <li><a href="#section-13">Proposal for Pool Construction</a></li>
+            <li><a href="#section-14">Annual Mean Precipitation</a></li>
+            <li><a href="#section-15">Road Networks</a></li>
+            <li><a href="#section-16">Site Suitability</a></li>
             <li><a href="#section-17">Slope</a></li>
-            <li><a href="#section-18">Soil_Depth</a></li>
-            <li><a href="#section-19">Soil_Porosity</a></li>
-            <li><a href="#section-20">Temperature</a></li>
-            <li><a href="#section-21">Total_Carbon_Seq_Layout</a></li>
-            <li><a href="#section-22">TWI</a></li>
-            <li><a href="#section-23">Waayanad Historical Landslide</a></li>
+            <li><a href="#section-18">Soil Depth</a></li>
+            <li><a href="#section-19">Soil Porosity</a></li>
+            <li><a href="#section-20">Annual Mean Temperature</a></li>
+            <li><a href="#section-21">Total Carbon Stock Distribution</a></li>
+            <li><a href="#section-22">Topographic Wetness Index (TWI)</a></li>
+            <li><a href="#section-23">Land Occurance Map</a></li>
         </ul>
         <button class="btn btn-dark ms-2" id="scroll-right" aria-label="Scroll navbar right">
             <i class="fas fa-chevron-right"></i>
@@ -94,16 +95,15 @@
     <article class="w-60">
         <div>
             <p>
-                <strong>Resort Storymap (Template):</strong> This version mirrors the forest storymap architecture:
-                a sticky horizontal navbar, sticky maps with a scrolling left panel, and a fixed legend that updates
-                as you scroll through sections.
+                Boche 1000 Acre Resort Storymap presents a spatial narrative of the estate using thematic maps derived from terrain, climate, soil, hydrology, and environmental risk indicators. The atlas-style sections interpret key baseline conditions such as land use/land cover, contours, slope, soil depth and porosity, and land surface temperature to explain how the landscape functions. Climate layers including annual mean temperature, precipitation, humidity, and wind patterns highlight microclimatic variation that directly influences outdoor comfort, vegetation health, and design response. Hazard-focused themes—flood and drought, landslide susceptibility, fire exposure, outbreak estimation, and overall fire risk—identify sensitive zones where development must be controlled or supported with mitigation measures. Carbon stock maps (forest carbon and total carbon) emphasize areas that contribute strongly to ecological value and climate resilience, guiding conservation priorities. The Topographic Wetness Index (TWI) further reveals drainage-sensitive corridors where water accumulates and stability may be reduced. Together, these layers support evidence-based site planning by indicating where construction is suitable, where restoration is needed, and where natural systems should be protected. This storymap is intended to assist designers, planners, and stakeholders in making sustainable, risk-aware decisions while maintaining the estate’s environmental character.
+
             </p>
         </div>
         <div>
-            <p>
+            <!-- <p>
                 All 23 map sections are rendered from Mapbox <em>tileset_id</em> overlays using a single common style:
                 <code>mapbox://styles/midhunagsrt/cm6kc68v700lm01qxdh3x60t1</code>.
-            </p>
+            </p> -->
         </div>
     </article>
     <!-- intro / article end -->
@@ -139,7 +139,7 @@ The Land Use and Land Cover (LULC) analysis provides a comprehensive understandi
             </div>
 
             <div id="legend-01" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -182,7 +182,7 @@ Survey / Forest land accounts for 423,650.86 sq.m (104.69 acres), representing 1
             </div>
 
             <div id="legend-02" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -209,7 +209,7 @@ The central part of the resort, including areas around key facilities, is charac
                     <div class="card-body">
                         <h5 class="card-title">CONTOURS</h5>
                         <p class="card-text">
-                            Contour lines are imaginary lines drawn on a map that connect points of equal elevation above mean sea level and are used to represent the shape and relief of the land surface in a two-dimensional form. The spacing of these lines indicates terrain characteristics, where closely spaced contours denote steep slopes, widely spaced contours indicate gentle slopes or relatively flat areas, and closed or irregular patterns represent landforms such as hills, ridges, valleys, and depressions. The contour map of the study area reveals an undulating terrain with localized high and low elevation zones, reflecting natural topographic variability. By interpreting contour patterns, one can understand slope direction, elevation differences, drainage paths, and overall landform structure, making contour maps a fundamental base for slope, hydrological, flood, and landslide analyses, as well as for terrain evaluation, engineering planning, and land-use decision-making.
+                            Contour lines are imaginary lines drawn on a map that connect points of equal elevation above mean sea level and are used to represent the shape and relief of the land surface in a two-dimensional form. <br> The spacing of these lines indicates terrain characteristics, where closely spaced contours denote steep slopes, widely spaced contours indicate gentle slopes or relatively flat areas, and closed or irregular patterns represent landforms such as hills, ridges, valleys, and depressions. The contour map of the study area reveals an undulating terrain with localized high and low elevation zones, reflecting natural topographic variability. By interpreting contour patterns, one can understand slope direction, elevation differences, drainage paths, and overall landform structure, making contour maps a fundamental base for slope, hydrological, flood, and landslide analyses, as well as for terrain evaluation, engineering planning, and land-use decision-making.
                         </p>
                     </div>
                 </div>
@@ -224,7 +224,7 @@ The central part of the resort, including areas around key facilities, is charac
             </div>
 
             <div id="legend-03" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -246,7 +246,7 @@ The central part of the resort, including areas around key facilities, is charac
             <div class="map-sidebar">
                 <div class="card">
                     <div class="card-body">
-                        <h5 class="card-title">CS Forest</h5>
+                        <h5 class="card-title">FOREST CARBON STOCK DISTRIBUTION</h5>
                         <p class="card-text">
                            The Forest Carbon Stock Distribution map represents the spatial variation of forest-linked carbon storage within the Boche 1000 Acre Resort estate boundary by classifying the landscape into Low, Moderate, and High Carbon Stock zones. As indicated by the legend, High Carbon Stock areas are shown in green, Moderate Carbon Stock in a light cream/yellow tone, and Low Carbon Stock in orange, with major places marked separately and the estate boundary outlined for reference.
                         </p>
@@ -263,7 +263,7 @@ The central part of the resort, including areas around key facilities, is charac
             </div>
 
             <div id="legend-04" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -304,7 +304,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             </div>
 
             <div id="legend-05" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -344,7 +344,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             </div>
 
             <div id="legend-06" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -384,7 +384,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             </div>
 
             <div id="legend-07" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -406,7 +406,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             <div class="map-sidebar">
                 <div class="card">
                     <div class="card-body">
-                        <h5 class="card-title">FLOOD AND DROUGHT</h5>
+                        <h5 class="card-title">FLOOD AND DROUGHT MAP</h5>
                         <p class="card-text">
                             A Flood and Drought Map is a thematic map that identifies and displays areas susceptible to hydrological extremes, namely flooding and drought, based on terrain characteristics, drainage patterns, water accumulation potential, and moisture conditions. The map does not show actual flood or drought events; instead, it highlights zones where excess water accumulation may lead to flooding and areas where limited water availability may result in drought stress. We create a Flood and Drought Map to support sustainable land-use planning, water resource management, and disaster risk reduction, helping planners and decision-makers understand where water-related hazards are most likely to occur. This map is especially important for guiding infrastructure development, designing drainage and water-harvesting systems, prioritizing flood mitigation and drought management measures, protecting ecosystems, and improving preparedness and resilience against climate variability and extreme rainfall or dry conditions.
                         </p>
@@ -424,7 +424,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             </div>
 
             <div id="legend-08" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -464,7 +464,7 @@ For management and planning, High Carbon Stock zones should be prioritized for s
             </div>
 
             <div id="legend-09" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -508,7 +508,7 @@ We create a Landslide Echo-Change Assessment Map to understand slope stability c
             </div>
 
             <div id="legend-10" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -548,7 +548,7 @@ We create a Landslide Echo-Change Assessment Map to understand slope stability c
             </div>
 
             <div id="legend-11" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -591,7 +591,7 @@ The eastern and south-eastern portions of the site exhibit high to very high LST
             </div>
 
             <div id="legend-12" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -635,7 +635,7 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
             </div>
 
             <div id="legend-13" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -675,7 +675,7 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
             </div>
 
             <div id="legend-14" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -717,7 +717,7 @@ The northern region shows a transition from low to moderate precipitation, sugge
             </div>
 
             <div id="legend-15" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -741,7 +741,7 @@ The central and northern regions also contain a combination of primary and secon
             <div class="map-sidebar">
                 <div class="card">
                     <div class="card-body">
-                        <h5 class="card-title">SITE SUITABILITY</h5>
+                        <h5 class="card-title">PROPOSAL FOR FUTURE CONSTRUCTION</h5>
                         <p class="card-text">
                             The Site Suitability map presents an integrated assessment of land suitability for future construction across the Boche 1000 Acre Resort area, derived from the combined influence of terrain, soil depth, soil porosity, drainage characteristics, and other controlling factors. The classification highlights zones of non-suitability, moderate suitability, and favorable suitability, supporting informed planning and development decisions.
                         </p>
@@ -759,7 +759,7 @@ The central and northern regions also contain a combination of primary and secon
             </div>
 
             <div id="legend-16" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -801,7 +801,7 @@ The northern region also exhibits largely non-suitable conditions, with only lim
             </div>
 
             <div id="legend-17" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -843,7 +843,7 @@ The northern region also exhibits largely non-suitable conditions, with only lim
             </div>
 
             <div id="legend-18" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -886,7 +886,7 @@ The southern portion of the site exhibits a mixed soil depth pattern, ranging fr
             </div>
 
             <div id="legend-19" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -929,7 +929,7 @@ The southern portion of the site exhibits a transition from moderate to high por
             </div>
 
             <div id="legend-20" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -972,7 +972,7 @@ The southern portion of the site records high to very high mean temperatures, in
             </div>
 
             <div id="legend-21" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -1014,7 +1014,7 @@ It quantifies how water accumulates at any location due to upslope contributing 
             </div>
 
             <div id="legend-22" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>
@@ -1054,7 +1054,7 @@ It quantifies how water accumulates at any location due to upslope contributing 
             </div>
 
             <div id="legend-23" class="legend hidden">
-                <h6>Legend</h6>
+                <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
         </div>

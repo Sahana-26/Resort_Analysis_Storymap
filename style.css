@@ -163,7 +163,7 @@ h1,h2,h3,h4,h5,h6 {
 }
 
 .navbar-logo{
-  height: 34px;      /* adjust if you want bigger/smaller */
+  height: 64px;      /* adjust if you want bigger/smaller */
   width: auto;
   object-fit: contain;
   display: block;
@@ -174,6 +174,19 @@ h1,h2,h3,h4,h5,h6 {
     bottom: 10px;
     right: 20px;
 }
+
+
+.map-list li {
+  padding: 0; /* important so padding is controlled by the <a> */
+}
+
+.map-list li a {
+  display: block;        /* ✅ fills the li */
+  padding: 0.1rem;       /* same spacing you had on li */
+  width: 100%;
+  height: 100%;
+}
+
 
 .map-list {
     margin-bottom: 0;
@@ -190,7 +203,7 @@ h1,h2,h3,h4,h5,h6 {
 
 .map-list li:hover {
     border-radius: 0.8rem;
-    background-color: var(--bs-primary);
+    background-color: #198754;
     color:var(--bs-white);
 }
 
@@ -309,260 +322,54 @@ article div:nth-child(3) {
     
 }
 
-.karnataka {
-    position:relative;
+
+.legend-items{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-/* Fancy Legend */
-.fancy-legend {
-    position: absolute;
-    top: 40%;
-    right: 10%;
-    z-index: 20;
-    padding: 10px;
-    border-radius: 5px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+.legend-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.fancy-legend div {
-    display: flex;
-    justify-content: space-between;
+.legend-box-swatch{
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--legend-color);
+  border: 1px solid rgba(255,255,255,0.35);
+  flex: 0 0 auto;
 }
 
-.legend-line {
-    width: 300px;
-    height: 10px;
-    border-radius: 8px;
-    background: linear-gradient(to right, lightgreen, darkgreen);
+.legend-line-swatch{
+  width: 26px;
+  height: 0;
+  border-top: 4px solid var(--legend-color);
+  border-radius: 2px;
+  flex: 0 0 auto;
 }
 
-.legend-heatmap-line {
-    width: 300px;
-    height: 10px;
-    border-radius: 8px;
-    background: linear-gradient(to right, rgb(255, 255, 0), rgb(253, 53, 186));
+.legend-label{
+  font-size: 0.9rem;
+  line-height: 1.2;
 }
 
-.heatmap-legend-con {
-    display: flex;
-    justify-content: space-between;
+.legend-circle-swatch{
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--legend-color);
+  border: 1px solid rgba(255,255,255,0.35);
+  flex: 0 0 auto;
 }
 
+/* Hide legends completely so they don't overlap */
 .hidden {
-    opacity: 0; /* Smooth fade-out */
-    pointer-events: none;
+  display: none !important;
 }
-
-/* contour legned start */
-.legend #con1 {
-    display: inline-block;
-    background-color: #d97b08;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #con2 {
-    display: inline-block;
-    background-color: #dacc07;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #con3 {
-    display: inline-block;
-    background-color: #978b0c;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #con4 {
-    display: inline-block;
-    background-color: #8f6105;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #con5 {
-    display: inline-block;
-    background-color: #5f8316;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-input[type="checkbox"] {
-    margin-right: 2px; /* Adds 2px space between the checkbox and the next element */
-    vertical-align: middle; /* Aligns the checkbox vertically with the text */
-}
-/* contour legned end */
-
-/*legend for political and distribution*/
-.legend #p1, .legend #eda1 {
-    display: inline-block;
-    height: 14px;
-    width: 14px;
-    background-color: #93d908;
-} 
-
-.legend #eda2 {
-    display: inline-block;
-    height: 14px;
-    width: 14px;
-    background-color:#f0f0f0;
-} 
-/*legend for political and distribution*/
-
-
-/* EV legend start  */
-.legend #ev1 {
-    display: inline-block;
-    background-color: #f91aaf;
-    width: 12px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.legend #ev2 {
-    display: inline-block;
-    border: 2px solid #29ec13;
-    width: 24px;
-    height: 8px;
-    
-}
-
-.legend #ev3 {
-    display: inline-block;
-    border: 2px solid #FFFFFF;    
-    width: 24px;
-    height: 8px; 
-}
-/* EV legend end  */
-
-/* hexagon map legend start  */
-#hexamap-legend .hl1{
-    display: inline-block;
-    background-color: rgb(1, 152, 189);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-
-#hexamap-legend .hl2{
-    display: inline-block;
-    background-color:  rgb(73, 227, 206);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-
-#hexamap-legend .hl3{
-    display: inline-block;
-    background-color:rgb(216, 254, 181);    ;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-
-#hexamap-legend .hl4{
-    display: inline-block;
-    background-color:  rgb(254, 237, 177);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-
-#hexamap-legend .hl5{
-    display: inline-block;
-    background-color: rgb(254, 173, 84);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-
-#hexamap-legend .hl6{
-    display: inline-block;
-    background-color: rgb(209, 55, 78);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-} 
-/* hexagon map legend end  */
-
-
-/* karnataka legend start */
-#karnataka-legend .kar1 {
-    display: inline-block;
-    background-color: rgb(209, 55, 78);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-#karnataka-legend .kar2 {
-    display: inline-block;
-    background-color: rgb(255, 0, 197);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-#karnataka-legend .kar3 {
-    display: inline-block;
-    background-color: rgb(179, 148, 86);
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-/* karnataka legend end */
-
-
-/* legend slope start */
-.legend #slope1 {
-    display: inline-block;
-    background-color: #D7C29E;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #slope2 {
-    display: inline-block;
-    background-color: #FFBEEB;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #slope3 {
-    display: inline-block;
-    background-color: #D7C29E;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #slope4 {
-    display: inline-block;
-    background-color: #E60000;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-.legend #slope5 {
-    display: inline-block;
-    background-color: black;
-    width: 50px;
-    height: 8px;
-    border-radius: 4px;
-}
-
-/* legend slope start */
 
 /* --- Alt style toggle control (iOS-like) --- */
 .alt-style-ctrl.mapboxgl-ctrl-group {
