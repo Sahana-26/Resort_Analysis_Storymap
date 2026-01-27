@@ -155,6 +155,21 @@ const CUSTOM_LEGENDS = {
   ]
 };
 
+
+// --- Section GeoJSON color rules ---
+const ROAD_TYPE_COLORS = {
+  "Primary Road":   "#d48a0b",
+  "Secondary Road": "#e9420a",
+  "Tertiary Road":  "#d7c00c",
+  "Off Road":       "#9ca3af"
+};
+
+const CONTOUR_LAYER_COLORS = {
+  "Contour_Line_Major": "#082366",
+  "Contour_Line_Minor": "#a98f48"
+};
+
+
 // placeholder if no legend is provided
 const PLACEHOLDER_LEGEND = [
   { color: '#888888', label: 'Legend item (add later)' }
@@ -173,7 +188,15 @@ const SECTIONS = [
     styleUrl: "mapbox://styles/midhunagsrt/cmkmkjeul00h701quennih57e"
   },
   { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr" },
-  { sectionId: "section-03", mapId: "map-03", legendId: "legend-03", title: "Contours", tilesetId: "midhunagsrt.bnq42xt6" },
+  { 
+  sectionId: "section-03", 
+  mapId: "map-03", 
+  legendId: "legend-03", 
+  title: "Contours",
+  geojsonUrl: "data/Boche_contours.geojson",
+  colorBy: "Layer"
+},
+
   { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of" },
   { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7" },
   { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4" },
@@ -185,7 +208,15 @@ const SECTIONS = [
   { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", tilesetId: "midhunagsrt.93gdauwk" },
   { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7" },
   { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9" },
-  { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", tilesetId: "midhunagsrt.7s6vilpv" },
+  
+ { 
+  sectionId: "section-15", 
+  mapId: "map-15", 
+  legendId: "legend-15", 
+  title: "Road Networks",
+  geojsonUrl: "data/road.geojson",
+  colorBy: "road_type_"
+},
 
   {
     sectionId: "section-16",
@@ -199,8 +230,8 @@ const SECTIONS = [
   { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih" },
   { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p" },
   { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf" },
-  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.bnq42xt6" },
-  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.bnq42xt6" },
+  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5" },
+  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg" },
 
   {
     sectionId: "section-23",
@@ -332,7 +363,8 @@ function updateLegend(legendEl, opts) {
     return;
   }
 
-  const legendItems = getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
+const legendItems = opts.legendItems || getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
+
 
   // Bounds (only if tilejson exists)
   const bounds = tilejson?.bounds;
@@ -482,6 +514,129 @@ async function fetchGeojsonCached(url) {
   GEOJSON_CACHE.set(url, gj);
   return gj;
 }
+
+
+// geojson
+function buildMatchExpression(propName, colorMap, fallback = "#ffffff") {
+  const expr = ["match", ["get", propName]];
+  for (const [k, v] of Object.entries(colorMap)) expr.push(k, v);
+  expr.push(fallback);
+  return expr;
+}
+
+function geojsonBounds(gj) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+  function scanCoords(coords) {
+    for (const c of coords) {
+      if (!c) continue;
+      if (typeof c[0] === "number" && typeof c[1] === "number") {
+        minX = Math.min(minX, c[0]); minY = Math.min(minY, c[1]);
+        maxX = Math.max(maxX, c[0]); maxY = Math.max(maxY, c[1]);
+      } else if (Array.isArray(c)) {
+        scanCoords(c);
+      }
+    }
+  }
+
+  for (const f of (gj.features || [])) {
+    const g = f.geometry;
+    if (!g) continue;
+    scanCoords(g.coordinates);
+  }
+
+  if (!isFinite(minX) || !isFinite(minY) || !isFinite(maxX) || !isFinite(maxY)) return null;
+  return [[minX, minY], [maxX, maxY]];
+}
+
+async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colorBy }) {
+  const legendEl = document.getElementById(legendId);
+
+  try {
+    const gj = await fetchGeojsonCached(geojsonUrl);
+
+    // pick color map
+    const colorMap =
+      title === "Road Networks" ? ROAD_TYPE_COLORS :
+      title === "Contours" ? CONTOUR_LAYER_COLORS :
+      {};
+
+    // unique values present in data (for legend)
+    const present = new Set((gj.features || []).map(f => f?.properties?.[colorBy]).filter(Boolean));
+
+    const legendItems = Object.entries(colorMap)
+      .filter(([k]) => present.has(k))
+      .map(([k, color]) => ({ color, label: k, type: "line" }));
+
+    // fallback if none matched
+    const finalLegendItems = legendItems.length
+      ? legendItems
+      : [{ color: "#888888", label: "Legend item (add later)", type: "line" }];
+
+    // update legend (use your renderer)
+    updateLegend(legendEl, {
+      title,
+      tilesetId: null,
+      isVector: false,
+      tilejson: null,
+      styleUrl: null,
+      legendItems: finalLegendItems
+    });
+
+    // add source/layer
+    const key = `${map.getContainer().id}-geojson-${tilesetKeySafe(title)}`;
+    const sourceId = `section-gj-src-${key}`;
+
+    if (!map.getSource(sourceId)) {
+      map.addSource(sourceId, { type: "geojson", data: gj });
+    }
+
+    const beforeId = map.__extraBottomLayerId || findFirstSymbolLayerId(map);
+
+    // line color by property
+    const lineColor = buildMatchExpression(colorBy, colorMap, "#ffffff");
+
+    // line width (optional nicer styling)
+    const widthExpr =
+      title === "Road Networks"
+        ? ["match", ["get", colorBy],
+            "Primary Road", 1.5,
+            "Secondary Road", 1.5,
+            "Tertiary Road", 1.5,
+            "Off Road", 2.0,
+            2
+          ]
+        : ["match", ["get", colorBy],
+            "Contour_Line_Major", 1.2,
+            "Contour_Line_Minor", 1.2,
+            1.5
+          ];
+
+    const layerId = `section-gj-line-${key}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        type: "line",
+        source: sourceId,
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": lineColor,
+          "line-width": widthExpr,
+          "line-opacity": 0.95
+        }
+      }, beforeId);
+    }
+
+    // fit bounds to geojson
+    const b = geojsonBounds(gj);
+    if (b) map.fitBounds(b, { padding: 40, duration: 0 });
+
+  } catch (error) {
+    console.error(error);
+    updateLegend(legendEl, { title, error });
+  }
+}
+
 
 /* ------------------------- POI ICONS (SVG PINS) ---------------------------- */
 const ICON_MARKUP = {
@@ -733,48 +888,75 @@ async function enableExtraGeojsonOverlays(map) {
   }
 
   // 4) POI
-  {
-    const srcId = `extra-${ns}-poi-src`;
-    const raw = await fetchGeojsonCached(EXTRA_GEOJSON.poi);
-    const poi = decoratePoiGeojson(raw);
+// 4) POI (points with icon markers)
+{
+  const srcId = `extra-${ns}-poi-src`;
+  const raw = await fetchGeojsonCached(EXTRA_GEOJSON.poi);
+  const poi = decoratePoiGeojson(raw);
 
-    await ensurePoiIconsForGeojson(map, poi);
-    map.addSource(srcId, { type: 'geojson', data: poi });
+  await ensurePoiIconsForGeojson(map, poi);
 
-    const layerId = `extra-${ns}-poi-symbol`;
-    map.addLayer({
-      id: layerId, type: 'symbol', source: srcId,
-      filter: ['==', ['geometry-type'], 'Point'],
-      layout: {
-        'icon-image': ['get', '_iconId'],
-        'icon-size': 0.75,
-        'icon-allow-overlap': true,
-        'icon-ignore-placement': true,
+  map.addSource(srcId, { type: 'geojson', data: poi });
 
-        'text-field': ['get', '_label'],
-        // labels show only after zoom 14:
-        'text-size': [
-          'interpolate', ['linear'], ['zoom'],
-          0, 0,
-          14, 0,
-          14.01, 14,
-          22, 18
-        ],
-        'text-offset': [0, 1.25],
-        'text-anchor': 'top',
-        'text-allow-overlap': true,
-        'text-ignore-placement': true
-      },
-      paint: {
-        'text-color': '#000000',
-        'text-halo-color': '#ffffff',
-        'text-halo-width': 1.5
-      }
-    }, beforeId);
-    trackBottomLayer(layerId);
+  const layerId = `extra-${ns}-poi-symbol`;
+  map.addLayer({
+    id: layerId,
+    type: 'symbol',
+    source: srcId,
+    filter: ['==', ['geometry-type'], 'Point'],
+    layout: {
+      'icon-image': ['get', '_iconId'],
+      'icon-size': 0.75,
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': true,
 
-    map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [layerId] });
-  }
+      // ✅ label
+      'text-field': ['get', '_label'],
+      'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'],
+      'text-size': [
+        'interpolate', ['linear'], ['zoom'],
+        0, 0,
+        14, 0,
+        14.01, 14,
+        22, 18
+      ],
+      'text-offset': [0, 1.25],
+      'text-anchor': 'top',
+      'text-allow-overlap': true,
+      'text-ignore-placement': true,
+
+      // ✅ keep labels from colliding too much
+      'text-padding': 2,
+
+      // ✅ optional: let Mapbox try alternate anchors if tight
+      // 'text-variable-anchor': ['top', 'top-left', 'top-right', 'bottom'],
+      // 'text-radial-offset': 1.1,
+    },
+    paint: {
+      // ✅ ALWAYS readable: white text + thick dark halo
+      'text-color': '#000000',
+      'text-halo-color': 'rgba(255, 255, 255, 1)',
+      'text-halo-width': [
+        'interpolate', ['linear'], ['zoom'],
+        14, 2.2,
+        18, 2.6,
+        22, 3.0
+      ],
+      'text-halo-blur': 0.6,
+
+      // ✅ label background “chip” (super effective on busy rasters)
+      'text-background-color': 'rgba(0,0,0,1)',
+      'text-background-padding': [2, 4],
+      'text-background-radius': 3,
+
+      // optional
+      'text-opacity': 1
+    }
+  }, beforeId);
+
+  trackBottomLayer(layerId);
+  map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [layerId] });
+}
 }
 
 function disableExtraGeojsonOverlays(map) {
@@ -910,17 +1092,26 @@ async function ensureMapForIndex(idx) {
     map.on('load', async () => {
       // ✅ If this section uses a styleUrl, do NOT add tileset overlay.
       if (s.styleUrl) {
-        const legendEl = document.getElementById(s.legendId);
-        updateLegend(legendEl, {
-          title: s.title,
-          styleUrl: s.styleUrl,
-          tilesetId: null,
-          isVector: false,
-          tilejson: null
-        });
-      } else {
-        await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
-      }
+    const legendEl = document.getElementById(s.legendId);
+    updateLegend(legendEl, {
+      title: s.title,
+      styleUrl: s.styleUrl,
+      tilesetId: null,
+      isVector: false,
+      tilejson: null
+    });
+  } 
+   else if (s.geojsonUrl) {
+    await addSectionGeojsonOverlay(map, {
+      title: s.title,
+      geojsonUrl: s.geojsonUrl,
+      legendId: s.legendId,
+      colorBy: s.colorBy
+    });
+  } 
+  else {
+    await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
+  }
 
       mapsBySectionId.set(s.sectionId, map);
       resolve(map);
