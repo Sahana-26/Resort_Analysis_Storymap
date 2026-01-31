@@ -6,15 +6,15 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Playfair Display", serif;
-    color: white;
+    font-family: "Segoe UI", serif;
+    color: rgb(0, 0, 0);
 }
 
 
 /* ---- Dark theme base ---- */
 html, body {
-  background: #000;
-  color: #fff;
+  background: #2e3b44;
+  color: #000000;
 }
 
 body {
@@ -22,13 +22,13 @@ body {
 }
 
 article, .map-contents, .story-section {
-  background: #000;
+  background: #2e3b44;
 }
 
 /* If bootstrap is causing white backgrounds somewhere */
 .bg-white, .bg-light, .text-dark {
   background: transparent !important;
-  color: #fff !important;
+  color: #000000 !important;
 }
 
 /* ---- Navbar arrow layout ---- */
@@ -40,11 +40,14 @@ article, .map-contents, .story-section {
   top: 0;
   z-index: 1000;
   background: #1b1f23;
+  color: black;
 }
 
 /* reserve space so arrows don't cover first/last items */
 .map-list {
   padding: 0 52px;
+  background-color: #2e3b44;
+
 }
 
 /* Arrow buttons */
@@ -59,8 +62,8 @@ article, .map-contents, .story-section {
   border: 0;
   cursor: pointer;
   z-index: 1100;
-  background: rgba(0,0,0,1);
-  color: #fff;
+  background: #2e3b44;
+  color: #ffffff;
   font-size: 22px;
 }
 
@@ -73,26 +76,11 @@ article, .map-contents, .story-section {
   display: none !important;
 }
 
-/* disabled styling */
-/* #scroll-left:disabled,
-#scroll-right:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-} */
 
 /* Optional: make section gaps dark too */
 .map-container {
-  background-color: #0b0b0b;
+  background-color: #ffffff;
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -113,14 +101,14 @@ article, .map-contents, .story-section {
     margin: 0.25rem 0;
 }
 
-.legend-swatch {
+/* .legend-swatch {
     width: 12px;
     height: 12px;
-    border-radius: 2px;
+    border-radius: 1px;
     display: inline-block;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    background-color: #2ecc71;
-}
+    border: 1px solid rgba(236, 230, 230, 0.5);
+    background-color: #b4c6bc;
+} */
 
 .legend-meta {
     opacity: 0.85;
@@ -129,7 +117,7 @@ article, .map-contents, .story-section {
 
 
 h1,h2,h3,h4,h5,h6 {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     letter-spacing: 2px;
 }
 
@@ -149,7 +137,7 @@ h1,h2,h3,h4,h5,h6 {
 
 
 .hero-title, .hero-subtitle {
-    font-family: 'Oswald', sans-serif; /* Set font to Oswald */
+    font-family: 'Segoe UI', sans-serif; /* Set font to Oswald */
     color: #f0f0f0; /* Darker shade of grey for more contrast */
     text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8), -3px -3px 15px rgba(0, 0, 0, 0.8); /* Stronger and more pronounced shadow */
 }
@@ -162,8 +150,15 @@ h1,h2,h3,h4,h5,h6 {
     font-size: 2rem; 
 }
 
-.navbar-logo{
-  height: 64px;      /* adjust if you want bigger/smaller */
+.navbar-logo1{
+  height: 44px;      /* adjust if you want bigger/smaller */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar-logo2{
+  height: 44px;      /* adjust if you want bigger/smaller */
   width: auto;
   object-fit: contain;
   display: block;
@@ -175,17 +170,6 @@ h1,h2,h3,h4,h5,h6 {
     right: 20px;
 }
 
-
-.map-list li {
-  padding: 0; /* important so padding is controlled by the <a> */
-}
-
-.map-list li a {
-  display: block;        /* ✅ fills the li */
-  padding: 0.1rem;       /* same spacing you had on li */
-  width: 100%;
-  height: 100%;
-}
 
 
 .map-list {
@@ -199,12 +183,15 @@ h1,h2,h3,h4,h5,h6 {
     transition: all 0.3s ease;
     margin-bottom: 0;
     gap: 1rem;
+    color: white;
+    background-color: #2e3b44;
+    font-weight: bold
 }
 
 .map-list li:hover {
     border-radius: 0.8rem;
-    background-color: #198754;
-    color:var(--bs-white);
+    background-color: #b5d9c9;
+    color:black;
 }
 
 /* Ensure the map-list is horizontally scrollable */
@@ -251,7 +238,7 @@ article div:nth-child(3) {
 .map-container {
     width: 100%;
     height: 90vh;
-    background-color: #0b0b0b;
+    background-color: #ffffff;
     position: sticky;
     left: 0;
     top: 8.5vh;
@@ -260,11 +247,11 @@ article div:nth-child(3) {
 .map-sidebar .card {
     display: flex;
     flex-direction: column;
-    margin-left: 6rem;
+    margin-left: 3rem;
     margin-top: 24rem;
-    background-color: black;
-    color: white;
-    width: 24rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: rgb(0, 0, 0);
+    width: 28rem;
     padding: 1rem;
 }
 
@@ -277,7 +264,7 @@ article div:nth-child(3) {
 
 
 .map-contents {
-    padding: 2rem;
+    padding: 1rem;
     font-size: large;
     width: 60%;
     margin: 0 auto;
@@ -308,32 +295,6 @@ article div:nth-child(3) {
     top: -13px;
 }
 
-.legend {
-    position: fixed; /* Fixed at bottom-right */
-    bottom: 6rem;
-    right: 2.5rem;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-    z-index: 10;
-    transition: opacity 0.3s ease-in-out;
-    
-}
-
-
-.legend-items{
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.legend-row{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
 .legend-box-swatch{
   width: 14px;
@@ -343,14 +304,24 @@ article div:nth-child(3) {
   border: 1px solid rgba(255,255,255,0.35);
   flex: 0 0 auto;
 }
-
+/* solid line swatch (you already have) */
 .legend-line-swatch{
-  width: 26px;
+  width: 18px;                 /* keep your reduced width */
   height: 0;
-  border-top: 4px solid var(--legend-color);
+  border-top: 3px solid var(--legend-color);
   border-radius: 2px;
   flex: 0 0 auto;
 }
+
+/* ✅ dashed line swatch */
+.legend-line-dash-swatch{
+  width: 18px;                 /* match your solid line width */
+  height: 0;
+  border-top: 3px dashed var(--legend-color);
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
 
 .legend-label{
   font-size: 0.9rem;
@@ -374,7 +345,7 @@ article div:nth-child(3) {
 /* --- Alt style toggle control (iOS-like) --- */
 .alt-style-ctrl.mapboxgl-ctrl-group {
   padding: 6px;
-  background: rgba(0,0,0,0.55);
+  background: rgba(239, 235, 235, 0.55);
   border-radius: 10px;
   border: 1px solid rgba(255,255,255,0.12);
 }
@@ -489,7 +460,7 @@ article div:nth-child(3) {
   @media (max-width: 480px) {
 
     h1,h2,h3,h4,h5,h6 {
-        font-family: 'Oswald', sans-serif;
+        font-family: 'Segoe UI', sans-serif;
         letter-spacing: 1px;
     }
 
@@ -540,9 +511,88 @@ article div:nth-child(3) {
   }
 
 
+@media (max-width: 768px){
+  .legend{
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: min(320px, calc(100vw - 1.5rem));
+  }
+}
+
+
+
+
   /* ---------- Custom legend rows (colored box + label) ---------- */
+
+.legend{
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+
+  width: auto;                 /* ✅ JS will set exact width */
+  max-width: calc(100vw - 4rem);
+
+  background-color: rgba(190, 240, 227, 0.85);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+
+/* keep your hide logic */
+.hidden{ display: none !important; }
+
+
+
+.sidebar-media{
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 14px 0;
+}
+
+.media-box{
+  flex: 1 1 0;
+  height: 170px;               /* adjust as you like */
+  border-radius: 10px;
+  border: 1px dashed rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.media-box span{
+  font-family: 'Segoe UI', sans-serif;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* optional: make the two boxes look slightly different */
+.media-image{ background: rgba(255,255,255,0.05); }
+.media-video{ background: rgba(255,255,255,0.08); }
+
+/* ✅ On small screens stack image/video */
+@media (max-width: 768px){
+  .sidebar-media{
+    flex-direction: column;
+  }
+  .media-box{
+    height: 200px;
+  }
+}
+
+/* ✅ keep your hide logic */
+.hidden{
+  display: none !important;
+}
+
 .legend-title{
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Segoe UI', sans-serif;
   letter-spacing: 1px;
   font-size: 0.95rem;
   margin-bottom: 0.6rem;
@@ -550,7 +600,10 @@ article div:nth-child(3) {
 
 .legend-items{
   display: grid;
-  gap: 0.4rem;
+  gap: 0.4rem 1.2rem;           /* row gap, column gap */
+  grid-auto-flow: column;       /* ✅ fill down first, then next column */
+  grid-template-rows: repeat(5, auto); /* ✅ 5 items per column */
+  align-items: start;
 }
 
 .legend-item{
@@ -571,12 +624,180 @@ article div:nth-child(3) {
 .legend-label{
   font-size: 0.85rem;
   line-height: 1.15;
-  color: #fff;
+  color: #000000;
+}
+.legend-columns{
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.legend-columns{
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
 }
 
 .legend-note{
   margin-top: 0.6rem;
   font-size: 0.78rem;
   opacity: 0.85;
+}
+
+.story-map-block{
+  position: relative;
+}
+
+/* Legend positioning while map is fullscreen */
+.legend.legend--in-fullscreen{
+  position: absolute;      /* inside fullscreen map container */
+  right: 2rem;
+  bottom: 2rem;
+  margin: 0;
+  z-index: 99999;          /* above map */
+}
+
+/* --- Mini YouTube player --- */
+.media-youtube{
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0; /* important */
+}
+
+/* thumbnail background */
+.media-youtube .yt-thumb{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05);
+}
+
+/* subtle dark overlay for readability */
+.media-youtube .yt-overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.10));
+}
+
+/* play button */
+.media-youtube .yt-play{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.65);
+  border: 1px solid rgba(255,255,255,0.35);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.media-youtube .yt-play::before{
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 14px solid white;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 3px;
+}
+
+/* iframe fills the box when playing */
+.media-youtube iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapboxgl-ctrl-top-left,
+.mapboxgl-ctrl-top-right { top: 24px !important; }
+
+@media (max-width: 480px){
+  .mapboxgl-ctrl-top-left,
+  .mapboxgl-ctrl-top-right { top: 32px !important; }
+}
+
+.map-container:fullscreen .mapboxgl-ctrl-top-left,
+.map-container:fullscreen .mapboxgl-ctrl-top-right { top: 10px !important; }
+
+
+/* menu top */
+
+/* --- MENU BAR (single source of truth) --- */
+.menu-bar{
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+  background: #2e3b44;
+}
+
+/* hero mode: stick to bottom */
+.menu-bar.menu-at-bottom{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+}
+
+/* story mode: stick to top */
+.menu-bar.menu-at-top{
+  position: sticky;
+  top: 0;
+  bottom: auto;
+}
+
+/* prevent content hiding behind bar when at bottom */
+body.menu-bottom-on{
+  padding-bottom: var(--menu-h, 72px);
+}
+
+
+/* 1) Give navbar a real height so children can be 100% */
+#start-nav{
+  height: 64px;                /* adjust if you want taller */
+  display: flex;
+  align-items: stretch;        /* important: lets children be full height */
+}
+
+/* right container should also stretch full height */
+#start-nav .navbar-right{
+  height: 100%;
+  margin-left: auto;           /* keeps it on the right */
+  align-items: stretch;
+}
+
+/* 2) Wrapper takes 10% width and full navbar height */
+.navbar-logo2-wrap{
+  width: 10%;                  /* ✅ 10% of navbar width */
+  min-width: 90px;             /* optional safety so it won’t become too tiny */
+  height: 100%;                /* ✅ full navbar height */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;   /* right align inside wrapper */
+}
+
+/* ✅ yellow-black dashed swatch for Safari Road */
+.legend-line-safari-swatch{
+  width: 18px;            /* match your other line swatches */
+  height: 3px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+
+  /* yellow + black + gap repeating pattern */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c1, #f7d400) 0 6px,
+    var(--c2, #111111) 6px 9px,
+    transparent 9px 14px
+  );
 }
 

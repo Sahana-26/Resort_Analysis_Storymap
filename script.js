@@ -12,14 +12,15 @@ const EXTRA_GEOJSON = {
   boundary: 'data/Boche_boundary.geojson',
   poi: 'data/boche_POI.geojson',
   road: 'data/road.geojson',
-  river: 'data/river.geojson'
+  river: 'data/river.geojson',
+  safari: 'data/Safari_OffRoad.geojson'
 };
 
+const DEFAULT_CENTER = [76.11494, 11.52965]; 
+const DEFAULT_ZOOM = 13.6;
+
 /* --------------------------- CUSTOM LEGENDS DATA --------------------------- */
-/**
- * Keys must match section.title exactly
- * If not found, legend will show placeholder.
- */
+
 const CUSTOM_LEGENDS = {
     'Master Plan': [
     { color: '#e7fb8e', label: 'Tea' },
@@ -29,15 +30,8 @@ const CUSTOM_LEGENDS = {
     { color: '#eac88b', label: 'Others' },
     { color: '#e34a52', label: 'Adventure Spot' },
     { color: '#c8d5b4', label: 'Bird Sanctuary' },
-    // { color: '#bfbaba', label: 'Public Toilet' },
-    // { color: '#737373', label: 'Parking Lot' },
-    // { color: '#b4b1b1', label: 'Parking' },
-    // { color: '#27cece', label: 'Pond' },
-    // { color: '#17d9bf', label: 'Check Dam' },
-    // { color: '#bab5b5', label: 'Water Storage' },
-
     // ✅ lines in legend
-    { color: '#2e9cea', label: 'River', type: 'line' },
+    { color: '#99ddff', label: 'River', type: 'line' },
     { color: '#f1fd1c', label: 'Road', type: 'line' },
 
     { color: '#bdbbbe', label: 'Building' },
@@ -152,21 +146,34 @@ const CUSTOM_LEGENDS = {
     { color: '#a9c6eb', label: 'Low Risk' },
     { color: '#4eb0ff', label: 'Very Low' },
     { color: '#2872b8', label: 'Very High' }
-  ]
+  ],
+  'Wayanad Historical Landslide': [
+    { color: '#c27618', label: 'Historic Landslide Affected Areas' },
+    { color: '#ef0e0e', label: 'Landslide Path' },
+    { color: '#5d1605', label: 'boCHE 1000 Acre Boundary' }
+  ],
 };
 
 
+const DEFAULT_EXTRA_LEGEND_ITEMS = [
+  { color: '#ff0000', label: 'Off Road', type: 'dash' },
+  { color: '#838383', label: 'Road', type: 'line' }, // red dashed
+  { color: '#60a5fa', label: 'River', type: 'line' },            // light blue
+  { color: '#000000', label: 'Boche Boundary', type: 'line' }    // black
+];
+
 // --- Section GeoJSON color rules ---
 const ROAD_TYPE_COLORS = {
-  "Primary Road":   "#d48a0b",
-  "Secondary Road": "#e9420a",
-  "Tertiary Road":  "#d7c00c",
+  "Primary Road":   "#9ca3af",
+  "Secondary Road": "#9ca3af",
+  "Tertiary Road":  "#9ca3af",
   "Off Road":       "#9ca3af"
 };
 
 const CONTOUR_LAYER_COLORS = {
-  "Contour_Line_Major": "#082366",
-  "Contour_Line_Minor": "#a98f48"
+  "Contour_Line_Major": "#6B3E1E",
+  "Contour_Line_Minor": "#E6C79C",
+  "Contour_Line_Intermediate" : "#B87333"
 };
 
 
@@ -185,7 +192,7 @@ const SECTIONS = [
     mapId: "map-01",
     legendId: "legend-01",
     title: "Master Plan",
-    styleUrl: "mapbox://styles/midhunagsrt/cmkmkjeul00h701quennih57e"
+    styleUrl: "mapbox://styles/midhunagsrt/cmks3w1ro006301sddusy6nyf"
   },
   { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr" },
   { 
@@ -234,19 +241,21 @@ const SECTIONS = [
   { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg" },
 
   {
-    sectionId: "section-23",
-    mapId: "map-23",
-    legendId: "legend-23",
-    title: "Land Occurance Map",
-    styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r" // ✅ replace with YOUR Wayanad style
-  }
+  sectionId: "section-23",
+  mapId: "map-23",
+  legendId: "legend-23",
+  title: "Wayanad Historical Landslide",
+  styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r",
+  defaultZoom: 10.5   // ✅ only this section
+}
+
 ];
 
 /* ---------------------------- NAV BAR SCROLLER ---------------------------- */
-function initNavbarScroller() {
-  const scrollContainer = document.querySelector('.map-list');
-  const leftBtn = document.getElementById('scroll-left');
-  const rightBtn = document.getElementById('scroll-right');
+function initNavbarScroller(containerSelector, leftBtnId, rightBtnId) {
+  const scrollContainer = document.querySelector(containerSelector);
+  const leftBtn = document.getElementById(leftBtnId);
+  const rightBtn = document.getElementById(rightBtnId);
 
   if (!scrollContainer || !leftBtn || !rightBtn) return;
 
@@ -272,11 +281,78 @@ function initNavbarScroller() {
   updateArrows();
 }
 
+
+function setMenuHeightVar() {
+  const menu = document.getElementById('menu-bar');
+  if (!menu) return;
+  const h = Math.ceil(menu.getBoundingClientRect().height || 72);
+  document.documentElement.style.setProperty('--menu-h', `${h}px`);
+}
+
+function initHeroMenuToggle() {
+  const hero = document.querySelector('.hero');
+  const section1 = document.getElementById('section-01');
+  const menuBar = document.getElementById('menu-bar');
+  if (!hero || !section1 || !menuBar) return;
+
+  let heroVisible = true;
+  let section1Visible = false;
+  let currentMode = null;
+
+  function setMode(mode) {
+    if (mode === currentMode) return; // ✅ prevents flicker/jump
+    currentMode = mode;
+
+    if (mode === 'bottom') {
+      menuBar.classList.add('menu-at-bottom');
+      menuBar.classList.remove('menu-at-top');
+      document.body.classList.add('menu-bottom-on');
+    } else {
+      menuBar.classList.add('menu-at-top');
+      menuBar.classList.remove('menu-at-bottom');
+      document.body.classList.remove('menu-bottom-on');
+    }
+  }
+
+  function apply() {
+    // ✅ single source of truth
+    if (section1Visible) setMode('top');
+    else if (heroVisible) setMode('bottom');
+    else setMode('top');
+  }
+
+  // set initial height var + keep updated
+  setMenuHeightVar();
+  window.addEventListener('resize', setMenuHeightVar);
+
+  // Observe HERO
+  const heroObs = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting && entry.intersectionRatio > 0.01;
+    apply();
+  }, { threshold: [0, 0.01, 0.1, 0.2, 0.4, 0.8, 1] });
+
+  // Observe SECTION-01: switch to top as soon as it appears
+  const s1Obs = new IntersectionObserver(([entry]) => {
+    section1Visible = entry.isIntersecting && entry.intersectionRatio > 0;
+    apply();
+  }, { threshold: [0, 0.0001, 0.01] });
+
+  heroObs.observe(hero);
+  s1Obs.observe(section1);
+
+  // start in bottom mode (hero)
+  setMode('bottom');
+}
+
+
+
 /* ------------------------------ MAP CONTROLS ------------------------------ */
-function addFullscreenAndScrollZoom(map) {
+function addFullscreenAndScrollZoom(map, legendId) {
   map.addControl(new mapboxgl.FullscreenControl());
   map.addControl(new mapboxgl.NavigationControl());
-  map.addControl(new ExtraToggleControl(), 'top-right');
+
+  // ✅ register legend for fullscreen moving
+  registerLegendForFullscreen(map.getContainer().id, legendId);
 
   map.scrollZoom.disable();
   document.addEventListener('fullscreenchange', () => {
@@ -285,6 +361,9 @@ function addFullscreenAndScrollZoom(map) {
     else map.scrollZoom.disable();
   });
 }
+
+
+
 
 function findFirstSymbolLayerId(map) {
   const layers = map.getStyle()?.layers || [];
@@ -329,31 +408,71 @@ function getCustomLegendItems(title) {
   return CUSTOM_LEGENDS[title] || null;
 }
 
-function renderLegendItemsHtml(items) {
-  return (items || []).map(it => {
-    const type = String(it.type || 'box').toLowerCase();
-    const swatchClass =
-      type === 'line' ? 'legend-line-swatch' :
-      type === 'circle' ? 'legend-circle-swatch' :
-      'legend-box-swatch';
+function renderLegendItemsHtml(legendItems) {
+  const itemsPerCol = 5;
+  const colCount = Math.max(1, Math.ceil(legendItems.length / itemsPerCol));
+  const legendWidth = colCount === 1 ? 200 : (colCount === 2 ? 300 : 420);
 
-    return `
-      <div class="legend-row">
-        <span class="${swatchClass}" style="--legend-color:${safeHtml(it.color)}"></span>
-        <span class="legend-label">${safeHtml(it.label)}</span>
-      </div>
-    `;
-  }).join('');
+  const swatchHtml = (item) => {
+    const color = item.color || "#888";
+    if (item.type === "line") {
+      return `<span class="legend-line-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
+    }
+    if (item.type === "line-dash") {
+      return `<span class="legend-line-dash-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
+    }
+    if (item.type === "line-safari") {
+      return `<span class="legend-line-safari-swatch"></span>`;
+    }
+    // default box
+    return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
+  };
+
+  const html = `
+    <div class="legend-items">
+      ${legendItems.map(item => `
+        <div class="legend-item">
+          ${swatchHtml(item)}
+          <div class="legend-label">${safeHtml(item.label || "")}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  return { html, legendWidth };
 }
 
 
+
+function chunkArray(arr, size) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
+// ✅ render items into columns of max 5 each
+
+
+function mergeLegendItems(baseItems, extraItems) {
+  const out = [];
+  const seen = new Set();
+
+  for (const it of [...(baseItems || []), ...(extraItems || [])]) {
+    const key = String(it.label || '').trim().toLowerCase();
+    if (!key) continue;
+    if (seen.has(key)) continue;          // ✅ avoid duplicates by label
+    seen.add(key);
+    out.push(it);
+  }
+  return out;
+}
 
 function updateLegend(legendEl, opts) {
   if (!legendEl) return;
   const contentEl = legendEl.querySelector('.legend-content');
   if (!contentEl) return;
 
-  const { title, tilesetId, isVector, tilejson, error, styleUrl } = opts;
+  const { title, error } = opts;
 
   if (error) {
     contentEl.innerHTML = `
@@ -363,34 +482,39 @@ function updateLegend(legendEl, opts) {
     return;
   }
 
-const legendItems = opts.legendItems || getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
+  // your section legend items
+  const baseItems = opts.legendItems || getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
 
+  // ✅ always append these extra default layers to every legend
+  const EXTRA_DEFAULT_ITEMS = [
+    { type: "line-dash", color: "#ff0000", label: "Off Road" },     // red dashed
+    { type: "line",      color: "#5aaeff", label: "River" },        // light blue
+    { type: "line",      color: "#000000", label: "Boche Boundary" } // black
+  ];
 
-  // Bounds (only if tilejson exists)
-  const bounds = tilejson?.bounds;
-  const boundsText = Array.isArray(bounds) && bounds.length === 4
-    ? `${bounds.map(n => Number(n).toFixed(5)).join(', ')}`
-    : null;
+  // ✅ Safari Road only for section-01 (Master Plan) & section-15 (Road Networks)
+  const t = String(title || "").toLowerCase();
+  const showSafari = (t.includes("master plan") || t.includes("road networks"));
 
-  // show styleUrl OR tilesetId meta
-  const metaLine = styleUrl
-    ? `<div class="legend-meta">Style: <code>${safeHtml(styleUrl)}</code></div>`
-    : tilesetId
-      ? `<div class="legend-meta">Tileset: <code>${safeHtml(tilesetId)}</code></div>`
-      : '';
+  const SAFARI_ITEM = showSafari
+    ? [{ type: "line-safari", label: "Safari Road" }]
+    : [];
 
-  const overlayLine = tilesetId
-    ? `<div class="legend-meta">${isVector ? 'Vector' : 'Raster'} overlay</div>`
-    : '';
+  // merge all
+  const mergedItems = [...baseItems, ...EXTRA_DEFAULT_ITEMS, ...SAFARI_ITEM];
+
+  // render + width calc
+  const rendered = renderLegendItemsHtml(mergedItems);
+  legendEl.style.width = `${rendered.legendWidth}px`;
 
   contentEl.innerHTML = `
     <div class="legend-meta"><strong>${safeHtml(title)}</strong></div>
     <br>
-    <div class="legend-items">
-      ${renderLegendItemsHtml(legendItems)}
-    </div>
+    ${rendered.html}
   `;
 }
+
+
 
 /* ----------------------------- SECTION TILESET ----------------------------- */
 function tilesetKeySafe(id) {
@@ -491,13 +615,6 @@ async function addTilesetOverlay(map, { title, tilesetId, legendId }) {
       }, beforeId);
     }
 
-    if (Array.isArray(tilejson.bounds) && tilejson.bounds.length === 4) {
-      const [w, s, e, n] = tilejson.bounds;
-      map.fitBounds([[w, s], [e, n]], { padding: 40, duration: 0 });
-    } else if (Array.isArray(tilejson.center) && tilejson.center.length >= 2) {
-      map.setCenter([tilejson.center[0], tilejson.center[1]]);
-      if (tilejson.center.length >= 3) map.setZoom(tilejson.center[2]);
-    }
   } catch (error) {
     console.error(error);
     updateLegend(legendEl, { title, tilesetId, isVector: false, tilejson: null, error });
@@ -573,7 +690,7 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
       ? legendItems
       : [{ color: "#888888", label: "Legend item (add later)", type: "line" }];
 
-    // update legend (use your renderer)
+    // update legend
     updateLegend(legendEl, {
       title,
       tilesetId: null,
@@ -583,7 +700,7 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
       legendItems: finalLegendItems
     });
 
-    // add source/layer
+    // add source
     const key = `${map.getContainer().id}-geojson-${tilesetKeySafe(title)}`;
     const sourceId = `section-gj-src-${key}`;
 
@@ -596,7 +713,7 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
     // line color by property
     const lineColor = buildMatchExpression(colorBy, colorMap, "#ffffff");
 
-    // line width (optional nicer styling)
+    // line width rules
     const widthExpr =
       title === "Road Networks"
         ? ["match", ["get", colorBy],
@@ -607,11 +724,13 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
             2
           ]
         : ["match", ["get", colorBy],
-            "Contour_Line_Major", 1.2,
-            "Contour_Line_Minor", 1.2,
+            "Contour_Line_Major", 1.8,
+            "Contour_Line_Minor", 1,
+            "Contour_Line_Intermediate", 1.1,
             1.5
           ];
 
+    // ✅ add main line layer
     const layerId = `section-gj-line-${key}`;
     if (!map.getLayer(layerId)) {
       map.addLayer({
@@ -627,15 +746,63 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
       }, beforeId);
     }
 
-    // fit bounds to geojson
-    const b = geojsonBounds(gj);
-    if (b) map.fitBounds(b, { padding: 40, duration: 0 });
+    // ✅ CONTOUR LABELS (only for section-03 / Contours)
+    if (title === "Contours") {
+      const labelLayerId = `section-gj-contour-label-${key}`;
+
+      if (!map.getLayer(labelLayerId)) {
+        map.addLayer({
+          id: labelLayerId,
+          type: "symbol",
+          source: sourceId,
+          minzoom: 15, // ✅ only visible at zoom >= 15
+          layout: {
+            "symbol-placement": "line",
+            "symbol-spacing": 250,
+
+            // ✅ round decimals (1269.5 -> 1270)
+            "text-field": [
+              "to-string",
+              ["round", ["to-number", ["get", "Contour"]]]
+            ],
+
+            "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
+            "text-size": [
+              "interpolate", ["linear"], ["zoom"],
+              15, 11,
+              18, 13,
+              22, 15
+            ],
+
+            "text-rotation-alignment": "map",
+            "text-keep-upright": true,
+            "text-max-angle": 30,
+
+            "text-allow-overlap": false,
+            "text-ignore-placement": false,
+            "text-padding": 2
+          },
+          paint: {
+            "text-color": "#111111",
+            "text-halo-color": "rgba(255,255,255,0.95)",
+            "text-halo-width": 1.6,
+            "text-halo-blur": 0.6,
+            "text-opacity": 1
+          }
+        }, beforeId);
+      }
+    }
+
+    // fit bounds (optional)
+    // const b = geojsonBounds(gj);
+    // if (b) map.fitBounds(b, { padding: 40, duration: 0 });
 
   } catch (error) {
     console.error(error);
     updateLegend(legendEl, { title, error });
   }
 }
+
 
 
 /* ------------------------- POI ICONS (SVG PINS) ---------------------------- */
@@ -817,7 +984,7 @@ function decoratePoiGeojson(poiGeojson) {
 }
 
 /* --------------------- ADD/REMOVE EXTRA GEOJSON OVERLAYS ------------------- */
-async function enableExtraGeojsonOverlays(map) {
+async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
   if (map.__extraOverlays?.enabled) return;
 
   map.__extraOverlays = { enabled: true, items: [] };
@@ -853,22 +1020,138 @@ async function enableExtraGeojsonOverlays(map) {
     map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [fillId, outlineId] });
   }
 
-  // 2) Roads
-  {
-    const srcId = `extra-${ns}-road-src`;
-    const gj = await fetchGeojsonCached(EXTRA_GEOJSON.road);
-    map.addSource(srcId, { type: 'geojson', data: gj });
+// 2) Roads  ✅ colored by road_type_ + labels by road_name (zoom>=18)
+// 2) Roads (colored by road_type_ + Off Road dashed red + labels)
+{
+  const srcId = `extra-${ns}-road-src`;
+  const gj = await fetchGeojsonCached(EXTRA_GEOJSON.road);
+  map.addSource(srcId, { type: 'geojson', data: gj });
 
-    const lineId = `extra-${ns}-road-line`;
-    map.addLayer({
-      id: lineId, type: 'line', source: srcId,
-      layout: { 'line-join': 'round', 'line-cap': 'round' },
-      paint: { 'line-color': '#ffffff', 'line-width': 1, 'line-opacity': 0.9 }
-    }, beforeId);
-    trackBottomLayer(lineId);
+  // shared width expression (your preferred widths)
+  const roadWidthExpr = [
+    "match", ["get", "road_type_"],
+    "Primary Road", 2.6,
+    "Secondary Road", 2.2,
+    "Tertiary Road", 1.8,
+    "Off Road", 1.4,
+    1.6
+  ];
 
-    map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [lineId] });
-  }
+  // ---------- A) Solid roads (EXCEPT Off Road) ----------
+  const solidId = `extra-${ns}-road-line-solid`;
+
+  const solidColorExpr = buildMatchExpression("road_type_", ROAD_TYPE_COLORS, "#ff0000");
+
+  map.addLayer({
+    id: solidId,
+    type: "line",
+    source: srcId,
+    filter: [
+      "all",
+      ["==", ["geometry-type"], "LineString"],
+      ["!=", ["get", "road_type_"], "Off Road"]
+    ],
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: {
+      "line-color": solidColorExpr,
+      "line-width": [
+        "interpolate", ["linear"], ["zoom"],
+        12, ["*", roadWidthExpr, 0.8],
+        16, roadWidthExpr,
+        20, ["*", roadWidthExpr, 1.25]
+      ],
+      "line-opacity": 0.95
+    }
+  }, beforeId);
+
+  trackBottomLayer(solidId);
+
+  // ---------- B) Off Road (bright red dashed) ----------
+  const offId = `extra-${ns}-road-line-offroad`;
+
+  map.addLayer({
+    id: offId,
+    type: "line",
+    source: srcId,
+    filter: [
+      "all",
+      ["==", ["geometry-type"], "LineString"],
+      ["==", ["get", "road_type_"], "Off Road"]
+    ],
+    layout: {
+      "line-join": "round",
+      "line-cap": "butt" // dashed looks cleaner with butt caps
+    },
+    paint: {
+      "line-color": "#ff0000",
+      "line-width": [
+        "interpolate", ["linear"], ["zoom"],
+        12, 1.0,
+        16, 1.4,
+        20, 1.8
+      ],
+      // ✅ dash pattern (gets slightly longer at higher zoom)
+      "line-dasharray": [
+      "step",
+      ["zoom"],
+      ["literal", [1.2, 1.2]],
+      16, ["literal", [2.0, 2.0]],
+      20, ["literal", [3.0, 3.0]]
+    ],
+      "line-opacity": 1
+    }
+  }, beforeId);
+
+  // ---------- C) Road labels (road_name), only zoom >= 18 ----------
+  const labelId = `extra-${ns}-road-label`;
+
+  map.addLayer({
+    id: labelId,
+    type: "symbol",
+    source: srcId,
+    minzoom: 18,
+    filter: [
+      "all",
+      ["==", ["geometry-type"], "LineString"],
+      // show if either field exists AND not empty
+      ["any", ["has", "road_name"], ["has", "road_type_"]],
+      ["!=", ["coalesce", ["get", "road_name"], ["get", "road_type_"], ""], ""]
+    ],
+    layout: {
+      "symbol-placement": "line",
+      "symbol-spacing": 350,
+      "text-field": ["coalesce", ["get", "road_name"], ["get", "road_type_"]],
+      "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
+      "text-size": [
+        "interpolate", ["linear"], ["zoom"],
+        18, 12,
+        20, 14,
+        22, 16
+      ],
+      "text-max-width": 10,
+      "text-keep-upright": true,
+      "text-rotation-alignment": "map",
+      "text-pitch-alignment": "map",
+      "text-allow-overlap": false,
+      "text-ignore-placement": false,
+      "text-padding": 2
+    },
+    paint: {
+      "text-color": "#111111",
+      "text-halo-color": "rgba(255,255,255,0.95)",
+      "text-halo-width": 2,
+      "text-halo-blur": 0.6,
+      "text-opacity": 1
+    }
+  });
+
+  map.__extraOverlays.items.push({
+    sourceId: srcId,
+    layerIds: [solidId, offId, labelId]
+  });
+}
+
+
 
   // 3) Rivers
   {
@@ -880,7 +1163,7 @@ async function enableExtraGeojsonOverlays(map) {
     map.addLayer({
       id: lineId, type: 'line', source: srcId,
       layout: { 'line-join': 'round', 'line-cap': 'round' },
-      paint: { 'line-color': '#60a5fa', 'line-width': 2, 'line-opacity': 0.95 }
+      paint: { 'line-color': '#99ddff', 'line-width': 1.5, 'line-opacity': 0.95 }
     }, beforeId);
     trackBottomLayer(lineId);
 
@@ -957,69 +1240,17 @@ async function enableExtraGeojsonOverlays(map) {
   trackBottomLayer(layerId);
   map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [layerId] });
 }
-}
 
-function disableExtraGeojsonOverlays(map) {
-  if (!map.__extraOverlays?.enabled) return;
 
-  const items = map.__extraOverlays.items || [];
-  for (let i = items.length - 1; i >= 0; i--) {
-    const { sourceId, layerIds } = items[i];
-    for (let j = (layerIds || []).length - 1; j >= 0; j--) {
-      const lid = layerIds[j];
-      if (map.getLayer(lid)) map.removeLayer(lid);
-    }
-    if (map.getSource(sourceId)) map.removeSource(sourceId);
+//   // 5) Safari Offroad Ant Path (ONLY for section-01 and section-15)
+  if (shouldShowSafariAntPath(sectionInfo.title, sectionInfo.sectionId)) {
+    // put it above your other overlays but below symbols
+    const beforeIdSafari = findFirstSymbolLayerId(map);
+    await addSafariAntPathOverlay(map, beforeIdSafari, ns);
   }
 
-  map.__extraOverlays = { enabled: false, items: [] };
-  map.__extraBottomLayerId = null;
 }
 
-/* -------------------------- LAYER STACK CONTROL --------------------------- */
-class ExtraToggleControl {
-  onAdd(map) {
-    this._map = map;
-    this._enabled = false;
-
-    const container = document.createElement('div');
-    container.className = 'mapboxgl-ctrl mapboxgl-ctrl-group';
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'mapboxgl-ctrl-icon layerstack-btn';
-    btn.setAttribute('aria-label', 'Toggle extra layers');
-    btn.title = 'Toggle extra layers';
-
-    container.appendChild(btn);
-
-    btn.addEventListener('click', async () => {
-      try {
-        this._enabled = !this._enabled;
-
-        if (this._enabled) {
-          await enableExtraGeojsonOverlays(map);
-          btn.classList.add('is-on');
-        } else {
-          disableExtraGeojsonOverlays(map);
-          btn.classList.remove('is-on');
-        }
-      } catch (e) {
-        console.error(e);
-        this._enabled = false;
-        btn.classList.remove('is-on');
-      }
-    });
-
-    this._container = container;
-    return container;
-  }
-
-  onRemove() {
-    if (this._container?.parentNode) this._container.parentNode.removeChild(this._container);
-    this._map = undefined;
-  }
-}
 
 /* --------------------- LAZY MAP MANAGER (WEBGL LIMIT) ---------------------- */
 const ACTIVE_WINDOW = 1;
@@ -1079,17 +1310,20 @@ async function ensureMapForIndex(idx) {
       container: s.mapId,
       // ✅ style per section if provided, else common base style
       style: s.styleUrl || COMMON_MAP_STYLE,
-      center: cam?.center || [76.12345, 11.5305],
-      zoom: cam?.zoom ?? 13,
+      center: cam?.center || DEFAULT_CENTER,
+      zoom: cam?.zoom ?? (s.defaultZoom ?? 13.7),
       bearing: cam?.bearing ?? 0,
       pitch: cam?.pitch ?? 0
     });
 
     mapObjBySectionId.set(s.sectionId, map);
-    addFullscreenAndScrollZoom(map);
+    addFullscreenAndScrollZoom(map, s.legendId);
     map.on('moveend', () => saveCamera(s.sectionId, map));
 
     map.on('load', async () => {
+
+      await enableExtraGeojsonOverlays(map, { title: s.title, sectionId: s.sectionId });
+
       // ✅ If this section uses a styleUrl, do NOT add tileset overlay.
       if (s.styleUrl) {
     const legendEl = document.getElementById(s.legendId);
@@ -1147,15 +1381,131 @@ function initLazyMaps() {
   setActiveSectionByIndex(initialIdx);
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const video = document.getElementById("heroVideo");
+  if (!video) return;
+
+  const PAUSE_MS = 6000;
+
+  video.addEventListener("ended", () => {
+    // stay on last frame
+    video.pause();
+    video.currentTime = video.duration;
+
+    setTimeout(() => {
+      video.currentTime = 0;
+      video.play().catch(() => {
+        // autoplay can be blocked in some cases; muted usually avoids this
+      });
+    }, PAUSE_MS);
+  });
+});
+
+
+function parseYouTubeUrl(url) {
+  try {
+    const u = new URL(url);
+
+    // video id
+    let id = u.searchParams.get("v");
+    if (!id && u.hostname.includes("youtu.be")) {
+      id = u.pathname.replace("/", "");
+    }
+
+    // start time
+    let start = 0;
+
+    // ?t=88s or ?t=88
+    const t = u.searchParams.get("t");
+    if (t) start = parseTimeToSeconds(t);
+
+    // also support &start=xx
+    const s = u.searchParams.get("start");
+    if (s && !isNaN(Number(s))) start = Number(s);
+
+    return { id, start };
+  } catch (e) {
+    return { id: null, start: 0 };
+  }
+}
+
+function parseTimeToSeconds(t) {
+  // supports "88", "88s", "1m28s", "1h2m3s"
+  const str = String(t).trim().toLowerCase();
+
+  if (/^\d+$/.test(str)) return Number(str);
+  if (/^\d+s$/.test(str)) return Number(str.replace("s", ""));
+
+  let sec = 0;
+  const h = str.match(/(\d+)h/);
+  const m = str.match(/(\d+)m/);
+  const s = str.match(/(\d+)s/);
+
+  if (h) sec += Number(h[1]) * 3600;
+  if (m) sec += Number(m[1]) * 60;
+  if (s) sec += Number(s[1]);
+
+  return sec || 0;
+}
+
+function initMiniYouTubeEmbeds(root = document) {
+  const boxes = root.querySelectorAll(".media-youtube[data-youtube]");
+  boxes.forEach((box) => {
+    // prevent double init
+    if (box.__ytReady) return;
+    box.__ytReady = true;
+
+    const url = box.getAttribute("data-youtube");
+    const { id, start } = parseYouTubeUrl(url);
+    if (!id) {
+      box.innerHTML = `<div style="padding:10px;font-size:12px;">Invalid YouTube URL</div>`;
+      return;
+    }
+
+    const thumbUrl = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+    // initial UI (thumbnail + play)
+    box.innerHTML = `
+      <div class="yt-thumb" style="background-image:url('${thumbUrl}')"></div>
+      <div class="yt-overlay"></div>
+      <div class="yt-play" aria-label="Play"></div>
+    `;
+
+    // click to play inside same div
+    box.addEventListener("click", () => {
+      const src =
+        `https://www.youtube.com/embed/${id}` +
+        `?autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1` +
+        (start ? `&start=${start}` : "");
+
+      box.innerHTML = `<iframe
+        src="${src}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        title="YouTube video"
+      ></iframe>`;
+    }, { once: true });
+  });
+}
+
+
+
 /* -------------------------- LEGEND VISIBILITY OBS -------------------------- */
 function initLegendObserver() {
   const mapToLegend = new Map(SECTIONS.map(s => [s.mapId, s.legendId]));
   const allLegends = () => SECTIONS.map(s => document.getElementById(s.legendId)).filter(Boolean);
   const ratios = new Map(SECTIONS.map(s => [s.mapId, 0]));
 
-  function hideAll() {
-    for (const el of allLegends()) el.classList.add('hidden');
+function hideAll() {
+  const fsId = document.fullscreenElement?.id;
+
+  for (const el of allLegends()) {
+    // ✅ don't hide the legend currently shown in fullscreen
+    if (fsId && FS_LEGEND_REGISTRY.has(fsId) && FS_LEGEND_REGISTRY.get(fsId).legendEl === el) continue;
+    el.classList.add('hidden');
   }
+}
+
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -1185,9 +1535,216 @@ function initLegendObserver() {
   }
 }
 
+// --- Fullscreen legend mover (global) ---
+const FS_LEGEND_REGISTRY = new Map(); // mapContainerId -> { legendEl, parent, next }
+let FS_ACTIVE = null; // { mapId, legendEl }
+
+function registerLegendForFullscreen(mapId, legendId) {
+  const legendEl = document.getElementById(legendId);
+  if (!legendEl) return;
+
+  // store original placement once
+  if (!FS_LEGEND_REGISTRY.has(mapId)) {
+    FS_LEGEND_REGISTRY.set(mapId, {
+      legendEl,
+      parent: legendEl.parentNode,
+      next: legendEl.nextSibling
+    });
+  }
+}
+
+function restoreActiveLegend() {
+  if (!FS_ACTIVE) return;
+
+  const { mapId, legendEl } = FS_ACTIVE;
+  const rec = FS_LEGEND_REGISTRY.get(mapId);
+  if (!rec) return;
+
+  legendEl.classList.remove('legend--in-fullscreen');
+
+  // put back to original place
+  if (rec.parent) {
+    if (rec.next && rec.next.parentNode === rec.parent) rec.parent.insertBefore(legendEl, rec.next);
+    else rec.parent.appendChild(legendEl);
+  }
+
+  FS_ACTIVE = null;
+}
+
+// IMPORTANT: single fullscreenchange listener
+document.addEventListener('fullscreenchange', () => {
+  const fsEl = document.fullscreenElement;
+
+  // if exiting fullscreen OR switching fullscreen target, restore old legend
+  if (!fsEl || !fsEl.id || (FS_ACTIVE && FS_ACTIVE.mapId !== fsEl.id)) {
+    restoreActiveLegend();
+  }
+
+  // if entering fullscreen on a map container that has a legend
+  if (fsEl && fsEl.id && FS_LEGEND_REGISTRY.has(fsEl.id)) {
+    const rec = FS_LEGEND_REGISTRY.get(fsEl.id);
+    const legendEl = rec.legendEl;
+
+    legendEl.classList.remove('hidden');       // ensure visible
+    legendEl.classList.add('legend--in-fullscreen');
+
+    // move legend inside fullscreen element
+    fsEl.appendChild(legendEl);
+
+    FS_ACTIVE = { mapId: fsEl.id, legendEl };
+  }
+});
+
+
+
+function resetToDefaultView(map, opts = {}) {
+  if (!map) return;
+  map.stop();
+  map.easeTo({
+    center: DEFAULT_CENTER,
+    zoom: DEFAULT_ZOOM,
+    bearing: 0,
+    pitch: 0,
+    duration: opts.duration ?? 600
+  });
+}
+
+
+// ant path
+
+function shouldShowSafariAntPath(sectionTitle, sectionId) {
+  // ✅ Only section-01 and section-15
+  return sectionId === "section-01" || sectionId === "section-15"
+    // (optional extra safety if you rename ids)
+    || sectionTitle === "Master Plan" || sectionTitle === "Road Networks";
+}
+
+function startAntPathAnimation(map, layerId) {
+  // Prevent double animations
+  if (!map.__antPath) map.__antPath = {};
+  if (map.__antPath[layerId]?.running) return;
+
+  const dashFrames = [
+    [0, 4, 3],
+    [0.5, 4, 2.5],
+    [1, 4, 2],
+    [1.5, 4, 1.5],
+    [2, 4, 1],
+    [2.5, 4, 0.5],
+    [3, 4, 0],
+    [0, 1, 3], // little “jump” to keep it lively
+  ];
+
+  let frame = 0;
+  let rafId = null;
+  let lastTime = 0;
+
+  const state = map.__antPath[layerId] = { running: true, rafId: null };
+
+  const step = (t) => {
+    if (!state.running) return;
+
+    // ~10 fps is smooth and cheap
+    if (t - lastTime > 100) {
+      lastTime = t;
+
+      if (map.getLayer(layerId)) {
+        map.setPaintProperty(layerId, "line-dasharray", dashFrames[frame]);
+      } else {
+        // layer removed => stop
+        state.running = false;
+        return;
+      }
+
+      frame = (frame + 1) % dashFrames.length;
+    }
+
+    rafId = requestAnimationFrame(step);
+    state.rafId = rafId;
+  };
+
+  rafId = requestAnimationFrame(step);
+  state.rafId = rafId;
+
+  // stop animation if map is destroyed
+  map.once("remove", () => {
+    state.running = false;
+    if (state.rafId) cancelAnimationFrame(state.rafId);
+  });
+}
+
+async function addSafariAntPathOverlay(map, beforeId, ns) {
+  const srcId = `extra-${ns}-safari-src`;
+  if (map.getSource(srcId)) return;
+
+  const gj = await fetchGeojsonCached(EXTRA_GEOJSON.safari);
+  map.addSource(srcId, { type: "geojson", data: gj });
+
+  // Base line (under) for contrast
+  const baseId = `extra-${ns}-safari-base`;
+  map.addLayer({
+    id: baseId,
+    type: "line",
+    source: srcId,
+    filter: ["==", ["geometry-type"], "LineString"],
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: {
+      "line-color": "rgba(253, 253, 0, 0.65)",
+      "line-width": [
+        "interpolate", ["linear"], ["zoom"],
+        10, 2,
+        14, 3.2,
+        18, 4.2
+      ],
+      "line-opacity": 1
+    }
+  }, beforeId);
+
+  // Animated “ants” (over)
+  const antId = `extra-${ns}-safari-ant`;
+  map.addLayer({
+    id: antId,
+    type: "line",
+    source: srcId,
+    filter: ["==", ["geometry-type"], "LineString"],
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: {
+      "line-color": "#000000",
+      "line-width": [
+        "interpolate", ["linear"], ["zoom"],
+        10, 1.3,
+        14, 2.0,
+        18, 2.6
+      ],
+      "line-dasharray": [0, 4, 6], // ✅ initial frame (animation will update this)
+      "line-opacity": 1
+    }
+  }, beforeId);
+
+  startAntPathAnimation(map, antId);
+
+  // Track for removal with your existing system
+  map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [baseId, antId] });
+}
+
+function initHeroBottomStickyMenu() {
+  const nav = document.getElementById('story-nav');
+  if (!nav) return;
+
+  const setNavHeightVar = () => {
+    document.documentElement.style.setProperty('--story-nav-h', `${nav.offsetHeight}px`);
+  };
+
+  setNavHeightVar();
+  window.addEventListener('resize', setNavHeightVar);
+}
+
+
 /* --------------------------------- START ---------------------------------- */
 window.addEventListener('DOMContentLoaded', () => {
-  initNavbarScroller();
+  initNavbarScroller('.map-list', 'scroll-left', 'scroll-right');
+  initHeroMenuToggle();
   initLazyMaps();
   initLegendObserver();
+  initMiniYouTubeEmbeds();
 });

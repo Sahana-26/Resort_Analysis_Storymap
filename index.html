@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,39 +16,35 @@
 
     <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
     <!-- top navbar start -->
 
     <nav class="navbar" id="start-nav">
-        <div>
-            <img src="images/logo.png" alt="Boche 1000 acre logo" class="navbar-logo ms-2" />
+        <div class="navbar-mini">
+            <img src="images/logo.png" alt="Boche 1000 acre logo" class="navbar-logo1 ms-2" />
         </div>
-        <div class="d-flex m-2">
-            <!-- <div style="font-size: 1.4rem; cursor: pointer;">
-                <i class="fas fa-share-alt me-4"></i>
-            </div> -->
-            <div style="font-size: 1.4rem; cursor: pointer;">
-                <i class="fas fa-ellipsis-h me-2"></i>
+        <div class="d-flex m-2 navbar-right">
+            <div class="navbar-mini navbar-logo2-wrap">
+                <img src="images/agsrt_logo.png" alt="" class="navbar-logo2" />
             </div>
+        </div>
+
         </div>
     </nav>
     <!-- top navbar end -->
 
     <!-- hero img start -->
     <div class="hero position-relative">
-  <video
-    class="hero-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-  >
-    <source src="images/intro.mp4" type="video/mp4" />
-    <!-- optional fallback text -->
-    Your browser does not support the video tag.
-  </video>
-</div>
+        <video id="heroVideo" class="hero-video" autoplay muted playsinline preload="auto">
+            <source src="images/boCHE.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+
+
+
 
     <!-- hero img end -->
 
@@ -55,11 +52,13 @@
         <!-- <h6>Replace with Resort / Author Name</h6> -->
     </div>
 
+    <!-- sticky menu bar start (ONE bar only) -->
     <!-- sticky menu bar start -->
-    <div class="sticky-top bg-dark d-flex" style="z-index: 1030;">
+    <div id="menu-bar" class="menu-bar bg-dark d-flex" style="z-index: 1030;">
         <button class="btn btn-dark me-2" id="scroll-left" aria-label="Scroll navbar left">
-            <i class="fas fa-chevron-left"></i>
+            <i class="fas fa-chevron-left" style="color: white;"></i>
         </button>
+
         <ul class="map-list d-flex flex-row align-items-center justify-content-start">
             <li><a href="#section-01">Master plan</a></li>
             <li><a href="#section-02">Average Wind Speed</a></li>
@@ -83,31 +82,24 @@
             <li><a href="#section-20">Annual Mean Temperature</a></li>
             <li><a href="#section-21">Total Carbon Stock Distribution</a></li>
             <li><a href="#section-22">Topographic Wetness Index (TWI)</a></li>
-            <li><a href="#section-23">Land Occurance Map</a></li>
+            <li><a href="#section-23">Wayanad Historical Landslide</a></li>
         </ul>
+
         <button class="btn btn-dark ms-2" id="scroll-right" aria-label="Scroll navbar right">
-            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-chevron-right" style="color: white;"></i>
         </button>
     </div>
     <!-- sticky menu bar end -->
 
-    <!-- intro / article start -->
-    <article class="w-60">
-        <div>
-            <p>
-                Boche 1000 Acre Resort Storymap presents a spatial narrative of the estate using thematic maps derived from terrain, climate, soil, hydrology, and environmental risk indicators. The atlas-style sections interpret key baseline conditions such as land use/land cover, contours, slope, soil depth and porosity, and land surface temperature to explain how the landscape functions. Climate layers including annual mean temperature, precipitation, humidity, and wind patterns highlight microclimatic variation that directly influences outdoor comfort, vegetation health, and design response. Hazard-focused themes—flood and drought, landslide susceptibility, fire exposure, outbreak estimation, and overall fire risk—identify sensitive zones where development must be controlled or supported with mitigation measures. Carbon stock maps (forest carbon and total carbon) emphasize areas that contribute strongly to ecological value and climate resilience, guiding conservation priorities. The Topographic Wetness Index (TWI) further reveals drainage-sensitive corridors where water accumulates and stability may be reduced. Together, these layers support evidence-based site planning by indicating where construction is suitable, where restoration is needed, and where natural systems should be protected. This storymap is intended to assist designers, planners, and stakeholders in making sustainable, risk-aware decisions while maintaining the estate’s environmental character.
 
-            </p>
-        </div>
-        <div>
-            <!-- <p>
-                All 23 map sections are rendered from Mapbox <em>tileset_id</em> overlays using a single common style:
-                <code>mapbox://styles/midhunagsrt/cm6kc68v700lm01qxdh3x60t1</code>.
-            </p> -->
-        </div>
-    </article>
-    <!-- intro / article end -->
+    <!-- sticky menu bar end -->
 
+
+    <!-- spacer prevents page jump when menu becomes fixed-bottom -->
+    <div id="menu-spacer"></div>
+    <!-- sticky menu bar end -->
+
+    <!-- sticky menu bar end -->
 
     <!-- master plan -->
     <section id="section-01" class="story-section">
@@ -119,83 +111,163 @@
                     <div class="card-body">
                         <h5 class="card-title"> MASTER PLAN</h5>
                         <p class="card-text">
-                           
-The Land Use and Land Cover (LULC) analysis provides a comprehensive understanding of the existing landscape characteristics within the study area. By integrating spatial mapping with area-based statistical assessment, this analysis highlights the distribution of major land-use categories and their corresponding ground-level features. The LULC map, supported by category-wise and feature-wise area statistics, serves as a critical baseline for evaluating environmental sensitivity, development potential, and sustainable land-use planning. This interpretation forms the basis for identifying suitable zones for conservation, infrastructure development, and eco-tourism-oriented activities within the project area.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        The <b>Land Use and Land Cover (LULC) map</b> shows how the resort land is currently being used
+                        and what naturally covers it—such as forest, open land, built-up areas, water bodies, and
+                        activity zones. In simple terms, it explains where nature dominates and where human activity
+                        already exists, helping plan development without disturbing sensitive areas. This gives a clear
+                        picture of how major points of interest fit into the existing landscape.
+
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> are mostly located within forest and plantation
+                                cover, which supports a calm natural setting and cooler micro-climate, but requires
+                                controlled construction to preserve greenery.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, the map shows existing built-up and
+                                open land, making these zones suitable for infrastructure and operational activities
+                                with minimal impact on dense vegetation.</li>
+                            <li><b>The restaurant zone</b> lies near mixed land cover, where preserving surrounding
+                                green patches helps maintain visual appeal and comfort for visitors.</li>
+                            <li><b>The domes and adventure-related areas</b> are placed close to open land and forest
+                                edges, which enhances the experience while allowing flexible, low-impact structures.
+                            </li>
+                            <li><b>The bus stop / proposed entrance</b> is positioned in open or lightly used land,
+                                which is appropriate for access roads, parking, and crowd movement without disturbing
+                                core forest areas.</li>
+                        </ul>
+
+                        Overall, the LULC map helps balance development and conservation by showing where activities
+                        already exist and where natural cover should be protected. Using this information ensures that
+                        buildings and facilities are placed responsibly while preserving the resort’s forest character.
+                        This supports <b>sustainable planning</b>, better <b>aesthetics</b>, and long-term
+                        <b>environmental stability</b>.
 
                         </p>
+
+
                     </div>
                 </div>
 
+                <!-- (optional 2nd card kept invisible in your CSS) -->
                 <div class="card">
                     <div class="card-body">
                         <p class="card-text">
-                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
-                            scroll-zoom is disabled so page scrolling stays smooth.
+                            Tip: click the fullscreen button on the map to enable scroll-zoom…
                         </p>
                     </div>
                 </div>
-
-
             </div>
 
             <div id="legend-01" class="legend hidden">
                 <!-- <h6>Legend</h6> -->
                 <div class="legend-content">Loading…</div>
             </div>
-        </div>
 
+        </div>
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Land Use and Land Cover (LULC) assessment covers a total extent of 4,146,913.81 sq.m (1,024.72 acres). The landscape is predominantly characterized by plantation land use with limited built-up footprint and moderate forest/survey land, indicating a largely eco-sensitive setting with low-density development potential.
-At the category level, plantation land use is the dominant component. Cardamom (Plantation) occupies 1,977,076.75 sq.m (488.55 acres), accounting for 47.68% of the total area, while Tea (Plantation) covers 1,367,735.29 sq.m (337.97 acres), accounting for 32.98%. Together, plantations occupy 3,344,812.04 sq.m (826.52 acres), forming 80.66% of the total area. This dominance reflects a productive plantation landscape suitable for eco-tourism-linked development models that maintain green cover and minimize land transformation.
-Survey / Forest land accounts for 423,650.86 sq.m (104.69 acres), representing 10.22% of the total area. These zones indicate relatively undisturbed or less-modified land and are important for ecological stability, biodiversity support, slope protection, and microclimate regulation. Such areas are best suited for conservation, nature trails, controlled recreation, and buffer zoning.
-
             </p>
         </div>
     </section>
     <!-- master plan end -->
 
-
     <!-- Average_Wind_Speed_Layout -->
+
     <section id="section-02" class="story-section">
         <div class="story-map-block">
-            <div id="map-02" class="map-container" data-legend="legend-02" data-tileset="midhunagsrt.bnq42xt6"></div>
+            <div id="map-02" class="map-container" data-legend="legend-02"></div>
 
             <div class="map-sidebar">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">AVERAGE WIND SPEED</h5>
+
                         <p class="card-text">
-                            The Average Wind Speed map depicts the spatial variation of mean wind velocity across the Boche 1000 Acre Resort area. The color gradation represents zones ranging from very low wind speed to moderate–high wind speed, highlighting the influence of terrain configuration, elevation differences, vegetation density, and built structures on local wind patterns. Wind speed is an important climatic parameter that affects thermal comfort, ventilation potential, structural design, and outdoor activity planning within the resort.
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <!-- <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div> -->
+                        </div>
+
+                        <p>
+                            <b>The Average Wind Speed map</b> shows how strong the wind usually is across the resort
+                            area. In simple terms, <b>low wind feels calm but can be less airy</b>, and <b>higher wind
+                                gives better breeze but needs protection for light structures</b>. This helps explain
+                            comfort and design needs for the major locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>Most of the site</b> falls in low to moderate wind, so overall conditions are
+                                comfortable and not extreme.</li>
+                            <li><b>The eastern side</b> shows slightly higher wind, so open activity/adventure areas get
+                                better airflow, but shade structures, boards, and light roofs should be secured.</li>
+                            <li><b>The entrance + Tea Factory + Office area</b> sits in moderate wind, which supports
+                                natural ventilation without being too harsh for regular movement.</li>
+                            <li><b>The restaurant zone</b> benefits from moderate breeze, making outdoor seating more
+                                comfortable in warm/humid weather.</li>
+                            <li><b>The stay areas (bungalows/cottages)</b> in calmer pockets feel more relaxing, but
+                                building design should support cross-ventilation so rooms don’t feel warm or closed.
+                            </li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the wind map shows the resort has a stable, manageable wind pattern with
+                            slightly breezier pockets. Using this, we can enjoy natural airflow where it helps comfort
+                            and add basic wind protection where exposure is higher.
+                        </p>
+
+
+                        </p>
+
+                        <!-- ✅ LEGEND inside left content section (below text) -->
+                        <div id="legend-02" class="legend hidden">
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- (optional 2nd card kept invisible in your CSS) -->
                 <div class="card">
                     <div class="card-body">
                         <p class="card-text">
-                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
-                            scroll-zoom is disabled so page scrolling stays smooth.
+                            Tip: click the fullscreen button on the map to enable scroll-zoom…
                         </p>
                     </div>
                 </div>
-            </div>
-
-            <div id="legend-02" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
             </div>
         </div>
 
         <div class="map-contents">
-            <p class="styled-paragraph">
-                In the western portion of the study area, wind speeds are predominantly low to very low. These zones are likely sheltered by terrain features and dense vegetation, resulting in reduced airflow. Such calm conditions enhance thermal comfort and are well suited for leisure spaces, cottages, and relaxation zones. However, limited wind movement may reduce natural ventilation, requiring thoughtful building orientation and design to maintain indoor comfort.
-The northern region shows a mix of low to moderate wind speed conditions. This indicates partially open terrain where airflow is present but not intense. These areas are generally favorable for light structures and recreational activities, as moderate wind contributes to comfort without causing structural or operational challenges. Architectural designs in this zone can effectively utilize natural ventilation.
-The central part of the resort, including areas around key facilities, is characterized mainly by moderate wind speeds. This reflects relatively open spaces and transitional terrain conditions that allow smoother air circulation. These zones are advantageous for maintaining pleasant microclimatic conditions, reducing humidity-related discomfort, and supporting outdoor communal areas.
-
-            </p>
+            <p class="styled-paragraph"></p>
         </div>
     </section>
+
     <!-- Average_Wind_Speed_Layout end-->
 
 
@@ -209,29 +281,80 @@ The central part of the resort, including areas around key facilities, is charac
                     <div class="card-body">
                         <h5 class="card-title">CONTOURS</h5>
                         <p class="card-text">
-                            Contour lines are imaginary lines drawn on a map that connect points of equal elevation above mean sea level and are used to represent the shape and relief of the land surface in a two-dimensional form. <br> The spacing of these lines indicates terrain characteristics, where closely spaced contours denote steep slopes, widely spaced contours indicate gentle slopes or relatively flat areas, and closed or irregular patterns represent landforms such as hills, ridges, valleys, and depressions. The contour map of the study area reveals an undulating terrain with localized high and low elevation zones, reflecting natural topographic variability. By interpreting contour patterns, one can understand slope direction, elevation differences, drainage paths, and overall landform structure, making contour maps a fundamental base for slope, hydrological, flood, and landslide analyses, as well as for terrain evaluation, engineering planning, and land-use decision-making.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=4i_6eToM3X8&t=15s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <!-- <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div> -->
+                        </div>
+
+
+                        <p>
+                            <b>The contour map</b> shows how elevation changes across the resort by using lines of equal
+                            height. In simple terms, it helps us understand which important locations sit higher, which
+                            are lower, and how the land naturally slopes between them. This makes it easier to judge
+                            safety, drainage, and ease of development around major points of interest.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The Boche Bungalow area</b> lies on relatively higher contour zones, meaning it
+                                enjoys elevation advantage with better views and natural drainage, making it a stable
+                                and safe stay location.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, the contour lines are more spaced,
+                                showing gentler elevation change, which supports smooth vehicle movement and easier
+                                construction.</li>
+                            <li><b>Near the restaurant</b>, contours indicate moderate elevation variation, so placing
+                                structures along the natural contour direction helps reduce cutting and avoids water
+                                flowing directly into built areas.</li>
+                            <li><b>The domes and adventure entrance</b> fall closer to zones where contours tighten,
+                                meaning the land rises or falls more quickly—this adds visual drama but needs careful
+                                path alignment and safety measures.</li>
+                            <li><b>The bus stop / proposed entrance</b> benefits from being placed in gentler contour
+                                pockets, ensuring safe stopping, turning, and long-term road stability.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the contour map helps match each major location with the natural height and
+                            shape of the land. By following contour patterns, development becomes safer, drainage
+                            remains natural, and unnecessary land cutting is avoided. This results in a resort layout
+                            that feels natural, stable, and well-adapted to the terrain.
+                        </p>
+
+                        </p>
+
+                        <div id="legend-03" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-body">
                         <p class="card-text">
-                            
+
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div id="legend-03" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The contour map represents the topography of the study area using contour lines, which are continuous lines drawn to connect points of equal elevation above mean sea level, allowing the three-dimensional shape of the terrain to be visualized on a two-dimensional map. These lines are shown because elevation itself cannot be displayed directly on a flat surface, and contouring provides a clear way to depict variations in height, slope, and landform. Major contour lines (index contours) are drawn at larger elevation intervals, are usually darker or thicker, and often labeled with elevation values; they provide a clear reference for overall height and major landform patterns. Minor contour lines (intermediate contours) are thinner and drawn between major contours at smaller elevation intervals, capturing subtle changes in terrain and providing finer detail of slopes and surface undulations. Closely spaced contours indicate steep slopes, while widely spaced contours represent gentle slopes or flatter terrain, and closed contours denote hills or depressions. The effects of these contour values are critical for terrain interpretation, as they help identify ridges, valleys, drainage paths, slope stability, and elevation gradients, forming a fundamental base for slope analysis, hydrological modeling, flood assessment, landslide susceptibility studies, and informed land-use and engineering planning.
+
             </p>
         </div>
     </section>
@@ -248,8 +371,63 @@ The central part of the resort, including areas around key facilities, is charac
                     <div class="card-body">
                         <h5 class="card-title">FOREST CARBON STOCK DISTRIBUTION</h5>
                         <p class="card-text">
-                           The Forest Carbon Stock Distribution map represents the spatial variation of forest-linked carbon storage within the Boche 1000 Acre Resort estate boundary by classifying the landscape into Low, Moderate, and High Carbon Stock zones. As indicated by the legend, High Carbon Stock areas are shown in green, Moderate Carbon Stock in a light cream/yellow tone, and Low Carbon Stock in orange, with major places marked separately and the estate boundary outlined for reference.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=vJY3DTaE0sI" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <!-- <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div> -->
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Forest Carbon Stock map</b> shows how much tree cover and stored carbon exists across
+                            the resort area. In simple terms, <b>darker green areas have denser forest and higher
+                                carbon</b>, while <b>lighter or patchy areas have less tree cover</b>. This helps
+                            understand how major points of interest sit within natural forest zones and how development
+                            interacts with existing greenery.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> fall closer to moderate to high forest carbon zones,
+                                which means they benefit from cooler surroundings, better shade, and a more natural
+                                forest feel, but clearing should be minimal to retain this advantage.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, forest cover is lower to moderate,
+                                making these areas easier for access and operations with less impact on dense
+                                vegetation.</li>
+                            <li><b>Near the restaurant</b>, surrounding patches of green indicate existing tree cover,
+                                which helps maintain a pleasant micro-climate and supports outdoor seating comfort if
+                                trees are preserved.</li>
+                            <li><b>The domes and adventure-related zones</b> are closer to mixed forest patches, where
+                                maintaining trees adds to the experience, but construction should avoid high-carbon
+                                pockets to prevent unnecessary ecological loss.</li>
+                            <li><b>The bus stop / proposed entrance</b> lies in lower forest carbon areas, which is
+                                suitable for infrastructure since it avoids cutting dense forest and keeps major tree
+                                zones intact.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, this forest carbon map helps balance development with conservation.
+                            <b>High-carbon forest zones should be preserved</b> for climate comfort, biodiversity, and
+                            resort character, while <b>lower-carbon areas are better suited for infrastructure</b>. This
+                            ensures the resort remains eco-friendly, cooler, and naturally immersive while minimizing
+                            environmental impact.
+                        </p>
+
+                        </p>
+                        <div id="legend-04" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -262,16 +440,12 @@ The central part of the resort, including areas around key facilities, is charac
                 </div>
             </div>
 
-            <div id="legend-04" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                From the spatial pattern, Moderate Carbon Stock (light cream/yellow) dominates most of the estate, suggesting extensive areas of mixed vegetation condition—likely including secondary growth, fragmented canopy, and transitional forest/plantation mosaics that store carbon at a stable but not peak level. The High Carbon Stock (green) patches occur widely as clusters and strips across the estate, indicating zones of denser canopy, healthier vegetation structure, and better biomass retention, which are critical for maintaining overall carbon reserves and ecological stability. Low Carbon Stock (orange) appears as scattered pockets, often aligning with more open or disturbed areas, reflecting reduced canopy density, clearing/edge effects, or degraded vegetation conditions, and therefore lower carbon storage capacity.
-For management and planning, High Carbon Stock zones should be prioritized for strict conservation and minimal disturbance, as they contribute disproportionately to total carbon storage. Moderate zones can support controlled activities, but should be managed with green buffering, enrichment planting, and disturbance limitation to prevent carbon decline. Low Carbon zones are the best candidates for restoration interventions (assisted regeneration, native afforestation, soil/vegetation improvement) to increase sequestration potential and strengthen long-term climate resilience of the estate. 
+
             </p>
         </div>
     </section>
@@ -288,8 +462,58 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                     <div class="card-body">
                         <h5 class="card-title">FIRE EXPOSURE INDEX</h5>
                         <p class="card-text">
-                            A Fire Exposure Index (FEI) map is a thematic map that shows the spatial distribution of potential fire risk within an area by combining multiple factors that influence the likelihood of fire ignition and spread, such as vegetation type and density, terrain (slope and aspect), dryness or moisture conditions, and accessibility. The map does not show actual fires, but rather identifies areas that are more or less exposed to fire hazards under favourable conditions. We create a Fire Exposure Index map to identify very low to very high fire risk zones, support land-use and site planning, guide the placement of infrastructure and facilities, and assist in fire prevention, mitigation, and emergency preparedness. In hilly and forested regions like the study area, this map is especially important for reducing damage to property and ecosystems, improving safety, planning fuel-management measures, and supporting informed decision-making for sustainable development and disaster risk management.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Average Wind Speed map</b> shows how strong the wind usually is across the resort
+                            area. In simple terms, <b>low wind feels calm but can be less airy</b>, and <b>higher wind
+                                gives better breeze but needs protection for light structures</b>. This helps explain
+                            comfort and design needs for the major locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>Most of the site</b> falls in low to moderate wind, so overall conditions are
+                                comfortable and not extreme.</li>
+                            <li><b>The eastern side</b> shows slightly higher wind, so open activity/adventure areas get
+                                better airflow, but shade structures, boards, and light roofs should be secured.</li>
+                            <li><b>The entrance + Tea Factory + Office area</b> sits in moderate wind, which supports
+                                natural ventilation without being too harsh for regular movement.</li>
+                            <li><b>The restaurant zone</b> benefits from moderate breeze, making outdoor seating more
+                                comfortable in warm/humid weather.</li>
+                            <li><b>The stay areas (bungalows/cottages)</b> in calmer pockets feel more relaxing, but
+                                building design should support cross-ventilation so rooms don’t feel warm or closed.
+                            </li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the wind map shows the resort has a stable, manageable wind pattern with
+                            slightly breezier pockets. Using this, we can enjoy natural airflow where it helps comfort
+                            and add basic wind protection where exposure is higher.
+                        </p>
+
+                        </p>
+
+                        <div id="legend-05" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -303,15 +527,12 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                 </div>
             </div>
 
-            <div id="legend-05" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Fire Exposure Index map represents the spatial variation of potential fire risk across the Boche 1000 Acre Resort area by integrating factors such as vegetation cover, terrain characteristics, and environmental conditions that influence fire ignition and spread. The colour gradient from light green to dark red indicates an increasing level of fire exposure, where light green areas represent very low to low fire risk, typically associated with moist zones, sparse or less flammable vegetation, gentle terrain, or areas with better natural fire resistance and management accessibility. Yellow to light orange tones indicate moderate fire exposure, reflecting transitional areas with seasonal dryness, mixed vegetation, and moderate fuel availability that may support fire spread under favorable conditions. Dark orange to dark red areas represent high to very high fire exposure, commonly linked to dense or dry vegetation, steeper slopes, higher fuel continuity, and reduced moisture, where fires can ignite easily and spread rapidly with greater intensity. The effects of increasing fire exposure values are critical for planning and management, as very low and low risk zones are relatively safer for development and routine activities, moderate risk zones require preventive measures and monitoring, and high to very high risk zones demand strict fire management strategies, fuel reduction, controlled access, and emergency preparedness to minimize potential damage to infrastructure, ecology, and human safety.
+
             </p>
         </div>
     </section>
@@ -328,8 +549,60 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                     <div class="card-body">
                         <h5 class="card-title">FIRE OUTBREAK ESTIMATION </h5>
                         <p class="card-text">
-                            A Fire Outbreak Estimation Map is a thematic map that predicts the likelihood and potential severity of fire occurrence and spread within an area by integrating factors such as vegetation type and fuel load, terrain characteristics (slope and aspect), moisture conditions, and environmental setting. The map does not show existing fires; instead, it highlights zones where fires are more likely to ignite and develop into outbreaks under favourable conditions. We create a Fire Outbreak Estimation Map to identify low, moderate, and high outbreak-prone areas, support risk-informed land-use and site planning, guide the placement and protection of infrastructure, and assist in fire prevention, mitigation, and emergency response planning. In forested and hilly regions, this map is especially important for reducing fire damage, prioritizing fuel management and monitoring efforts, improving preparedness, and supporting sustainable development and disaster risk reduction strategies.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Fire Outbreak Estimation map</b> explains where a fire is more likely to start
+                            (ignite) within the resort landscape. It does not describe damage or vulnerability, but only
+                            the probability of fire initiation based on vegetation dryness and local conditions. This
+                            helps identify zones where preventive control is most critical.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay zones</b> fall largely within low to moderate outbreak areas,
+                                meaning the chance of fire starting here is relatively low if basic housekeeping and
+                                vegetation control are maintained.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, the outbreak probability is low, making
+                                these areas safer from accidental ignition caused by daily activities or vehicle
+                                movement.</li>
+                            <li><b>The restaurant area</b> lies in moderate outbreak zones, so sparks, open flames, or
+                                unmanaged dry waste can increase ignition chances if not controlled properly.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, the map shows moderate to high
+                                outbreak potential, indicating a higher chance of fire starting due to surrounding
+                                vegetation and open natural conditions—strict fire-use rules are essential here.</li>
+                            <li><b>The bus stop / proposed entrance</b> is located in lower outbreak zones, which is
+                                important for safe gathering, evacuation readiness, and emergency response access.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the Fire Outbreak map helps pinpoint where fires are more likely to begin,
+                            not where they will cause the most damage. By focusing prevention, monitoring, and
+                            restrictions in high-outbreak zones, accidental fire ignition can be significantly reduced.
+                            This strengthens early fire prevention and supports safer resort management.
+                        </p>
+
+                        </p>
+                        <div id="legend-06" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -343,15 +616,12 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                 </div>
             </div>
 
-            <div id="legend-06" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Fire Outbreak Estimation map represents the probable intensity and likelihood of fire occurrence and spread across the Boche 1000 Acre Resort area based on terrain conditions, vegetation characteristics, and environmental factors influencing fire behaviour. The colour gradient from light yellow to orange to dark red indicates increasing levels of fire outbreak potential, where light yellow areas represent low outbreak zones with higher moisture availability, less continuous or less flammable vegetation, and relatively safer conditions with minimal fire spread potential. Orange areas indicate moderate outbreak zones, where seasonal dryness, mixed vegetation, and moderate fuel continuity can support fire ignition and limited spread under favourable conditions. Dark red areas represent high outbreak zones, characterized by dense or dry vegetation, higher fuel loads, steeper or complex terrain, and reduced moisture, where fires can ignite easily, spread rapidly, and become difficult to control. The effects of these values are crucial for site planning and risk management, as low outbreak zones are comparatively safe for routine activities and development, moderate outbreak zones require monitoring and preventive measures, and high outbreak zones demand strict fire control strategies, fuel management, controlled access, and emergency preparedness to reduce potential damage to life, infrastructure, and the surrounding environment.
+
             </p>
         </div>
     </section>
@@ -368,8 +638,62 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                     <div class="card-body">
                         <h5 class="card-title">FIRE RISK ASSESSMENT</h5>
                         <p class="card-text">
-                            A Fire Risk Assessment Map is a thematic map that evaluates and depicts the overall likelihood and potential severity of fire hazards within an area by integrating multiple factors such as fire exposure, fire outbreak potential, vegetation type and fuel load, terrain characteristics, and environmental conditions. The map does not represent active fires; instead, it classifies the landscape into very low, low, moderate, high, and very high fire risk zones, indicating where fires are more likely to occur and cause damage. We create a Fire Risk Assessment Map to support informed land-use and site planning, guide the safe placement and design of infrastructure, prioritize fire prevention and mitigation measures, and enhance emergency preparedness and response planning. In forested and hilly regions, this map is especially important for minimizing risks to life and property, protecting ecological resources, managing fuel loads, and promoting sustainable development through proactive disaster risk management.
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <p>
+                            <b>The Fire Risk map</b> represents the combined effect of fire outbreak probability,
+                            exposure, and potential impact on people, infrastructure, and activities. In simple terms,
+                            it answers <b>“how dangerous a fire would be if it occurs”</b>, not just where it may start
+                            or spread. This helps prioritize safety planning and protection for major points of
+                            interest.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> mostly fall under low to moderate fire risk, meaning
+                                even if a fire occurs nearby, the overall impact on guests and structures is relatively
+                                manageable with standard safety measures.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, fire risk remains low, which is ideal
+                                for continuous operations, emergency access, and evacuation movement.</li>
+                            <li><b>The restaurant zone</b> lies within moderate fire risk areas, indicating that while
+                                fire occurrence may not be frequent, the presence of people and activity increases
+                                potential impact—fire-safe design and clear surroundings are important.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, the map shows high to very high fire
+                                risk, meaning a fire here could cause greater damage due to terrain, vegetation, and
+                                usage—this area needs strong mitigation measures and strict controls.</li>
+                            <li><b>The bus stop / proposed entrance</b> is mostly in low-risk zones, which is critical
+                                for functioning as a safe assembly and evacuation point during emergencies.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the Fire Risk map highlights where a fire would cause the most harm, not
+                            just where it might start. By placing high-occupancy facilities in low-risk zones and
+                            strengthening mitigation in high-risk areas, overall safety can be significantly improved.
+                            This supports informed decision-making, safer resort operations, and effective emergency
+                            preparedness.
+                        </p>
+
+                        </p>
+                        <div id="legend-07" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -383,15 +707,11 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                 </div>
             </div>
 
-            <div id="legend-07" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Fire Risk Assessment map represents the overall level of fire hazard and potential impact across the Boche 1000 Acre Resort area by integrating fire exposure, outbreak potential, vegetation characteristics, and terrain conditions. The color gradient from light yellow to dark red indicates an increasing degree of fire risk, where light yellow areas represent very low to low fire risk, typically associated with higher moisture availability, less flammable vegetation, gentler terrain, and comparatively stable conditions. Orange tones indicate moderate fire risk, reflecting areas with seasonal dryness, mixed vegetation, and sufficient fuel continuity that can support fire ignition and limited spread under favorable conditions. Dark red areas represent high to very high fire risk, commonly linked to dense or dry vegetation, higher fuel loads, steeper or complex terrain, and reduced moisture, where fires can ignite easily, spread rapidly, and cause severe damage. The effects of these values are critical for decision-making, as very low and low risk zones are relatively safer for development and routine activities, moderate risk zones require preventive measures and monitoring, and high to very high risk zones demand strict fire management strategies, controlled development, fuel reduction, and strong emergency preparedness to minimize risks to life, property, and the environment.
             </p>
         </div>
     </section>
@@ -408,8 +728,60 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                     <div class="card-body">
                         <h5 class="card-title">FLOOD AND DROUGHT MAP</h5>
                         <p class="card-text">
-                            A Flood and Drought Map is a thematic map that identifies and displays areas susceptible to hydrological extremes, namely flooding and drought, based on terrain characteristics, drainage patterns, water accumulation potential, and moisture conditions. The map does not show actual flood or drought events; instead, it highlights zones where excess water accumulation may lead to flooding and areas where limited water availability may result in drought stress. We create a Flood and Drought Map to support sustainable land-use planning, water resource management, and disaster risk reduction, helping planners and decision-makers understand where water-related hazards are most likely to occur. This map is especially important for guiding infrastructure development, designing drainage and water-harvesting systems, prioritizing flood mitigation and drought management measures, protecting ecosystems, and improving preparedness and resilience against climate variability and extreme rainfall or dry conditions.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=9hQZCiZ21fk" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=O5a6yHSI0L0" aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <p>
+                            <b>The Flood and Drought map</b> explains how different parts of the resort respond to
+                            excess water (flood) and water scarcity (drought) based on terrain and hydrological
+                            behaviour. In simple terms, it shows where water tends to accumulate during heavy rains and
+                            which areas dry out faster during dry seasons. This helps understand long-term water-related
+                            comfort and safety for major resort locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> lie mostly in moderate to low flood and drought
+                                zones, meaning they are less likely to face waterlogging in monsoons or extreme dryness
+                                in summer, making them suitable for accommodation.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, conditions are largely balanced, with
+                                low flood influence and manageable drought exposure, which supports year-round access
+                                and operations.</li>
+                            <li><b>The restaurant zone</b> falls in a moderate condition area, so proper surface
+                                drainage is important during rains, while water storage planning helps during drier
+                                periods.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, patches of flood-prone areas are
+                                visible, meaning heavy rains can lead to temporary water accumulation—raised pathways
+                                and clear drainage channels are necessary.</li>
+                            <li><b>The bus stop / proposed entrance</b> is mostly located in lower flood-risk zones,
+                                which is important for uninterrupted access and safe movement during monsoon conditions.
+                            </li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, this map helps balance planning for both too much water and too little
+                            water. By keeping key facilities away from flood-prone pockets and planning storage and
+                            drainage in drought-affected zones, water-related disruptions can be minimized. This ensures
+                            smoother resort operations, better guest comfort, and climate-resilient planning.
+                        </p>
+
+                        </p>
+                        <div id="legend-08" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -423,15 +795,11 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                 </div>
             </div>
 
-            <div id="legend-08" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Flood and Drought map represents the spatial variation of hydrological extremes, showing areas prone to drought conditions as well as zones susceptible to flooding across the study area. The colour scheme from dark black to light blue indicates a transition from drought-dominated risk to flood-dominated risk, where dark black areas represent severe drought or very high drought risk, typically associated with elevated terrain, well-drained soils, low water retention, and limited surface runoff, leading to water scarcity and stress on vegetation and water supply. Brown to light yellow shades indicate moderate to low drought risk or safe/transition zones, reflecting balanced moisture conditions with relatively stable hydrology. Light green areas represent moderate flood risk, often occurring in gently sloping or concave terrains where seasonal water accumulation takes place, while light blue areas indicate severe flood or very high flood risk, commonly found in low-lying zones, valley bottoms, and drainage convergence areas where runoff accumulates rapidly during heavy rainfall. The effects of these values are significant for planning and management: very high drought risk zones require water conservation and drought-resilient land use, low-risk zones are relatively stable for development, and high to very high flood risk zones demand strict drainage planning, flood mitigation measures, controlled construction, and preparedness strategies to reduce damage to infrastructure, ecosystems, and human activities.
             </p>
         </div>
     </section>
@@ -448,8 +816,60 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                     <div class="card-body">
                         <h5 class="card-title">ANNUAL MEAN RELATIVE HUMIDITY</h5>
                         <p class="card-text">
-                            The Annual Mean Relative Humidity map illustrates the spatial distribution of average atmospheric moisture across the Boche 1000 Acre Resort area. The color gradation represents a transition from very low to very high relative humidity zones, reflecting the influence of topography, vegetation cover, proximity to built-up areas, and local micro-climatic conditions. Relative humidity plays a crucial role in human comfort, building material performance, landscape planning, and long-term climatological assessment of the site.
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=CopQid4hOAs" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=AP6ocLg-xXk" aria-label="YouTube video 2">
+                            </div>
+                        </div>
+                        <p>
+                            <b>The Annual Mean Relative Humidity map</b> shows how “moist” the air usually feels across
+                            different parts of the resort. In simple terms, <b>higher humidity feels more sticky and
+                                increases chances of damp walls/mould</b>, while <b>lower humidity feels drier and more
+                                comfortable</b>. This helps understand guest comfort and building maintenance needs
+                            around the major resort locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The main entrance and Tea Factory zone</b> falls in a higher-humidity belt, so shaded
+                                areas may feel warmer, and buildings here need better airflow and moisture-safe
+                                finishes.</li>
+                            <li><b>The restaurant area</b> also lies in a high to very high humidity pocket, so outdoor
+                                seating comfort depends on good ventilation, and kitchens/storage should be protected
+                                from dampness.</li>
+                            <li><b>The bungalow / stay areas</b> are mostly in moderate humidity zones, which is
+                                generally more comfortable for guests, with fewer damp-related issues if rooms have
+                                cross-ventilation.</li>
+                            <li><b>The domes and activity areas</b> fall in moderate to high humidity, so materials and
+                                interiors should be chosen to resist moisture, and ventilation becomes important to
+                                avoid condensation.</li>
+                            <li><b>The bus stop / proposed entrance</b> appears closer to moderate humidity, which is
+                                fine for waiting areas, but covered seating should still allow breeze so the space
+                                doesn’t feel muggy.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the humidity map highlights where the resort will feel more “muggy” and
+                            where it will feel more “airy.” High-humidity zones need stronger ventilation,
+                            moisture-proof materials, and better upkeep to prevent dampness. This improves guest
+                            comfort, protects interiors, and reduces long-term maintenance issues.
+                        </p>
+
+                        </p>
+                        <div id="legend-09" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -463,16 +883,11 @@ For management and planning, High Carbon Stock zones should be prioritized for s
                 </div>
             </div>
 
-            <div id="legend-09" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                In the western part of the study area, relative humidity levels are predominantly high to very high. These zones are likely associated with dense vegetation cover, relatively undisturbed terrain, and reduced exposure to built-up heat sources. High humidity in this region supports rich vegetation growth and contributes to a cooler microclimate, making it suitable for natural landscapes, eco-tourism features, and open recreational spaces. However, prolonged high humidity may require careful consideration in building material selection to prevent moisture-related deterioration.
-The northern region shows moderate to high relative humidity conditions. This indicates a balanced microclimate with sufficient atmospheric moisture but less saturation compared to the western zones. Such conditions are generally favorable for both vegetation and limited infrastructure development, offering acceptable thermal comfort levels with manageable moisture impacts. Proper ventilation and drainage design can effectively mitigate humidity-related concerns in this area.
 
             </p>
         </div>
@@ -489,11 +904,65 @@ The northern region shows moderate to high relative humidity conditions. This in
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">LANDSLIDE ECHO-CHANGE ASSESSMENT<h5>
-                        <p class="card-text">
-                            A Landslide Echo-Change Assessment Map is a thematic map that identifies and evaluates areas of landslide susceptibility by detecting terrain changes and geomorphic responses (echo-changes) caused by factors such as slope instability, surface deformation, moisture variation, and past or incipient landslide activity. The term echo-change refers to subtle changes in terrain behaviour often captured through terrain models, surface roughness, drainage response, and landform modification that indicate zones where the ground has responded to stress or instability. This map does not show active landslides alone; instead, it highlights areas that are stable, moderately unstable, or highly prone to future landslide activity.
-We create a Landslide Echo-Change Assessment Map to understand slope stability conditions, identify high-risk zones, and support hazard-informed planning and mitigation. It is especially important in hilly and landslide-prone regions for guiding land-use decisions, infrastructure placement, slope stabilization measures, drainage planning, and disaster preparedness. By identifying low to very high susceptibility zones, the map helps reduce risks to life and property, supports early warning and monitoring strategies, and promotes sustainable and safe development in terrain-sensitive environments.
+                                <p class="card-text">
 
-                        </p>
+                                    <!-- ✅ image + video placeholders (side-by-side) -->
+                                <div class="sidebar-media">
+                                    <!-- YOUTUBE (was Image Placeholder) -->
+                                    <div class="media-box media-youtube"
+                                        data-youtube="https://www.youtube.com/watch?v=krJLnXpemtQ"
+                                        aria-label="YouTube video 1">
+                                    </div>
+
+                                    <!-- YOUTUBE (was Video Placeholder) -->
+                                    <div class="media-box media-youtube"
+                                        data-youtube="https://www.youtube.com/watch?v=N-gXK72VMWs"
+                                        aria-label="YouTube video 2">
+                                    </div>
+                                </div>
+
+                                <p>
+                                    <b>The Landslide Susceptibility map</b> explains how likely the land is to fail or
+                                    slide, based on slope, terrain condition, and past surface disturbance indicators.
+                                    In simple terms, <b>green areas are more stable</b>, while <b>yellow to brown areas
+                                        indicate increasing chances of slope movement</b>, especially during heavy
+                                    rains. This helps understand how safe the major resort locations are with respect to
+                                    ground stability.
+                                </p>
+
+                                <p>
+                                <ul>
+                                    <li><b>The bungalow and stay areas</b> largely fall within low landslide
+                                        susceptibility zones, meaning the ground is relatively stable and suitable for
+                                        permanent structures with normal drainage support.</li>
+                                    <li><b>Around the main entrance and Tea Factory</b>, the terrain is mostly stable,
+                                        which supports safe access, vehicle movement, and long-term infrastructure use.
+                                    </li>
+                                    <li><b>The restaurant zone</b> lies close to moderate susceptibility areas, so
+                                        construction here should follow contour-aligned design and ensure proper surface
+                                        and subsurface drainage to avoid slope stress.</li>
+                                    <li><b>Near the domes and adventure-related zones</b>, patches of moderate to high
+                                        susceptibility are visible, indicating steeper or disturbed slopes—lightweight
+                                        structures and reinforced pathways are more appropriate here.</li>
+                                    <li><b>The bus stop / proposed entrance</b> is positioned in low susceptibility
+                                        zones, which is important for safety, emergency access, and uninterrupted
+                                        movement during monsoon seasons.</li>
+                                </ul>
+                                </p>
+
+                                <p>
+                                    <b>Overall</b>, the landslide map highlights where the ground is naturally stable
+                                    and where extra care is required. By keeping permanent and high-occupancy facilities
+                                    in low-susceptibility areas and limiting heavy construction in sensitive zones,
+                                    landslide-related risks can be minimized. This supports safer development, long-term
+                                    stability, and terrain-sensitive resort planning.
+                                </p>
+
+                                </p>
+                                <div id="legend-10" class="legend hidden">
+                                    <!-- <h6>Legend</h6> -->
+                                    <div class="legend-content">Loading…</div>
+                                </div>
                     </div>
                 </div>
 
@@ -507,15 +976,11 @@ We create a Landslide Echo-Change Assessment Map to understand slope stability c
                 </div>
             </div>
 
-            <div id="legend-10" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Landslide Echo-Change Assessment Map represents the spatial distribution of landslide susceptibility and terrain response to geomorphic and hydrological changes, derived from factors such as slope, terrain roughness, drainage behavior, moisture accumulation, and evidence of past landslide activity (echo-change zones). The color scheme from dark green to dark brown indicates increasing susceptibility levels, where dark green areas represent low susceptibility, corresponding to gentle slopes, relatively stable terrain, good drainage, and minimal surface disturbance, making them generally safe for development and routine activities. Light green to yellow shades indicate moderate susceptibility, reflecting moderately sloping terrain with seasonal moisture influence and limited instability potential under intense rainfall. Orange to brown tones denote high susceptibility, associated with steeper slopes, higher runoff concentration, and reduced soil or rock stability, while dark brown areas represent very high susceptibility, highlighting zones of severe instability such as steep or concave slopes, saturated or weathered materials, and areas showing echo-change signatures of past or active landslide movements. The effects of these susceptibility values are critical for hazard management and planning, as low-susceptibility zones are suitable for infrastructure development, moderate zones require careful design and drainage control, and high to very high susceptibility zones demand strict land-use regulation, slope stabilization, continuous monitoring, and avoidance where possible to minimize risks to life, property, and the environment.
             </p>
         </div>
     </section>
@@ -532,8 +997,58 @@ We create a Landslide Echo-Change Assessment Map to understand slope stability c
                     <div class="card-body">
                         <h5 class="card-title">LAND SURFACE TEMPERATURE</h5>
                         <p class="card-text">
-                            The Land Surface Temperature (LST) map illustrates the spatial variation of surface heating across the Boche 1000 Acre Resort area. The color gradations represent a transition from very low and low LST zones (blue shades) to high and very high LST zones (orange to red shades). This temperature variation reflects differences in vegetation density, surface material characteristics, moisture availability, terrain exposure, and localized human influence, all of which are important for microclimate-sensitive resort planning and sustainable development. 
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=1I_vTgIcNzI" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=vkzqCSh5eLk" aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Land Surface Temperature (LST) map</b> shows how hot the ground surface becomes
+                            across different parts of the resort, based on satellite data. In simple terms, <b>cooler
+                                areas feel more comfortable</b>, while <b>hotter zones store more heat and feel
+                                warmer</b>, especially during the day. This helps understand thermal comfort and heat
+                            stress around the major resort locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> mostly fall within low to moderate temperature zones,
+                                meaning these areas remain relatively cooler and more comfortable for guests.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, surface temperatures are moderate, so
+                                shaded walkways and tree cover help reduce heat build-up during peak hours.</li>
+                            <li><b>The restaurant zone</b> lies close to moderate to high temperature patches, which can
+                                feel warmer—natural shading, reflective roofing, and ventilation help maintain comfort.
+                            </li>
+                            <li><b>Near the domes and adventure-related zones</b>, higher surface temperatures are
+                                visible, meaning open ground heats up faster and requires shading or timed activity
+                                planning.</li>
+                            <li><b>The bus stop / proposed entrance</b> shows moderate temperature levels, where covered
+                                seating and airflow are important to avoid heat discomfort while waiting.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the LST map highlights where the site naturally stays cool and where heat
+                            builds up. Preserving vegetation, adding shade, and using heat-friendly materials in warmer
+                            zones can significantly improve comfort. This supports better micro-climate planning and a
+                            more pleasant guest experience throughout the resort.
+                        </p>
+
+                        </p>
+                        <div id="legend-11" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -547,18 +1062,11 @@ We create a Landslide Echo-Change Assessment Map to understand slope stability c
                 </div>
             </div>
 
-            <div id="legend-11" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                In the western part of the study area, LST is predominantly low to very low, indicating relatively cooler surface conditions. These zones are typically associated with better vegetation cover, higher moisture retention, and reduced surface exposure, which helps limit heat buildup. Such areas are favorable for eco-sensitive development, nature trails, outdoor recreation, and guest zones that benefit from naturally cooler microclimates. 
-The central region shows a largely low LST background with small scattered variations, suggesting generally stable surface conditions with moderate shading and moisture presence. These areas can support development, but planning should still prioritize green buffers, shaded circulation corridors, and climate-responsive building placement to preserve thermal comfort. 
-The eastern and south-eastern portions of the site exhibit high to very high LST patches, indicating localized heat concentration or “hotspot” zones. These warmer surfaces are commonly linked to lower vegetation cover, exposed soil/rock surfaces, drier ground conditions, or higher solar exposure, which can increase thermal stress and reduce outdoor comfort. Such zones may require heat-mitigation measures such as enhanced plantation, soil stabilization, reflective paving, shaded sit-outs, and careful selection of construction materials to reduce heat absorption.
-
             </p>
         </div>
     </section>
@@ -575,8 +1083,28 @@ The eastern and south-eastern portions of the site exhibit high to very high LST
                     <div class="card-body">
                         <h5 class="card-title">LAND USE AND LAND COVER</h5>
                         <p class="card-text">
-                            The Land Use and Land Cover (LULC) analysis provides a comprehensive understanding of the existing landscape characteristics within the Boche 1000 Acre Resort area. By integrating spatial mapping with area-based statistical assessment, this analysis highlights the distribution of major land-use categories and their corresponding ground-level features. The LULC map, supported by category-wise and detailed feature-wise area statistics, serves as a critical baseline for evaluating environmental sensitivity, development potential, and sustainable land-use planning. This interpretation forms the basis for identifying suitable zones for conservation, infrastructure development, and eco-tourism-oriented activities within the study area.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=vbP-o6-ETuA" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <!-- <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div> -->
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        Continue your remaining text content here…
                         </p>
+                        <div id="legend-12" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -590,19 +1118,11 @@ The eastern and south-eastern portions of the site exhibit high to very high LST
                 </div>
             </div>
 
-            <div id="legend-12" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Land Use and Land Cover (LULC) assessment of the Boche 1000 Acre Resort area covers a total extent of 4,146,913.81 sq.m (1,024.72 acres). The landscape is predominantly characterized by plantation and natural land covers, with limited built-up and water-related features, indicating a largely eco-sensitive and low-density development environment.
-At a category level, plantation land use forms the dominant component, occupying 80.66% of the total area, comprising Cardamom plantations (47.68% | 488.55 acres) and Tea plantations (32.98% | 337.97 acres). This dominance reflects an economically productive landscape that also supports agro-forestry, eco-tourism, and landscape-integrated resort development.
-Forest and survey land accounts for 10.22% (104.69 acres), representing relatively undisturbed natural zones that contribute to biodiversity conservation, slope stability, and microclimatic regulation. These areas are best suited for conservation-oriented activities, trekking routes, and low-impact recreation.
-Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating minimal existing development. A detailed breakdown of built-up components shows that this category includes buildings, tea factories, parking areas, roads, check dams, water storage structures, public utilities, adventure spots, and bird sanctuary-related infrastructure. Among these, road networks alone account for 25.46 acres (2.48%), supporting accessibility without excessive land transformation.
-
             </p>
         </div>
     </section>
@@ -619,8 +1139,60 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
                     <div class="card-body">
                         <h5 class="card-title">PROPOSAL FOR POOL CONSTRUCTION</h5>
                         <p class="card-text">
-                            The layout identifies pool development suitability within the Boche 1000 Acre Resort estate boundary. The green patch represents the final suitability output, indicating the broader zone that meets the selected criteria for pool construction. Within this suitable zone, the two blue polygons represent the final shortlisted pool-suitable locations (recommended candidate footprints) derived after applying the final selection step.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Pool Suitability map</b> explains where swimming pools can be safely and practically
+                            constructed based on terrain stability, drainage behaviour, and surrounding land conditions.
+                            In simple terms, it highlights locations where water can be managed easily without causing
+                            seepage, erosion, or structural stress. This helps ensure pools are placed in areas that are
+                            safe, sustainable, and comfortable for users.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The proposed pool locations</b> are identified within high-suitability zones, meaning
+                                the ground here is stable, relatively level, and less prone to waterlogging or excessive
+                                runoff.</li>
+                            <li><b>These zones</b> are away from steep slopes and drainage paths, reducing the risk of
+                                soil erosion, seepage issues, or structural damage to the pool over time.</li>
+                            <li><b>The proximity to existing buildings and activity areas</b> ensures easy access for
+                                guests while avoiding disturbance to natural terrain and vegetation.</li>
+                            <li><b>Areas outside the highlighted suitability zones</b> are less ideal due to uneven
+                                terrain or drainage influence, which would increase construction complexity and
+                                maintenance costs.</li>
+                            <li><b>Keeping pools within the marked suitable zones</b> also helps manage water
+                                circulation and safety, especially during heavy rainfall periods.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, this map ensures pools are planned in locations that balance safety,
+                            comfort, and long-term durability. By avoiding sensitive terrain and concentrating pools in
+                            suitable areas, construction risks and maintenance challenges are minimized. This supports
+                            safe recreational use while respecting the natural landscape of the resort.
+                        </p>
+
+                        </p>
+                        <div id="legend-13" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -634,15 +1206,11 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
                 </div>
             </div>
 
-            <div id="legend-13" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                Among these two shortlisted options, the site located closer to the bungalow region is the most suitable. This candidate falls within the core of the high-suitability zone (green) and is therefore considered the preferred location for pool planning and design, while the second blue polygon remains an alternate suitable option. The surrounding green suitability area can be treated as a supporting buffer for micro-adjustments in pool siting, access, and auxiliary facility planning, with final confirmation recommended through field verification.
             </p>
         </div>
     </section>
@@ -659,8 +1227,60 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
                     <div class="card-body">
                         <h5 class="card-title">ANNUAL MEAN PRECIPITATION</h5>
                         <p class="card-text">
-                            The Annual Mean Precipitation map illustrates the spatial distribution of long-term average rainfall across the Boche 1000 Acre Resort area. The variation in precipitation intensity reflects the influence of local topography, elevation, and micro-climatic conditions, which play a critical role in controlling surface runoff, soil moisture availability, drainage behavior, and overall site suitability for development.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=MI-z2MxQ5nE" aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=ncORPosDrjI" aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Annual Mean Precipitation map</b> shows how much rainfall different parts of the
+                            resort receive on average every year. In simple terms, <b>darker blue areas receive more
+                                rain</b>, while <b>lighter shades receive comparatively less</b>. This helps understand
+                            water availability, drainage needs, and seasonal comfort around major resort locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> lie mostly in moderate to high rainfall zones, which
+                                supports lush surroundings and cooler conditions, but requires well-designed roof
+                                drainage and slope protection.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, rainfall levels are moderate, making
+                                these areas manageable for access roads and daily operations with standard stormwater
+                                drains.</li>
+                            <li><b>The restaurant zone</b> falls within a moderate to high precipitation belt, so
+                                surface runoff management and covered movement paths are important during monsoon
+                                periods.</li>
+                            <li><b>Near the domes and adventure-related areas</b>, higher rainfall pockets are visible,
+                                meaning trails and activity zones need erosion control, steps, and proper surface
+                                treatment to remain safe in wet conditions.</li>
+                            <li><b>The bus stop / proposed entrance</b> is located in a moderate rainfall zone, which is
+                                suitable for year-round access if proper drainage and non-slippery surfaces are
+                                provided.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the precipitation map highlights where rainwater impact is stronger and
+                            where it is more balanced. By planning drainage, pathways, and building design according to
+                            rainfall intensity, water-related disruptions can be reduced. This supports safer movement,
+                            better water management, and resilient resort operations during monsoon seasons.
+                        </p>
+
+                        </p>
+                        <div id="legend-14" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -674,17 +1294,11 @@ Built-up land occupies only 6.43% (65.84 acres) of the total area, indicating mi
                 </div>
             </div>
 
-            <div id="legend-14" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-               The western part of the study area is characterized by low to very low annual precipitation, indicating relatively drier conditions. These zones experience reduced surface runoff and lower soil moisture availability, which may limit natural vegetation growth but also reduce the risk of waterlogging and erosion. Such conditions are generally favorable for development, provided adequate water supply planning is ensured.
-The northern region shows a transition from low to moderate precipitation, suggesting balanced rainfall conditions. These areas receive sufficient rainfall to support vegetation while maintaining manageable drainage characteristics. However, seasonal rainfall concentration may still lead to localized runoff, necessitating controlled drainage measures in developed zones.
-
             </p>
         </div>
     </section>
@@ -701,8 +1315,61 @@ The northern region shows a transition from low to moderate precipitation, sugge
                     <div class="card-body">
                         <h5 class="card-title">ROAD NETWORK</h5>
                         <p class="card-text">
-                            The Road Network map depicts the spatial distribution and hierarchy of transportation routes across the Boche 1000 Acre Resort area, classified into primary, secondary, and tertiary roads. This classification reflects varying levels of accessibility, connectivity, and usage, which are critical for transportation planning, emergency access, tourism development, and recreational activities.
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Road Network map</b> shows how roads are laid out across the resort and how different
+                            areas are connected through primary, secondary, and internal access roads. In simple terms,
+                            it explains how guests, staff, and service vehicles can move safely and efficiently within
+                            the property. This helps understand accessibility and movement around major points of
+                            interest.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The main entrance and Tea Factory area</b> is well connected by primary and secondary
+                                roads, making it suitable for regular vehicle movement, deliveries, and emergency
+                                access.</li>
+                            <li><b>The bungalow and stay areas</b> are connected through secondary and internal roads,
+                                which helps limit heavy traffic while maintaining calm and privacy for guests.</li>
+                            <li><b>The restaurant zone</b> sits along accessible internal roads, allowing smooth guest
+                                movement while avoiding direct exposure to high-speed or heavy vehicle routes.</li>
+                            <li><b>The domes and adventure-related areas</b> are reached mainly through narrower
+                                internal roads and trails, which suits controlled access and preserves the natural
+                                terrain character.</li>
+                            <li><b>The bus stop / proposed entrance</b> is positioned along a clearly connected road
+                                segment, making it effective as a drop-off, pick-up, and emergency assembly point.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the road network map highlights how accessibility is planned without
+                            disturbing the natural landscape. By keeping heavy traffic on main routes and limiting
+                            internal roads to essential access, safety and comfort are improved. This supports smooth
+                            operations, guest-friendly circulation, and long-term infrastructure sustainability.
+                        </p>
+
+                        </p>
+                        <div id="legend-15" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -716,17 +1383,11 @@ The northern region shows a transition from low to moderate precipitation, sugge
                 </div>
             </div>
 
-            <div id="legend-15" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The eastern part of the study area is well-served by a network of primary and secondary roads, indicating good road connectivity and efficient transportation access. These roads provide reliable vehicular movement and facilitate smooth access to major locations within and around the site, making this region highly suitable for resort infrastructure, service facilities, and logistics movement.
-The central and northern regions also contain a combination of primary and secondary roads, forming a well-connected internal transportation network. These corridors support regular traffic flow, ease of movement for visitors and service vehicles, and effective connectivity between different zones of the resort area, enhancing overall accessibility.
-
             </p>
         </div>
     </section>
@@ -743,8 +1404,61 @@ The central and northern regions also contain a combination of primary and secon
                     <div class="card-body">
                         <h5 class="card-title">PROPOSAL FOR FUTURE CONSTRUCTION</h5>
                         <p class="card-text">
-                            The Site Suitability map presents an integrated assessment of land suitability for future construction across the Boche 1000 Acre Resort area, derived from the combined influence of terrain, soil depth, soil porosity, drainage characteristics, and other controlling factors. The classification highlights zones of non-suitability, moderate suitability, and favorable suitability, supporting informed planning and development decisions.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Site Suitability map</b> shows which parts of the resort are appropriate for future
+                            construction after combining terrain, hazard, climate, and accessibility factors. In simple
+                            terms, it answers <b>“where construction makes sense and where it should be avoided”</b> to
+                            ensure safety, comfort, and long-term sustainability. This helps guide planning decisions
+                            around the major points of interest.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> largely fall within favourable suitability zones,
+                                meaning the land conditions support stable construction with manageable environmental
+                                risk.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, suitability is high, which is ideal for
+                                operational buildings, services, and infrastructure expansion.</li>
+                            <li><b>The restaurant zone</b> appears in favourable to moderate suitability areas,
+                                indicating construction is feasible but should follow terrain-aligned design and proper
+                                drainage planning.</li>
+                            <li><b>Near the domes and adventure-related areas</b>, suitability is limited, meaning only
+                                lightweight or temporary structures are recommended to avoid long-term risk.</li>
+                            <li><b>The bus stop / proposed entrance</b> is positioned in a highly suitable zone, making
+                                it appropriate for access-related infrastructure and future expansion needs.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the site suitability map provides a clear construction guidance layer by
+                            separating safe zones from constrained areas. Concentrating development in favourable zones
+                            and restricting construction in unsuitable areas reduces environmental impact and future
+                            maintenance issues. This ensures development remains safe, cost-effective, and aligned with
+                            the natural conditions of the site.
+                        </p>
+
+                        </p>
+                        <div id="legend-16" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -758,17 +1472,11 @@ The central and northern regions also contain a combination of primary and secon
                 </div>
             </div>
 
-            <div id="legend-16" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The western part of the study area is predominantly classified as non-suitable for construction. This region corresponds to areas with shallow soil depth, low porosity, and potentially unfavorable terrain conditions, which collectively limit structural stability and increase construction constraints. These zones are best preserved for natural buffers, open spaces, ecological conservation, or minimal intervention uses.
-The northern region also exhibits largely non-suitable conditions, with only limited isolated pockets of moderate suitability. The dominance of unsuitable zones indicates restrictive ground conditions, likely influenced by terrain variability and subsurface limitations, making large-scale development inadvisable without significant engineering interventions.
-
             </p>
         </div>
     </section>
@@ -785,8 +1493,63 @@ The northern region also exhibits largely non-suitable conditions, with only lim
                     <div class="card-body">
                         <h5 class="card-title">SLOPE</h5>
                         <p class="card-text">
-                            A Slope Map is a thematic map that shows the rate of change of elevation across a landscape, indicating how steep or gentle the terrain is at each location, usually derived from a digital elevation model (DEM). It classifies the land surface into categories such as nearly flat, gentle, moderate, steep, and very steep slopes, helping to visualize terrain steepness in a clear and spatial manner. We create a Slope Map to support terrain analysis, land-use planning, and hazard assessment, as slope strongly influences surface runoff, soil erosion, drainage behavior, landslide susceptibility, construction suitability, and infrastructure design. In hilly and mountainous areas, the slope map is essential for identifying stable zones for development, areas requiring slope management and drainage control, and high-risk zones where steep terrain increases the likelihood of erosion and landslides, thereby enabling safer and more sustainable planning and decision-making.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=IKVaMmRijDY "
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <!-- <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div> -->
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>A slope map</b> shows how steep or flat the land is across the resort area. In simple
+                            terms, steeper land makes rainwater run faster, increases erosion chances, and makes
+                            construction and walking paths more challenging. This is why the slope map is used to
+                            explain which major resort locations naturally safer/easier and which areas are need extra
+                            care.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The higher elevated Boche Bungalow area</b> is in a comparatively safer zone because
+                                it avoids the steepest patches nearby, making it better for stay/viewpoints and
+                                stability.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, the land is in more manageable slopes,
+                                which supports smoother vehicle access and reduces heavy cutting/retaining requirements.
+                            </li>
+                            <li><b>Near the restaurant</b>, keeping development in mild slope pockets and avoiding
+                                steeper bands helps reduce runoff-related issues and long-term maintenance during rains.
+                            </li>
+                            <li><b>Close to the domes and adventure entrance</b>, slopes are steeper, so pathways are
+                                more prone to slippery conditions—this zone needs better steps/handrails and proper
+                                drainage to stay safe.</li>
+                            <li><b>For the bus stop / proposed entrance</b>, choosing gentle slope areas improves
+                                stopping/turning safety and helps keep the approach road stable in wet conditions.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the slope map is a quick guide to decide where building an d movement will
+                            be easier and where extra protection is needed. Gentle areas are best for main facilities
+                            and access, while steeper areas are better for limited use with added safety and drainage
+                            support. This keeps the resort safer during monsoons, reduces maintenance, and aligns
+                            planning with the natural terrain.
+                        </p>
+
+                        </p>
+                        <div id="legend-17" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -800,15 +1563,11 @@ The northern region also exhibits largely non-suitable conditions, with only lim
                 </div>
             </div>
 
-            <div id="legend-17" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The slope map represents the spatial variation in terrain steepness across the study area, derived from the digital elevation model, and illustrates how rapidly elevation changes over distance. The colour gradient from light brown to dark brown indicates increasing slope angle, where very light brown shades represent nearly flat terrain, typically associated with valley floors and gentle uplands that are stable, well suited for construction, agriculture, and infrastructure development. Light to medium brown tones indicate gentle to moderate slopes, reflecting undulating terrain where runoff begins to increase and careful land-use planning is required. Darker brown shades represent steep slopes, and the darkest brown areas indicate very steep slopes, commonly found along ridges, escarpments, and dissected hill sides, where erosion potential, surface runoff velocity, and slope instability are high. The effects of these slope values are critical, as nearly flat and gentle slopes are generally safe and suitable for development, moderate slopes require slope management and drainage control, and steep to very steep slopes pose significant constraints due to increased risk of erosion, landslides, construction difficulty, and higher costs, making the slope map an essential base layer for terrain evaluation, hazard assessment, and sustainable land-use planning.
             </p>
         </div>
     </section>
@@ -825,10 +1584,60 @@ The northern region also exhibits largely non-suitable conditions, with only lim
                     <div class="card-body">
                         <h5 class="card-title">SOIL DEPTH</h5>
                         <p class="card-text">
-                           The Soil Depth map illustrates the spatial variation of soil thickness across the Boche 1000 Acre Resort area, with color gradations representing a transition from very shallow soils to very deep soils. This variation reflects differences in weathering, terrain stability, and subsurface material conditions that directly influence construction suitability and land-use planning.
 
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Soil Depth map</b> shows how deep the soil layer is before hard rock is encountered
+                            across the resort area. In simple terms, <b>deeper soils are better for construction,
+                                landscaping, and vegetation</b>, while <b>shallow soils limit foundation depth and are
+                                more sensitive to erosion</b>. This helps understand how suitable the ground is for
+                            different uses around major resort locations.
+                        </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> mostly lie in moderate to deep soil zones, which
+                                supports stable foundations, good drainage, and healthy landscaping.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, soils are moderately deep, making these
+                                areas suitable for buildings and paved surfaces with standard foundation treatment.</li>
+                            <li><b>The restaurant zone</b> falls within moderate soil depth areas, where construction is
+                                feasible but excavation should be controlled to avoid disturbing sub-surface stability.
+                            </li>
+                            <li><b>Near the domes and adventure-related zones</b>, patches of shallow soil are visible,
+                                meaning heavy construction is not ideal and lightweight structures are more suitable.
+                            </li>
+                            <li><b>The bus stop / proposed entrance</b> lies within moderate soil depth zones, which is
+                                suitable for roads, paving, and regular vehicle load if designed properly.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the soil depth map helps identify where the ground can support construction
+                            easily and where it needs caution. Placing heavy structures on deeper soils and limiting
+                            disturbance in shallow-soil areas reduces long-term stability issues. This supports safer
+                            construction, better landscape health, and sustainable site development.
+                        </p>
 
                         </p>
+                        <div id="legend-18" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -842,18 +1651,11 @@ The northern region also exhibits largely non-suitable conditions, with only lim
                 </div>
             </div>
 
-            <div id="legend-18" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                In the eastern part of the study area, soils are predominantly very shallow to shallow, indicating limited soil cover over hard strata. These areas are generally associated with exposed or elevated terrain where erosion processes dominate, resulting in low moisture retention and restricted rooting depth. Such conditions may pose constraints for heavy construction and are more suitable for open spaces, landscaping, or low-load infrastructure.
-The northern region is characterized mainly by shallow to moderately deep soils, suggesting moderate weathering and partial soil development. These zones can support limited construction activities; however, foundation design may require careful consideration due to variable soil thickness and reduced bearing capacity in certain locations.
-The southern portion of the site exhibits a mixed soil depth pattern, ranging from shallow to deep soils. This variability indicates transitional terrain conditions where localized deeper soils provide better stability and moisture-holding capacity, while adjacent shallow zones may be more susceptible to erosion and surface runoff. Site-specific investigation is recommended before large-scale development.
-
             </p>
         </div>
     </section>
@@ -870,8 +1672,60 @@ The southern portion of the site exhibits a mixed soil depth pattern, ranging fr
                     <div class="card-body">
                         <h5 class="card-title">SOIL POROSITY</h5>
                         <p class="card-text">
-                           The Soil Porosity map illustrates the spatial variation of pore space within the soil across the Boche 1000 Acre Resort area, indicating the soil’s capacity to store and transmit water and air. Variations in porosity reflect differences in soil texture, compaction, and subsurface structure, which directly influence drainage behaviour, moisture retention, and construction suitability.
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <b>The Soil Porosity map</b> shows how easily water can move through the soil across the
+                            resort area. In simple terms, <b>high-porosity soils absorb water quickly</b>, while
+                            <b>low-porosity soils hold water on the surface, increasing runoff</b>. This helps
+                            understand drainage behavior, foundation safety, and landscape performance around major
+                            resort locations.
                         </p>
+
+                        <p>
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> fall mostly in moderate porosity zones, meaning water
+                                infiltration is balanced—good for stable foundations and comfortable landscaping.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, soils show moderate to low porosity, so
+                                proper surface drains are important to prevent water stagnation during heavy rains.</li>
+                            <li><b>The restaurant zone</b> lies in moderate porosity areas, which supports outdoor
+                                spaces well if paving and slopes guide excess water away from built structures.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, higher porosity soils are present,
+                                allowing quicker water absorption but requiring slope protection to avoid soil washout.
+                            </li>
+                            <li><b>The bus stop / proposed entrance</b> falls within moderate porosity, which is
+                                suitable for paved areas if sub-surface drainage is properly designed.</li>
+                        </ul>
+                        </p>
+
+                        <p>
+                            <b>Overall</b>, the soil porosity map explains where water naturally soaks into the ground
+                            and where it flows over the surface. Matching drainage design and construction type to soil
+                            porosity reduces erosion and waterlogging issues. This supports safer construction,
+                            healthier landscapes, and long-term site stability.
+                        </p>
+
+                        </p>
+                        <div id="legend-19" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -885,18 +1739,11 @@ The southern portion of the site exhibits a mixed soil depth pattern, ranging fr
                 </div>
             </div>
 
-            <div id="legend-19" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                In the western part of the study area, soils are dominated by very low to low porosity classes. These zones are typically associated with compacted or coarse subsurface materials, resulting in limited water retention and rapid surface runoff. Such conditions may reduce infiltration and increase erosion potential, making these areas more suitable for open spaces, pathways, and low-intensity development, with appropriate drainage planning.
-The northern region is characterized by low to moderate porosity soils, indicating moderately compact soil conditions with controlled infiltration capacity. These areas can support development; however, localized drainage management may be required to prevent surface water accumulation during high rainfall events.
-The southern portion of the site exhibits a transition from moderate to high porosity, suggesting improved soil structure and greater pore connectivity. These conditions favor better infiltration and moisture availability, making the area suitable for landscaping, vegetation growth, and medium-scale construction, provided soil stability is maintained.
-
             </p>
         </div>
     </section>
@@ -913,8 +1760,53 @@ The southern portion of the site exhibits a transition from moderate to high por
                     <div class="card-body">
                         <h5 class="card-title">ANNUAL MEAN TEMPERATURE</h5>
                         <p class="card-text">
-                            The Annual Mean Temperature map explains the spatial variation of long-term average temperature across the Boche 1000 Acre Resort area. Temperature differences within the site are influenced by terrain, elevation, vegetation cover, and micro-climatic conditions, which collectively affect thermal comfort, vegetation suitability, evapotranspiration, and planning considerations for resort development.
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        The <b>Annual Mean Temperature map</b> shows how warm different parts of the resort remain on
+                        average throughout the year. In simple terms, cooler zones feel more pleasant, while hotter
+                        zones store more heat and feel warmer, especially during the day. This helps understand
+                        <b>thermal comfort</b> and <b>design needs</b> around major resort locations.
+
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> lie mostly within moderate temperature zones,
+                                offering a comfortable climate for guests with minimal need for artificial cooling.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, temperatures are moderate to high, so
+                                shaded walkways, tree cover, and ventilation help reduce heat stress.</li>
+                            <li><b>The restaurant zone</b> falls close to moderate temperature belts, making it
+                                comfortable for both indoor and outdoor seating if natural airflow is maintained.</li>
+                            <li><b>Near the domes and adventure-related areas</b>, higher temperature zones are visible,
+                                meaning open spaces heat up faster and activities are best planned during cooler hours.
+                            </li>
+                            <li><b>The bus stop / proposed entrance</b> lies in a moderate temperature zone, where
+                                covered waiting areas and airflow are important for comfort.</li>
+                        </ul>
+
+                        Overall, the temperature map highlights where the site naturally stays cooler and where <b>heat
+                            management</b> is required. Using <b>vegetation</b>, <b>shading</b>, and <b>ventilation</b>
+                        in warmer zones can greatly improve comfort. This supports <b>climate-sensitive design</b> and a
+                        pleasant year-round experience for visitors.
+
                         </p>
+                        <div id="legend-20" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -928,18 +1820,11 @@ The southern portion of the site exhibits a transition from moderate to high por
                 </div>
             </div>
 
-            <div id="legend-20" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The western part of the study area is characterized by low to very low mean temperatures, indicating relatively cooler conditions. These zones are influenced by higher elevation, better vegetation cover, or enhanced airflow, contributing to a more comfortable microclimate. Such areas are well suited for open recreational spaces, eco-sensitive development, and low-density structures.
-The northern region exhibits moderate to high mean temperatures, reflecting transitional climatic conditions. These areas experience balanced thermal conditions that are generally favourable for construction and outdoor activities, provided adequate shading and ventilation are incorporated into design.
-The southern portion of the site records high to very high mean temperatures, indicating warmer conditions that may increase heat stress, evapotranspiration rates, and water demand. Development in these zones should integrate climate-responsive design measures, such as increased green cover, reflective materials, and passive cooling strategies.
-
             </p>
         </div>
     </section>
@@ -956,8 +1841,58 @@ The southern portion of the site records high to very high mean temperatures, in
                     <div class="card-body">
                         <h5 class="card-title">TOTAL CARBON STOCK DISTRIBUTION</h5>
                         <p class="card-text">
-                            The Total Carbon Stock Distribution map depicts the spatial pattern of carbon storage across the Boche 1000 Acre Resort estate boundary by classifying the landscape into Low, Moderate, and High Carbon Stock zones. As shown in the legend, Low Carbon Stock areas are symbolized in light blue, Moderate Carbon Stock in light yellow, and High Carbon Stock in orange, with the estate boundary marked separately for reference. 
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        The <b>Total Carbon Stock map</b> shows how much carbon is stored in vegetation and soil across
+                        the resort area, reflecting the site’s role in natural carbon sequestration. In simple terms,
+                        areas with higher carbon stock have denser vegetation and healthier ecosystems, while lower
+                        carbon areas are more open or already disturbed. This helps understand how major resort
+                        locations interact with <b>climate-friendly natural zones</b>.
+
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> fall largely within moderate to high carbon stock
+                                zones, which supports cooler surroundings, better air quality, and a strong eco-resort
+                                experience—vegetation here should be preserved as much as possible.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, carbon stock is moderate, indicating
+                                these areas are already partially modified and suitable for operational infrastructure
+                                with controlled green buffers.</li>
+                            <li><b>The restaurant zone</b> is located near moderate carbon areas, where retaining
+                                surrounding trees helps maintain micro-climate comfort and reduces heat buildup.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, patches of higher carbon stock are
+                                visible, meaning these areas are ecologically sensitive—lightweight structures and
+                                minimal clearing are more appropriate.</li>
+                            <li><b>The bus stop / proposed entrance</b> lies in lower to moderate carbon zones, which is
+                                suitable for access-related development while keeping high-carbon core areas
+                                undisturbed.</li>
+                        </ul>
+
+                        Overall, the total carbon stock map highlights where nature is doing the most <b>climate
+                            work</b> on its own. Protecting <b>high-carbon zones</b> and guiding development toward
+                        <b>lower-carbon areas</b> helps reduce environmental impact and supports <b>sustainability
+                            goals</b>. This ensures the resort remains <b>climate-resilient</b>, <b>eco-friendly</b>,
+                        and aligned with <b>long-term conservation values</b>.
+
                         </p>
+                        <div id="legend-21" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -971,15 +1906,11 @@ The southern portion of the site records high to very high mean temperatures, in
                 </div>
             </div>
 
-            <div id="legend-21" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                Overall, the estate is dominated by Moderate Carbon Stock (light yellow), indicating that a large portion of the site maintains baseline vegetation cover and soil carbon typical of mixed land conditions. Distinct High Carbon Stock (orange) patches occur as clustered pockets across the estate, representing zones of denser biomass and/or better-preserved vegetation structure that contribute disproportionately to total carbon storage. In contrast, Low Carbon Stock (light blue) areas appear as scattered patches and linear features, commonly associated with open/less vegetated surfaces, disturbed zones, or areas influenced by drainage/wet features and land-use openings, which store comparatively less carbon. From a planning and sustainability perspective, high-carbon zones should be prioritized for conservation and minimal disturbance, moderate zones are suitable for controlled development with compensatory green measures, and low-carbon zones offer the best opportunity for restoration/afforestation and carbon enhancement interventions to increase sequestration potential while supporting long-term climate-resilient site management.
             </p>
         </div>
     </section>
@@ -996,10 +1927,54 @@ The southern portion of the site records high to very high mean temperatures, in
                     <div class="card-body">
                         <h5 class="card-title">Topographic Wetness Index (TWI)</h5>
                         <p class="card-text">
-                           The Topographic Wetness Index (TWI) is a terrain-based hydrological index that describes the spatial distribution of soil moisture based on topography.
-It quantifies how water accumulates at any location due to upslope contributing area and how fast it drains depending on slope.
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        The <b>Topographic Wetness Index (TWI) map</b> shows how water naturally accumulates and stays
+                        on the ground based on terrain shape and drainage patterns. In simple terms, higher TWI areas
+                        stay wetter for longer, while lower TWI areas drain water faster and remain relatively dry. This
+                        helps understand <b>moisture-related comfort</b>, <b>drainage needs</b>, and <b>ground
+                            stability</b> around major resort locations.
+
+                        <ul>
+                            <li><b>The bungalow and stay areas</b> fall mostly within low to moderate wetness zones,
+                                meaning water drains naturally and the ground remains relatively dry—good for
+                                accommodation and daily use.</li>
+                            <li><b>Around the main entrance and Tea Factory</b>, wetness levels are moderate, so proper
+                                surface drains are needed to avoid water accumulation during heavy rainfall.</li>
+                            <li><b>The restaurant zone</b> lies in moderate wetness areas, which is manageable if
+                                flooring levels and runoff paths are designed correctly.</li>
+                            <li><b>Near the domes and adventure-related zones</b>, patches of higher wetness are
+                                visible, meaning the ground may remain damp for longer—walkways and activity areas need
+                                raised paths and slip-resistant surfaces.</li>
+                            <li><b>The bus stop / proposed entrance</b> is located in a low wetness zone, which is ideal
+                                for access, parking, and safe gathering even during monsoon periods.</li>
+                        </ul>
+
+                        Overall, the TWI map highlights where water tends to <b>stay</b> and where it <b>drains away
+                            quickly</b>. By placing key facilities in <b>low-wetness areas</b> and managing drainage in
+                        wetter zones, long-term waterlogging issues can be avoided. This supports <b>safer movement</b>,
+                        <b>healthier structures</b>, and <b>better monsoon resilience</b> across the resort.
 
                         </p>
+                        <div id="legend-22" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -1013,15 +1988,11 @@ It quantifies how water accumulates at any location due to upslope contributing 
                 </div>
             </div>
 
-            <div id="legend-22" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                The Topographic Wetness Index (TWI) map illustrates the spatial variation of potential soil moisture and surface water accumulation across the Boche 1000 Acre Resort area, with shades of blue indicating a progression from low risk to high risk conditions. Light blue areas represent low TWI values and low risk zones, typically found on ridges, hilltops, and steeper slopes where drainage is efficient, soil moisture is low, and the terrain is relatively stable, making these areas more suitable for construction and infrastructure. Moderate blue tones indicate moderate TWI values and moderate risk, where partial water accumulation can occur, leading to seasonal saturation, reduced soil strength, and localized erosion. Dark blue areas represent high to very high TWI values and high risk zones, commonly associated with valleys, concave slopes, and drainage paths where water accumulates persistently, resulting in high soil moisture, poor drainage, increased pore-water pressure, slope instability, and a greater likelihood of erosion, landslides, and waterlogging. Thus, increasing TWI values from light to dark blue reflect a transition from stable, well-drained terrain to hydrologically sensitive and potentially hazardous zones, making the TWI map an important tool for land-use planning and hazard assessment.
             </p>
         </div>
     </section>
@@ -1038,8 +2009,60 @@ It quantifies how water accumulates at any location due to upslope contributing 
                     <div class="card-body">
                         <h5 class="card-title">Wayanad Historical Landslide</h5>
                         <p class="card-text">
-                           The Landslide Occurrence Map presents the spatial distribution of documented landslide events across Wayanad district, highlighting clusters of historical occurrences along with the recent 2024 landslide-affected zone. The mapped landslide points/polygons (tagged with years such as 2018, 2019, 2020, 2021, and 2024) indicate that landslides are not isolated incidents, but recurring hazards concentrated in specific terrain belts—strongly influenced by steep slopes, intense monsoonal rainfall, fragile soil–rock conditions, drainage concentration, and land-cover disturbances. 
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        The <b>Landslide Occurrence map</b> shows where landslides have actually happened in the past
+                        across Wayanad, based on recorded events from multiple years. In simple terms, this map answers
+                        <b>“where the land has already failed before”</b>, which is a strong indicator of naturally
+                        sensitive terrain. This provides a real-world context to understand <b>landslide safety</b>
+                        around the resort location.
+
+                        <ul>
+                            <li><b>The Boche resort area</b> is located away from the major clusters of historical
+                                landslide occurrences, indicating it is comparatively safer than several other parts of
+                                Wayanad that have repeatedly experienced failures.</li>
+                            <li><b>High concentrations of landslides</b> are visible in southern and south-eastern parts
+                                of Wayanad, showing zones where terrain, rainfall, and land use together create higher
+                                instability.</li>
+                            <li><b>Areas with repeated landslide years (2018, 2019, 2024)</b> highlight regions that are
+                                consistently vulnerable during extreme rainfall events, serving as cautionary references
+                                for planning.</li>
+                            <li>Compared to these hotspots, <b>the resort’s surrounding region</b> shows fewer recorded
+                                landslide events, suggesting relatively better slope stability when combined with proper
+                                drainage and land management.</li>
+                            <li>This regional context supports the idea that <b>local terrain conditions at the
+                                    resort</b> are more stable than many high-risk zones nearby, though site-level
+                                precautions are still necessary during intense monsoons.</li>
+                        </ul>
+
+                        Overall, the landslide occurrence map provides <b>historical evidence</b> of where failures have
+                        actually happened, not just predicted risk. By situating the resort away from major past
+                        landslide clusters and combining this insight with <b>site-specific stability measures</b>,
+                        landslide-related threats can be significantly reduced. This strengthens confidence in
+                        <b>long-term safety</b> while reinforcing the need for responsible <b>slope and drainage
+                            management</b>.
+
                         </p>
+                        <div id="legend-23" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
                     </div>
                 </div>
 
@@ -1053,17 +2076,11 @@ It quantifies how water accumulates at any location due to upslope contributing 
                 </div>
             </div>
 
-            <div id="legend-23" class="legend hidden">
-                <!-- <h6>Legend</h6> -->
-                <div class="legend-content">Loading…</div>
-            </div>
+
         </div>
 
         <div class="map-contents">
             <p class="styled-paragraph">
-                A prominent observation from the map is the high-density landslide cluster in the southern–southeastern part of Wayanad, where a large contiguous patch is marked as the 2024 landslide origin / affected area. This suggests an active and highly susceptible zone where slope failures can occur at larger scales and potentially trigger cascading impacts such as debris flow, slope toe erosion, and drainage blockage. 
-In addition to the 2024 zone, multiple landslide occurrences from 2018 and 2019 are distributed across the district, with notable concentrations in several interior blocks, indicating that landslide susceptibility is widespread but becomes more intense in certain geomorphic settings. The repeated presence of events across multiple years points to recurring triggering conditions, especially during extreme rainfall periods, and indicates that similar terrain units may continue to experience failures in future monsoons. 
-
             </p>
         </div>
     </section>
@@ -1072,4 +2089,5 @@ In addition to the 2024 zone, multiple landslide occurrences from 2018 and 2019 
 
     <script src="script.js"></script>
 </body>
+
 </html>

@@ -3,9 +3,9 @@
 "name": "boche_POI",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
 "features": [
-{ "type": "Feature", "properties": { "Name": "Proposed Bus stop" }, "geometry": { "type": "Point", "coordinates": [ 76.137284404794059, 11.524681653697986, 0.0 ] } },
+{ "type": "Feature", "properties": { "Name": "Bus stop" }, "geometry": { "type": "Point", "coordinates": [ 76.137284404794059, 11.524681653697986, 0.0 ] } },
 { "type": "Feature", "properties": { "Name": "Entrance" }, "geometry": { "type": "Point", "coordinates": [ 76.130657342392084, 11.533246475958265, 0.0 ] } },
-{ "type": "Feature", "properties": { "Name": "Proposed entrance" }, "geometry": { "type": "Point", "coordinates": [ 76.137202620295142, 11.524471578925159, 0.0 ] } },
+{ "type": "Feature", "properties": { "Name": "Entrance" }, "geometry": { "type": "Point", "coordinates": [ 76.137202620295142, 11.524471578925159, 0.0 ] } },
 { "type": "Feature", "properties": { "Name": "Adventure Spot entrance" }, "geometry": { "type": "Point", "coordinates": [ 76.137247652299322, 11.530691250236126, 0.0 ] } },
 { "type": "Feature", "properties": { "Name": "Well" }, "geometry": { "type": "Point", "coordinates": [ 76.115306279485992, 11.534842244079917, 0.0 ] } },
 { "type": "Feature", "properties": { "Name": "Well" }, "geometry": { "type": "Point", "coordinates": [ 76.134047500691807, 11.528587691017755, 0.0 ] } },
@@ -32,9 +32,6 @@
 { "type": "Feature", "properties": { "Name": "Dome Village" }, "geometry": null },
 { "type": "Feature", "properties": { "Name": "Dome Village" }, "geometry": { "type": "Point", "coordinates": [ 76.134563142314207, 11.530544418089395, -0.666589872892852 ] } },
 { "type": "Feature", "properties": { "Name": "Parking Zone" }, "geometry": { "type": "Point", "coordinates": [ 76.136854202444951, 11.53165438913795, -1.000117623021727 ] } },
-{ "type": "Feature", "properties": { "Name": "Quarantine House" }, "geometry": { "type": "Point", "coordinates": [ 76.127512489167586, 11.527486769323801, -0.999957418021609 ] } },
-{ "type": "Feature", "properties": { "Name": "Quarantine House" }, "geometry": { "type": "Point", "coordinates": [ 76.127525874612886, 11.527515537102207, -0.999875489135017 ] } },
-{ "type": "Feature", "properties": { "Name": "Quarantine House" }, "geometry": { "type": "Point", "coordinates": [ 76.127515708217345, 11.527512259691527, -0.999951029393211 ] } },
 { "type": "Feature", "properties": { "Name": "Development Area" }, "geometry": null },
 { "type": "Feature", "properties": { "Name": "Development Area" }, "geometry": { "type": "Point", "coordinates": [ 76.126826161724679, 11.526945582584036, -1.000023532750257 ] } }
 ]
