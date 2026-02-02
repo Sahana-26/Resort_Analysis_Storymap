@@ -816,3 +816,17 @@ body.menu-bottom-on{
 .map-container.is-fullscreen {
   touch-action: none;
 }
+
+
+/* Voiceover control sits under the nav control with gap */
+.mapboxgl-ctrl.mapboxgl-ctrl-audio {
+  margin-top: 12px; /* gap below reset bearing */
+}
+
+/* optional: make icon centered nicely */
+.voice-toggle-btn i {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+

@@ -9,18 +9,17 @@ mapboxgl.accessToken =
 
 // EXTRA overlays from local GeoJSON files (toggle ON/OFF)
 const EXTRA_GEOJSON = {
-  boundary: 'data/Boche_boundary.geojson',
-  poi: 'data/boche_POI.geojson',
+  boundary: 'data/boCHE_boundary.geojson',
+  poi: 'data/boCHE_POI.geojson',
   road: 'data/road.geojson',
   river: 'data/river.geojson',
   safari: 'data/Safari_OffRoad.geojson'
 };
-
 const DEFAULT_CENTER = [76.11494, 11.52965]; 
 const DEFAULT_ZOOM = 13.6;
 // Mobile + Tablet default view
 const SMALL_CENTER = [76.12402, 11.52985]; // [lng, lat]
-const SMALL_ZOOM = 13.5;
+const SMALL_ZOOM = 12.5;
 
 // Treat <= 991px as mobile+tablet (Bootstrap lg breakpoint)
 function isSmallScreen() {
@@ -167,7 +166,7 @@ const DEFAULT_EXTRA_LEGEND_ITEMS = [
   { color: '#ff0000', label: 'Off Road', type: 'dash' },
   { color: '#838383', label: 'Road', type: 'line' }, // red dashed
   { color: '#60a5fa', label: 'River', type: 'line' },            // light blue
-  { color: '#000000', label: 'Boche Boundary', type: 'line' }    // black
+  { color: '#000000', label: 'boCHE Boundary', type: 'line' }    // black
 ];
 
 // --- Section GeoJSON color rules ---
@@ -191,38 +190,38 @@ const PLACEHOLDER_LEGEND = [
 ];
 
 /* ------------------------------ SECTIONS SETUP ----------------------------- */
-/**
- * For these 3 sections: use styleUrl instead of tilesetId overlay.
- */
+
 const SECTIONS = [
   {
     sectionId: "section-01",
     mapId: "map-01",
     legendId: "legend-01",
     title: "Master Plan",
-    styleUrl: "mapbox://styles/midhunagsrt/cmks3w1ro006301sddusy6nyf"
+    styleUrl: "mapbox://styles/midhunagsrt/cmks3w1ro006301sddusy6nyf",
+    voiceUrl: "images/section-03.mp3" 
   },
-  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr" },
+  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr",voiceUrl: "images/section-01.mp3"  },
   { 
   sectionId: "section-03", 
   mapId: "map-03", 
   legendId: "legend-03", 
   title: "Contours",
-  geojsonUrl: "data/Boche_contours.geojson",
-  colorBy: "Layer"
+  geojsonUrl: "data/boCHE_contours.geojson",
+  colorBy: "Layer",
+  voiceUrl: "images/section-03.mp3" 
 },
 
-  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of" },
-  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7" },
-  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4" },
-  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire Risk Assessment", tilesetId: "midhunagsrt.50qi6xo3" },
-  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood and Drought Map", tilesetId: "midhunagsrt.35cgh5sg" },
-  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t" },
-  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7" },
-  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a" },
-  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", tilesetId: "midhunagsrt.93gdauwk" },
-  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7" },
-  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9" },
+  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4",voiceUrl: "images/section-03.mp3"  },
+  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire Risk Assessment", tilesetId: "midhunagsrt.50qi6xo3" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood and Drought Map", tilesetId: "midhunagsrt.35cgh5sg" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a",voiceUrl: "images/section-03.mp3"  },
+  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", tilesetId: "midhunagsrt.93gdauwk" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7",voiceUrl: "images/section-03.mp3"  },
+  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9" ,voiceUrl: "images/section-03.mp3" },
   
  { 
   sectionId: "section-15", 
@@ -230,7 +229,8 @@ const SECTIONS = [
   legendId: "legend-15", 
   title: "Road Networks",
   geojsonUrl: "data/road.geojson",
-  colorBy: "road_type_"
+  colorBy: "road_type_",
+  voiceUrl: "images/section-03.mp3" 
 },
 
   {
@@ -238,15 +238,16 @@ const SECTIONS = [
     mapId: "map-16",
     legendId: "legend-16",
     title: "Site Suitability",
-    styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil" // ✅ replace with YOUR Site_Suitability style
+    styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil" ,// ✅ replace with YOUR Site_Suitability style
+    voiceUrl: "images/section-03.mp3" 
   },
 
-  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd" },
-  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih" },
-  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p" },
-  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf" },
-  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5" },
-  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg" },
+  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5" ,voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg" ,voiceUrl: "images/section-03.mp3" },
 
   {
   sectionId: "section-23",
@@ -254,10 +255,165 @@ const SECTIONS = [
   legendId: "legend-23",
   title: "Wayanad Historical Landslide",
   styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r",
-  defaultZoom: 10.5   // ✅ only this section
+  defaultZoom: 10.5 ,  // ✅ only this section
+  voiceUrl: "images/section-03.mp3" 
 }
 
 ];
+
+// voice
+/* ===================== VOICEOVER (per section) ===================== */
+
+// If you don't set voiceUrl in SECTIONS, it will use: data/<sectionId>.mp3
+function getVoiceUrlForSection(section) {
+  return section?.voiceUrl || `data/${section.sectionId}.mp3`;
+}
+
+const VOICE = {
+  audio: new Audio(),
+  enabled: true,                 // ✅ audio plays by default
+  activeSectionId: null,
+  activeMapId: null,
+  timeBySection: new Map(),
+  pausedByYoutube: false
+};
+
+// best-effort autoplay compatibility
+VOICE.audio.preload = "auto";
+VOICE.audio.playsInline = true;
+
+// Update any visible button(s)
+function updateVoiceButtonsUI() {
+  document.querySelectorAll('[data-voice-btn="1"]').forEach((btn) => {
+    const isPlaying = !VOICE.audio.paused && !!VOICE.audio.src;
+    btn.innerHTML = isPlaying ? "⏸" : "▶";
+    btn.setAttribute("aria-label", isPlaying ? "Pause voiceover" : "Play voiceover");
+    btn.title = isPlaying ? "Pause voiceover" : "Play voiceover";
+  });
+}
+
+function pauseVoice({ saveTime = true } = {}) {
+  if (saveTime && VOICE.activeSectionId && !VOICE.audio.paused) {
+    VOICE.timeBySection.set(VOICE.activeSectionId, VOICE.audio.currentTime || 0);
+  }
+  VOICE.audio.pause();
+  updateVoiceButtonsUI();
+}
+
+async function playVoice() {
+  // don't play if "disabled"
+  if (!VOICE.enabled) return;
+
+  try {
+    await VOICE.audio.play();
+  } catch (e) {
+    // Autoplay may be blocked until user interaction.
+    // We fail silently; user can tap the play button.
+    // console.warn("Voice autoplay blocked:", e);
+  }
+  updateVoiceButtonsUI();
+}
+
+async function activateVoiceForSection(section) {
+  if (!section) return;
+
+  const nextSectionId = section.sectionId;
+
+  // if switching sections, save time for previous
+  if (VOICE.activeSectionId && VOICE.activeSectionId !== nextSectionId) {
+    pauseVoice({ saveTime: true });
+    VOICE.pausedByYoutube = false;
+  }
+
+  VOICE.activeSectionId = nextSectionId;
+
+  const url = getVoiceUrlForSection(section);
+
+  // if already same src, just ensure playing (if enabled)
+  const sameSrc = VOICE.audio.src && VOICE.audio.src.includes(url);
+  if (!sameSrc) {
+    const lastTime = VOICE.timeBySection.get(nextSectionId) || 0;
+
+    VOICE.audio.src = url;
+    VOICE.audio.currentTime = Math.max(0, lastTime);
+  }
+
+  // If YouTube paused it, keep it paused until user toggles OR section changes
+  if (VOICE.pausedByYoutube) {
+    updateVoiceButtonsUI();
+    return;
+  }
+
+  if (VOICE.enabled) await playVoice();
+}
+
+function toggleVoice() {
+  VOICE.enabled = true; // stays enabled; toggle is play/pause
+  if (!VOICE.audio.src) {
+    // if no src yet, try play current active section
+    const s = SECTIONS.find(x => x.sectionId === VOICE.activeSectionId) || SECTIONS[0];
+    activateVoiceForSection(s);
+    return;
+  }
+
+  if (VOICE.audio.paused) {
+    VOICE.pausedByYoutube = false;
+    playVoice();
+  } else {
+    pauseVoice({ saveTime: true });
+  }
+}
+
+function pauseVoiceForYoutube() {
+  VOICE.pausedByYoutube = true;
+  pauseVoice({ saveTime: true });
+}
+
+// Optional: when audio ends, button flips back to play
+VOICE.audio.addEventListener("ended", () => updateVoiceButtonsUI());
+
+
+/* -------- Mapbox control (button under compass) -------- */
+class VoiceToggleControl {
+  onAdd(map) {
+    this.map = map;
+
+    const container = document.createElement("div");
+    container.className = "mapboxgl-ctrl voice-ctrl";
+
+    const group = document.createElement("div");
+    group.className = "mapboxgl-ctrl-group";
+    container.appendChild(group);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("data-voice-btn", "1");
+    btn.setAttribute("aria-label", "Pause voiceover");
+    btn.title = "Pause voiceover";
+    btn.innerHTML = "⏸"; // initial state (audio plays by default)
+    group.appendChild(btn);
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleVoice();
+    });
+
+    // keep a ref (useful if needed)
+    map.__voiceBtn = btn;
+
+    // initial UI sync
+    updateVoiceButtonsUI();
+
+    this.container = container;
+    return container;
+  }
+
+  onRemove() {
+    this.container?.remove();
+    this.map = null;
+  }
+}
 
 /* ---------------------------- NAV BAR SCROLLER ---------------------------- */
 function initNavbarScroller(containerSelector, leftBtnId, rightBtnId) {
@@ -359,6 +515,9 @@ function addFullscreenAndScrollZoom(map, legendId) {
   map.addControl(new mapboxgl.FullscreenControl());
   map.addControl(new mapboxgl.NavigationControl());
 
+  // ✅ Voice button below compass/zoom controls
+  map.addControl(new VoiceToggleControl(), "top-right");
+
   // ✅ register legend for fullscreen moving
   registerLegendForFullscreen(map.getContainer().id, legendId);
 
@@ -369,6 +528,7 @@ function addFullscreenAndScrollZoom(map, legendId) {
     else map.scrollZoom.disable();
   });
 }
+
 
 
 
@@ -497,7 +657,7 @@ function updateLegend(legendEl, opts) {
   const EXTRA_DEFAULT_ITEMS = [
     { type: "line-dash", color: "#ff0000", label: "Off Road" },     // red dashed
     { type: "line",      color: "#5aaeff", label: "River" },        // light blue
-    { type: "line",      color: "#000000", label: "Boche Boundary" } // black
+    { type: "line",      color: "#000000", label: "boCHE Boundary" } // black
   ];
 
   // ✅ Safari Road only for section-01 (Master Plan) & section-15 (Road Networks)
@@ -675,21 +835,21 @@ function geojsonBounds(gj) {
 }
 
 
-// -------------------- RESPONSIVE FIT (BOCHE BOUNDS) --------------------
-let _BOCHE_BOUNDS = null;
+// -------------------- RESPONSIVE FIT (boCHE BOUNDS) --------------------
+let _boCHE_BOUNDS = null;
 
-async function getBocheBounds() {
-  if (_BOCHE_BOUNDS) return _BOCHE_BOUNDS;
+async function getboCHEBounds() {
+  if (_boCHE_BOUNDS) return _boCHE_BOUNDS;
 
   try {
     const gj = await fetchGeojsonCached(EXTRA_GEOJSON.boundary);
-    _BOCHE_BOUNDS = geojsonBounds(gj);
+    _boCHE_BOUNDS = geojsonBounds(gj);
   } catch (e) {
     console.warn("Failed to load boundary for fitBounds:", e);
-    _BOCHE_BOUNDS = null;
+    _boCHE_BOUNDS = null;
   }
 
-  return _BOCHE_BOUNDS;
+  return _boCHE_BOUNDS;
 }
 
 function readCssPxVar(name, fallbackPx) {
@@ -719,8 +879,8 @@ function getResponsiveFitPadding(map) {
   return { top: menuH + 18, right: 36, bottom: 36, left: 36 };
 }
 
-async function fitMapToBoche(map, section, opts = {}) {
-  const bounds = await getBocheBounds();
+async function fitMapToboCHE(map, section, opts = {}) {
+  const bounds = await getboCHEBounds();
   if (!bounds) return;
 
   // cap zoom so it doesn't zoom too far in on large screens
@@ -745,7 +905,7 @@ function initResponsiveMapFit() {
       // don't fight the user while fullscreen
       if (document.fullscreenElement === map.getContainer()) continue;
 
-      fitMapToBoche(map, section, { duration: 0 });
+      fitMapToboCHE(map, section, { duration: 0 });
     }
   };
 
@@ -1561,18 +1721,22 @@ function initMiniYouTubeEmbeds(root = document) {
 
     // click to play inside same div
     box.addEventListener("click", () => {
-      const src =
-        `https://www.youtube.com/embed/${id}` +
-        `?autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1` +
-        (start ? `&start=${start}` : "");
+  // ✅ pause section voice so YouTube audio is clear
+  pauseVoiceForYoutube();
 
-      box.innerHTML = `<iframe
-        src="${src}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        title="YouTube video"
-      ></iframe>`;
-    }, { once: true });
+  const src =
+    `https://www.youtube.com/embed/${id}` +
+    `?autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1` +
+    (start ? `&start=${start}` : "");
+
+  box.innerHTML = `<iframe
+    src="${src}"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    title="YouTube video"
+  ></iframe>`;
+}, { once: true });
+
   });
 }
 
@@ -1606,10 +1770,22 @@ function hideAll() {
       if (ratio > bestRatio) { bestRatio = ratio; bestMapId = mapId; }
     }
 
-    if (!bestMapId || bestRatio < 0.2) { hideAll(); return; }
+    if (!bestMapId || bestRatio < 0.2) {
+  hideAll();
+  pauseVoice({ saveTime: true });
+  return;
+}
+
 
     const idx = sectionIndexByMapId(bestMapId);
-    if (idx !== -1) setActiveSectionByIndex(idx);
+if (idx !== -1) {
+  setActiveSectionByIndex(idx);
+
+  // ✅ play voice for the active section
+  const activeSection = SECTIONS[idx];
+  activateVoiceForSection(activeSection);
+}
+
 
     hideAll();
     const legendId = mapToLegend.get(bestMapId);
@@ -1943,3 +2119,5 @@ window.addEventListener('DOMContentLoaded', () => {
   initMiniYouTubeEmbeds();
   initLegendHideWhenTextVisibleOnSmall();
 });
+
+
