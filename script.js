@@ -171,9 +171,9 @@ const ROAD_TYPE_COLORS = {
 };
 
 const CONTOUR_LAYER_COLORS = {
-  "Contour_Line_Major": "#6B3E1E",
-  "Contour_Line_Minor": "#E6C79C",
-  "Contour_Line_Intermediate" : "#B87333"
+  "Contour Major": "#6B3E1E",
+  "Contour Minor": "#E6C79C",
+  "Contour Intermediate" : "#B87333"
 };
 
 
@@ -360,6 +360,20 @@ function addFullscreenAndScrollZoom(map, legendId) {
     if (document.fullscreenElement === mapContainer) map.scrollZoom.enable();
     else map.scrollZoom.disable();
   });
+}
+function bindFullscreenInteraction(map) {
+  const el = map.getContainer();
+
+  // start: interactions OFF in normal story view
+  setMapInteractions(map, false);
+
+  // Mapbox fullscreen uses the browser fullscreen API on the container
+  function onFsChange() {
+    const isFs = document.fullscreenElement === el;
+    setMapInteractions(map, isFs);
+  }
+
+  document.addEventListener('fullscreenchange', onFsChange);
 }
 
 
@@ -724,9 +738,9 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
             2
           ]
         : ["match", ["get", colorBy],
-            "Contour_Line_Major", 1.8,
-            "Contour_Line_Minor", 1,
-            "Contour_Line_Intermediate", 1.1,
+            "Contour Major", 1.8,
+            "Contour Minor", 1,
+            "Contour Intermediate", 1.1,
             1.5
           ];
 
@@ -1316,6 +1330,9 @@ async function ensureMapForIndex(idx) {
       pitch: cam?.pitch ?? 0
     });
 
+    bindFullscreenInteraction(map);
+
+
     mapObjBySectionId.set(s.sectionId, map);
     addFullscreenAndScrollZoom(map, s.legendId);
     map.on('moveend', () => saveCamera(s.sectionId, map));
@@ -1739,6 +1756,36 @@ function initHeroBottomStickyMenu() {
   window.addEventListener('resize', setNavHeightVar);
 }
 
+function setMapInteractions(map, enabled) {
+  const canvas = map.getCanvas();
+  const container = map.getContainer();
+
+  if (enabled) {
+    map.scrollZoom.enable();
+    map.dragPan.enable();
+    map.dragRotate.enable();
+    map.doubleClickZoom.enable();
+    map.boxZoom.enable();
+    map.keyboard.enable();
+    map.touchZoomRotate.enable();
+
+    // allow map to fully capture touch gestures in fullscreen
+    container.classList.add('is-fullscreen');
+    canvas.style.touchAction = 'none';
+  } else {
+    map.scrollZoom.disable();
+    map.dragPan.disable();          // ✅ key for mobile scroll
+    map.dragRotate.disable();
+    map.doubleClickZoom.disable();
+    map.boxZoom.disable();
+    map.keyboard.disable();
+    map.touchZoomRotate.disable();  // ✅ key for mobile scroll
+
+    // allow page to scroll over the map
+    container.classList.remove('is-fullscreen');
+    canvas.style.touchAction = 'pan-y';
+  }
+}
 
 /* --------------------------------- START ---------------------------------- */
 window.addEventListener('DOMContentLoaded', () => {

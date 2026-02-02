@@ -801,3 +801,12 @@ body.menu-bottom-on{
   );
 }
 
+/* Allow page scroll (vertical) when map is embedded in the story */
+.map-container {
+  touch-action: pan-y;
+}
+
+/* When fullscreen -> allow map gestures */
+.map-container.is-fullscreen {
+  touch-action: none;
+}
