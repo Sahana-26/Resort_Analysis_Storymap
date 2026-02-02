@@ -801,12 +801,7 @@ body.menu-bottom-on{
   );
 }
 
-/* Allow page scroll (vertical) when map is embedded in the story */
-.map-container {
-  touch-action: pan-y;
-}
-
-/* When fullscreen -> allow map gestures */
-.map-container.is-fullscreen {
-  touch-action: none;
+/* ✅ Force-hide legend on small/tablet when text is visible (JS adds this class) */
+.legend.legend-hide-on-small {
+  display: none !important;
 }

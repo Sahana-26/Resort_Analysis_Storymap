@@ -361,20 +361,6 @@ function addFullscreenAndScrollZoom(map, legendId) {
     else map.scrollZoom.disable();
   });
 }
-function bindFullscreenInteraction(map) {
-  const el = map.getContainer();
-
-  // start: interactions OFF in normal story view
-  setMapInteractions(map, false);
-
-  // Mapbox fullscreen uses the browser fullscreen API on the container
-  function onFsChange() {
-    const isFs = document.fullscreenElement === el;
-    setMapInteractions(map, isFs);
-  }
-
-  document.addEventListener('fullscreenchange', onFsChange);
-}
 
 
 
@@ -1330,9 +1316,6 @@ async function ensureMapForIndex(idx) {
       pitch: cam?.pitch ?? 0
     });
 
-    bindFullscreenInteraction(map);
-
-
     mapObjBySectionId.set(s.sectionId, map);
     addFullscreenAndScrollZoom(map, s.legendId);
     map.on('moveend', () => saveCamera(s.sectionId, map));
@@ -1756,36 +1739,42 @@ function initHeroBottomStickyMenu() {
   window.addEventListener('resize', setNavHeightVar);
 }
 
-function setMapInteractions(map, enabled) {
-  const canvas = map.getCanvas();
-  const container = map.getContainer();
+function initLegendHideWhenTextVisibleOnSmall() {
+  const mqLaptop = window.matchMedia('(min-width: 992px)'); // ✅ laptop and above
 
-  if (enabled) {
-    map.scrollZoom.enable();
-    map.dragPan.enable();
-    map.dragRotate.enable();
-    map.doubleClickZoom.enable();
-    map.boxZoom.enable();
-    map.keyboard.enable();
-    map.touchZoomRotate.enable();
+  const cardEls = document.querySelectorAll('.story-section .map-sidebar .card:first-child');
 
-    // allow map to fully capture touch gestures in fullscreen
-    container.classList.add('is-fullscreen');
-    canvas.style.touchAction = 'none';
-  } else {
-    map.scrollZoom.disable();
-    map.dragPan.disable();          // ✅ key for mobile scroll
-    map.dragRotate.disable();
-    map.doubleClickZoom.disable();
-    map.boxZoom.disable();
-    map.keyboard.disable();
-    map.touchZoomRotate.disable();  // ✅ key for mobile scroll
+  const obs = new IntersectionObserver((entries) => {
+    // ✅ Do nothing on laptop
+    if (mqLaptop.matches) {
+      for (const entry of entries) {
+        const section = entry.target.closest('.story-section');
+        const legend = section?.querySelector('.legend');
+        if (legend) legend.classList.remove('legend-hide-on-small');
+      }
+      return;
+    }
 
-    // allow page to scroll over the map
-    container.classList.remove('is-fullscreen');
-    canvas.style.touchAction = 'pan-y';
-  }
+    for (const entry of entries) {
+      const section = entry.target.closest('.story-section');
+      const legend = section?.querySelector('.legend');
+      if (!legend) continue;
+
+      const textVisible = entry.isIntersecting && entry.intersectionRatio > 0.12;
+      legend.classList.toggle('legend-hide-on-small', textVisible);
+    }
+  }, { threshold: [0, 0.12, 0.25, 0.5, 0.75, 1] });
+
+  cardEls.forEach(el => obs.observe(el));
+
+  // ✅ If user rotates / resizes to laptop, immediately show legends again
+  mqLaptop.addEventListener?.('change', () => {
+    if (mqLaptop.matches) {
+      document.querySelectorAll('.legend').forEach(l => l.classList.remove('legend-hide-on-small'));
+    }
+  });
 }
+
 
 /* --------------------------------- START ---------------------------------- */
 window.addEventListener('DOMContentLoaded', () => {
@@ -1794,4 +1783,5 @@ window.addEventListener('DOMContentLoaded', () => {
   initLazyMaps();
   initLegendObserver();
   initMiniYouTubeEmbeds();
+  initLegendHideWhenTextVisibleOnSmall();
 });
