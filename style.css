@@ -836,8 +836,8 @@ body.menu-bottom-on{
   opacity: 1 !important;
 
   position: absolute;     /* overlay on map */
-  left: 12px;
-  bottom: 12px;
+  right: 12px;
+  bottom: 30px;
 
   max-width: min(92vw, 420px);
   max-height: 45vh;

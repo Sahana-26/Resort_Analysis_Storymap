@@ -162,13 +162,6 @@ const CUSTOM_LEGENDS = {
 };
 
 
-const DEFAULT_EXTRA_LEGEND_ITEMS = [
-  { color: '#ff0000', label: 'Off Road', type: 'dash' },
-  { color: '#838383', label: 'Road', type: 'line' }, // red dashed
-  { color: '#60a5fa', label: 'River', type: 'line' },            // light blue
-  { color: '#000000', label: 'boCHE Boundary', type: 'line' }    // black
-];
-
 // --- Section GeoJSON color rules ---
 const ROAD_TYPE_COLORS = {
   "Primary Road":   "#9ca3af",
@@ -612,6 +605,62 @@ function chunkArray(arr, size) {
 // ✅ render items into columns of max 5 each
 
 
+// arrange legend items
+
+function normLegendLabel(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function legendTypeRank(item) {
+  // polygons (boxes) = first group
+  // lines = second group
+  // dashed lines = third group
+  const t = String(item?.type || "").toLowerCase();
+
+  // treat safari as dashed line group
+  if (t === "line-dash" || t === "dash" || t === "line-safari") return 3;
+  if (t === "line") return 2;
+
+  // everything else (no type = polygon/box) comes first
+  return 1;
+}
+
+function sortLegendItems(items) {
+  const arr = [...(items || [])];
+
+  // 1) pull boundary first (always)
+  const boundaryKeys = new Set([
+    "boche boundary",
+    "boche 1000 acre boundary",
+    "boche boundary",
+    "boche boundary".replace("boche", "boche"), // safe
+    // include your exact label:
+    "boche boundary",             // "Boche Boundary"
+    "boche boundary",             // "boCHE Boundary"
+    "boche boundary".toLowerCase()
+  ]);
+
+  const isBoundary = (it) => normLegendLabel(it?.label) === "boche boundary" ||
+                            normLegendLabel(it?.label) === "boche 1000 acre boundary";
+
+  const boundaryItems = arr.filter(isBoundary);
+  const rest = arr.filter(it => !isBoundary(it));
+
+  // 2) sort rest by type rank, then label
+  rest.sort((a, b) => {
+    const ra = legendTypeRank(a);
+    const rb = legendTypeRank(b);
+    if (ra !== rb) return ra - rb;
+
+    // stable readable ordering inside groups
+    return normLegendLabel(a.label).localeCompare(normLegendLabel(b.label));
+  });
+
+  // boundary always first (if multiple, keep their original relative order)
+  return [...boundaryItems, ...rest];
+}
+
+
 function mergeLegendItems(baseItems, extraItems) {
   const out = [];
   const seen = new Set();
@@ -641,17 +690,17 @@ function updateLegend(legendEl, opts) {
     return;
   }
 
-  // your section legend items
+  // section legend items
   const baseItems = opts.legendItems || getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
 
-  // ✅ always append these extra default layers to every legend
+  // always append these extra default layers
   const EXTRA_DEFAULT_ITEMS = [
-    { type: "line-dash", color: "#ff0000", label: "Off Road" },     // red dashed
-    { type: "line",      color: "#5aaeff", label: "River" },        // light blue
-    { type: "line",      color: "#000000", label: "boCHE Boundary" } // black
+    {  color: "#000000", label: "boCHE Boundary" }, // ✅ should become first
+    { type: "line-dash", color: "#ff0000", label: "Off Road" },
+    { type: "line",      color: "#5aaeff", label: "River" }
   ];
 
-  // ✅ Safari Road only for section-01 (Master Plan) & section-15 (Road Networks)
+  // Safari Road only for section-01 & section-15
   const t = String(title || "").toLowerCase();
   const showSafari = (t.includes("master plan") || t.includes("road networks"));
 
@@ -659,11 +708,15 @@ function updateLegend(legendEl, opts) {
     ? [{ type: "line-safari", label: "Safari Road" }]
     : [];
 
-  // merge all
-  const mergedItems = [...baseItems, ...EXTRA_DEFAULT_ITEMS, ...SAFARI_ITEM];
+  // ✅ merge (avoid duplicates by label) then sort by required order
+  const merged = mergeLegendItems(
+    baseItems,
+    [...EXTRA_DEFAULT_ITEMS, ...SAFARI_ITEM]
+  );
 
-  // render + width calc
-  const rendered = renderLegendItemsHtml(mergedItems);
+  const sortedItems = sortLegendItems(merged);
+
+  const rendered = renderLegendItemsHtml(sortedItems);
   legendEl.style.width = `${rendered.legendWidth}px`;
 
   contentEl.innerHTML = `
@@ -672,6 +725,7 @@ function updateLegend(legendEl, opts) {
     ${rendered.html}
   `;
 }
+
 
 
 
