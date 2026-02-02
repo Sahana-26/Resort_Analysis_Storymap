@@ -18,6 +18,14 @@ const EXTRA_GEOJSON = {
 
 const DEFAULT_CENTER = [76.11494, 11.52965]; 
 const DEFAULT_ZOOM = 13.6;
+// Mobile + Tablet default view
+const SMALL_CENTER = [76.12402, 11.52985]; // [lng, lat]
+const SMALL_ZOOM = 13.5;
+
+// Treat <= 991px as mobile+tablet (Bootstrap lg breakpoint)
+function isSmallScreen() {
+  return window.matchMedia('(max-width: 991px)').matches;
+}
 
 /* --------------------------- CUSTOM LEGENDS DATA --------------------------- */
 
@@ -666,6 +674,86 @@ function geojsonBounds(gj) {
   return [[minX, minY], [maxX, maxY]];
 }
 
+
+// -------------------- RESPONSIVE FIT (BOCHE BOUNDS) --------------------
+let _BOCHE_BOUNDS = null;
+
+async function getBocheBounds() {
+  if (_BOCHE_BOUNDS) return _BOCHE_BOUNDS;
+
+  try {
+    const gj = await fetchGeojsonCached(EXTRA_GEOJSON.boundary);
+    _BOCHE_BOUNDS = geojsonBounds(gj);
+  } catch (e) {
+    console.warn("Failed to load boundary for fitBounds:", e);
+    _BOCHE_BOUNDS = null;
+  }
+
+  return _BOCHE_BOUNDS;
+}
+
+function readCssPxVar(name, fallbackPx) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : fallbackPx;
+}
+
+function getResponsiveFitPadding(map) {
+  const w = map.getContainer().clientWidth || window.innerWidth;
+  const h = map.getContainer().clientHeight || window.innerHeight;
+
+  const menuH = readCssPxVar('--menu-h', 72);
+
+  // generous padding so the boundary never touches edges
+  // extra bottom padding for legend/menu overlap in small screens
+  if (w <= 480) {
+    return { top: menuH + 16, right: 18, bottom: menuH + 150, left: 18 };
+  }
+  if (w <= 768) {
+    return { top: menuH + 18, right: 24, bottom: menuH + 110, left: 24 };
+  }
+  if (w <= 992) {
+    return { top: menuH + 18, right: 28, bottom: menuH + 70, left: 28 };
+  }
+  // laptop/desktop
+  return { top: menuH + 18, right: 36, bottom: 36, left: 36 };
+}
+
+async function fitMapToBoche(map, section, opts = {}) {
+  const bounds = await getBocheBounds();
+  if (!bounds) return;
+
+  // cap zoom so it doesn't zoom too far in on large screens
+  const maxFitZoom =
+    section?.maxFitZoom ??
+    (section?.sectionId === "section-23" ? (section?.defaultZoom ?? 12) : 15.8);
+
+  map.fitBounds(bounds, {
+    padding: getResponsiveFitPadding(map),
+    duration: opts.duration ?? 0,
+    maxZoom: maxFitZoom
+  });
+}
+
+// keep maps fitting when viewport changes (mobile rotation etc.)
+function initResponsiveMapFit() {
+  const doFit = () => {
+    for (const [sectionId, map] of mapsBySectionId.entries()) {
+      const section = SECTIONS.find(s => s.sectionId === sectionId);
+      if (!section || !map) continue;
+
+      // don't fight the user while fullscreen
+      if (document.fullscreenElement === map.getContainer()) continue;
+
+      fitMapToBoche(map, section, { duration: 0 });
+    }
+  };
+
+  window.addEventListener("resize", doFit);
+  window.addEventListener("orientationchange", doFit);
+}
+
+
 async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colorBy }) {
   const legendEl = document.getElementById(legendId);
 
@@ -1309,8 +1397,8 @@ async function ensureMapForIndex(idx) {
       container: s.mapId,
       // ✅ style per section if provided, else common base style
       style: s.styleUrl || COMMON_MAP_STYLE,
-      center: cam?.center || DEFAULT_CENTER,
-      zoom: cam?.zoom ?? (s.defaultZoom ?? 13.7),
+       center: cam?.center || (isSmallScreen() ? SMALL_CENTER : DEFAULT_CENTER),
+      zoom: cam?.zoom ?? (isSmallScreen()? SMALL_ZOOM: (s.defaultZoom ?? 13.7)),
       bearing: cam?.bearing ?? 0,
       pitch: cam?.pitch ?? 0
     });
