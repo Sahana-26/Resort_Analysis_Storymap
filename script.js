@@ -1109,7 +1109,7 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
     id: labelId,
     type: "symbol",
     source: srcId,
-    minzoom: 18,
+    minzoom: 13,
     filter: [
       "all",
       ["==", ["geometry-type"], "LineString"],
@@ -1124,9 +1124,9 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
       "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
       "text-size": [
         "interpolate", ["linear"], ["zoom"],
-        18, 12,
-        20, 14,
-        22, 16
+        13, 12,
+        17, 14,
+        20, 16
       ],
       "text-max-width": 10,
       "text-keep-upright": true,
@@ -1170,7 +1170,6 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
     map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [lineId] });
   }
 
-  // 4) POI
 // 4) POI (points with icon markers)
 {
   const srcId = `extra-${ns}-poi-src`;
@@ -1242,7 +1241,7 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
 }
 
 
-//   // 5) Safari Offroad Ant Path (ONLY for section-01 and section-15)
+// 5) Safari Offroad Ant Path (ONLY for section-01 and section-15)
   if (shouldShowSafariAntPath(sectionInfo.title, sectionInfo.sectionId)) {
     // put it above your other overlays but below symbols
     const beforeIdSafari = findFirstSymbolLayerId(map);
@@ -1316,6 +1315,7 @@ async function ensureMapForIndex(idx) {
       pitch: cam?.pitch ?? 0
     });
 
+    bindFullscreenInteraction(map, s);
     mapObjBySectionId.set(s.sectionId, map);
     addFullscreenAndScrollZoom(map, s.legendId);
     map.on('moveend', () => saveCamera(s.sectionId, map));
@@ -1599,15 +1599,20 @@ document.addEventListener('fullscreenchange', () => {
 
 function resetToDefaultView(map, opts = {}) {
   if (!map) return;
+
+  const center = opts.center || DEFAULT_CENTER;
+  const zoom   = (opts.zoom ?? DEFAULT_ZOOM);
+
   map.stop();
   map.easeTo({
-    center: DEFAULT_CENTER,
-    zoom: DEFAULT_ZOOM,
+    center,
+    zoom,
     bearing: 0,
     pitch: 0,
     duration: opts.duration ?? 600
   });
 }
+
 
 
 // ant path
@@ -1772,6 +1777,71 @@ function initLegendHideWhenTextVisibleOnSmall() {
     if (mqLaptop.matches) {
       document.querySelectorAll('.legend').forEach(l => l.classList.remove('legend-hide-on-small'));
     }
+  });
+}
+
+function setMapInteractions(map, enabled) {
+  const canvas = map.getCanvas();
+  const container = map.getContainer();
+
+  if (enabled) {
+    map.scrollZoom.enable();
+    map.dragPan.enable();
+    map.dragRotate.enable();
+    map.doubleClickZoom.enable();
+    map.boxZoom.enable();
+    map.keyboard.enable();
+    map.touchZoomRotate.enable();
+
+    // allow map to fully capture touch gestures in fullscreen
+    container.classList.add('is-fullscreen');
+    canvas.style.touchAction = 'none';
+  } else {
+    map.scrollZoom.disable();
+    map.dragPan.disable();          // ✅ key for mobile scroll
+    map.dragRotate.disable();
+    map.doubleClickZoom.disable();
+    map.boxZoom.disable();
+    map.keyboard.disable();
+    map.touchZoomRotate.disable();  // ✅ key for mobile scroll
+
+    // allow page to scroll over the map
+    container.classList.remove('is-fullscreen');
+    canvas.style.touchAction = 'pan-y';
+  }
+}
+
+function bindFullscreenInteraction(map, sectionInfo = {}) {
+  const el = map.getContainer();
+
+  // start: interactions OFF in normal story view
+  setMapInteractions(map, false);
+
+  let wasFs = false;
+
+  function onFsChange() {
+    const isFs = document.fullscreenElement === el;
+
+    // toggle interactions
+    setMapInteractions(map, isFs);
+
+    // ✅ exiting fullscreen => reset camera to section defaults
+    if (wasFs && !isFs) {
+      resetToDefaultView(map, {
+        center: DEFAULT_CENTER,
+        zoom: sectionInfo.defaultZoom ?? DEFAULT_ZOOM,
+        duration: 600
+      });
+    }
+
+    wasFs = isFs;
+  }
+
+  document.addEventListener('fullscreenchange', onFsChange);
+
+  // ✅ cleanup when this map is destroyed (important because you lazy-load maps)
+  map.once('remove', () => {
+    document.removeEventListener('fullscreenchange', onFsChange);
   });
 }
 
