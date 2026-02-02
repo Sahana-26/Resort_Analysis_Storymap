@@ -829,4 +829,19 @@ body.menu-bottom-on{
   line-height: 20px;
 }
 
+/* ✅ Force legend visible in fullscreen on ALL screen sizes */
+.legend.legend--in-fullscreen{
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 
+  position: absolute;     /* overlay on map */
+  left: 12px;
+  bottom: 12px;
+
+  max-width: min(92vw, 420px);
+  max-height: 45vh;
+  overflow: auto;
+
+  z-index: 9999;
+}

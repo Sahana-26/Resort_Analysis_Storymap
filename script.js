@@ -515,21 +515,12 @@ function addFullscreenAndScrollZoom(map, legendId) {
   map.addControl(new mapboxgl.FullscreenControl());
   map.addControl(new mapboxgl.NavigationControl());
 
-  // ✅ Voice button below compass/zoom controls
   map.addControl(new VoiceToggleControl(), "top-right");
 
-  // ✅ register legend for fullscreen moving
   registerLegendForFullscreen(map.getContainer().id, legendId);
 
-  map.scrollZoom.disable();
-  document.addEventListener('fullscreenchange', () => {
-    const mapContainer = map.getContainer();
-    if (document.fullscreenElement === mapContainer) map.scrollZoom.enable();
-    else map.scrollZoom.disable();
-  });
+  map.scrollZoom.disable(); // stays disabled in story view
 }
-
-
 
 
 
@@ -1850,6 +1841,7 @@ document.addEventListener('fullscreenchange', () => {
     const legendEl = rec.legendEl;
 
     legendEl.classList.remove('hidden');       // ensure visible
+    legendEl.classList.remove('legend-hide-on-small'); // ✅ IMPORTANT for mobile/tablet
     legendEl.classList.add('legend--in-fullscreen');
 
     // move legend inside fullscreen element
@@ -1876,7 +1868,6 @@ function resetToDefaultView(map, opts = {}) {
     duration: opts.duration ?? 600
   });
 }
-
 
 
 // ant path
@@ -2089,25 +2080,37 @@ function bindFullscreenInteraction(map, sectionInfo = {}) {
     // toggle interactions
     setMapInteractions(map, isFs);
 
-    // ✅ exiting fullscreen => reset camera to section defaults
+    // ✅ exiting fullscreen => reset camera to correct defaults (desktop vs mobile/tablet)
     if (wasFs && !isFs) {
-      resetToDefaultView(map, {
-        center: DEFAULT_CENTER,
-        zoom: sectionInfo.defaultZoom ?? DEFAULT_ZOOM,
-        duration: 600
-      });
+      const targetCenter = isSmallScreen() ? SMALL_CENTER : DEFAULT_CENTER;
+
+      // desktop: allow per-section zoom; mobile/tablet: fixed SMALL_ZOOM
+      const targetZoom = isSmallScreen()
+        ? SMALL_ZOOM
+        : (sectionInfo.defaultZoom ?? DEFAULT_ZOOM);
+
+      // sometimes fullscreen exit triggers a resize; let layout settle
+      setTimeout(() => {
+        try { map.resize(); } catch (_) {}
+        resetToDefaultView(map, {
+          center: targetCenter,
+          zoom: targetZoom,
+          duration: 600
+        });
+      }, 0);
     }
 
     wasFs = isFs;
   }
 
-  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener("fullscreenchange", onFsChange);
 
   // ✅ cleanup when this map is destroyed (important because you lazy-load maps)
-  map.once('remove', () => {
-    document.removeEventListener('fullscreenchange', onFsChange);
+  map.once("remove", () => {
+    document.removeEventListener("fullscreenchange", onFsChange);
   });
 }
+
 
 
 /* --------------------------------- START ---------------------------------- */
