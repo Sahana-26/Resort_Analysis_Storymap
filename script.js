@@ -33,7 +33,7 @@ const CUSTOM_LEGENDS = {
     { color: '#e7fb8e', label: 'Tea' },
     { color: '#37b363', label: 'Cardamom' },
     { color: '#2a7312', label: 'Survey' },
-    { color: '#e7fb8e', label: 'Tea Factory' },
+    { color: '#cd9efd', label: 'Tea Factory' },
     { color: '#eac88b', label: 'Others' },
     { color: '#e34a52', label: 'Adventure Spot' },
     { color: '#c8d5b4', label: 'Bird Sanctuary' },
@@ -501,19 +501,146 @@ function initHeroMenuToggle() {
   setMode('bottom');
 }
 
+// ortho button
+const ORTHO_TILESET_ID = "midhunagsrt.bnq42xt6";
+
+// ✅ persist ortho state across lazy map destroy/recreate
+const ORTHO_STATE_BY_SECTION = new Map(); // sectionId -> boolean
+async function toggleOrtho(map, sectionInfo = {}) {
+  const mapId = map.getContainer().id;
+  const sectionId = sectionInfo.sectionId || mapId;
+
+  const srcId = `ortho-src-${mapId}`;
+  const layerId = `ortho-layer-${mapId}`;
+
+  // current state
+  const isOn = !!(map.__ortho?.enabled);
+
+  // helper: place ortho BELOW extra overlays, but ABOVE section overlay
+  const getBeforeId = () => map.__extraBottomLayerId || findFirstSymbolLayerId(map);
+
+  if (isOn) {
+    // OFF
+    try { if (map.getLayer(layerId)) map.removeLayer(layerId); } catch (_) {}
+    try { if (map.getSource(srcId)) map.removeSource(srcId); } catch (_) {}
+
+    map.__ortho = { enabled: false, sourceId: srcId, layerId };
+    ORTHO_STATE_BY_SECTION.set(sectionId, false);
+    return false;
+  }
+
+  // ON
+  const tilejson = await fetchTilejsonCached(ORTHO_TILESET_ID);
+
+  if (!map.getSource(srcId)) {
+    map.addSource(srcId, {
+      type: "raster",
+      tiles: tilejson.tiles,
+      tileSize: tilejson.tileSize ?? 256,
+      minzoom: tilejson.minzoom ?? 0,
+      maxzoom: tilejson.maxzoom ?? 22
+    });
+  }
+
+  if (!map.getLayer(layerId)) {
+    map.addLayer({
+      id: layerId,
+      type: "raster",
+      source: srcId,
+      paint: { "raster-opacity": 0.92 }
+    }, getBeforeId()); // ✅ below extras
+  }
+
+  map.__ortho = { enabled: true, sourceId: srcId, layerId };
+  ORTHO_STATE_BY_SECTION.set(sectionId, true);
+  return true;
+}
+
+// ---------- ORTHO TOGGLE CONTROL (sits under Voice button) ----------
+class OrthoToggleControl {
+  constructor(sectionInfo = {}) {
+    this.sectionInfo = sectionInfo || {};
+    this._map = null;
+    this._container = null;
+    this._btn = null;
+  }
+
+  onAdd(map) {
+    this._map = map;
+
+    const sectionKey =
+      this.sectionInfo.sectionId ||
+      map.__sectionId ||
+      map.getContainer().id;
+
+    const container = document.createElement("div");
+    container.className = "mapboxgl-ctrl mapboxgl-ctrl-group mapboxgl-ctrl-ortho";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ortho-btn";
+    btn.textContent = "Ortho";
+    btn.title = "Toggle Orthomosaic";
+
+    container.appendChild(btn);
+
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const on = await toggleOrtho(map, { sectionId: sectionKey });
+      btn.classList.toggle("is-on", on);
+    });
+
+    // restore saved state if your toggleOrtho saves state per section
+    const saved = ORTHO_STATE_BY_SECTION?.get?.(sectionKey);
+    if (saved) {
+      setTimeout(async () => {
+        const on = await toggleOrtho(map, { sectionId: sectionKey });
+        btn.classList.toggle("is-on", on);
+      }, 0);
+    }
+
+    this._container = container;
+    this._btn = btn;
+    return container;
+  }
+
+  onRemove() {
+    if (this._container) this._container.remove();
+    this._map = null;
+    this._container = null;
+    this._btn = null;
+  }
+}
+
+
 
 
 /* ------------------------------ MAP CONTROLS ------------------------------ */
-function addFullscreenAndScrollZoom(map, legendId) {
-  map.addControl(new mapboxgl.FullscreenControl());
-  map.addControl(new mapboxgl.NavigationControl());
+function addFullscreenAndScrollZoom(map, legendId, sectionInfo = {}) {
+  // Default Mapbox controls
+  map.addControl(new mapboxgl.FullscreenControl(), "top-right");
+  map.addControl(new mapboxgl.NavigationControl(), "top-right");
 
+  // Voice button (you already have)
   map.addControl(new VoiceToggleControl(), "top-right");
 
+  // ✅ Ortho button BELOW voice button
+  map.addControl(new OrthoToggleControl(sectionInfo), "top-right");
+
+  // legend fullscreen handling
   registerLegendForFullscreen(map.getContainer().id, legendId);
 
-  map.scrollZoom.disable(); // stays disabled in story view
+  map.scrollZoom.disable();
+  document.addEventListener("fullscreenchange", () => {
+    const mapContainer = map.getContainer();
+    if (document.fullscreenElement === mapContainer) map.scrollZoom.enable();
+    else map.scrollZoom.disable();
+  });
 }
+
+
 
 
 
@@ -1610,7 +1737,7 @@ async function ensureMapForIndex(idx) {
 
     bindFullscreenInteraction(map, s);
     mapObjBySectionId.set(s.sectionId, map);
-    addFullscreenAndScrollZoom(map, s.legendId);
+    addFullscreenAndScrollZoom(map, s.legendId,s);
     map.on('moveend', () => saveCamera(s.sectionId, map));
 
     map.on('load', async () => {
@@ -1784,7 +1911,6 @@ function initMiniYouTubeEmbeds(root = document) {
 
   });
 }
-
 
 
 /* -------------------------- LEGEND VISIBILITY OBS -------------------------- */
@@ -2089,11 +2215,16 @@ function initLegendHideWhenTextVisibleOnSmall() {
   });
 }
 
+function isLaptopView() {
+  return window.matchMedia('(min-width: 992px)').matches; // Bootstrap lg+
+}
+
 function setMapInteractions(map, enabled) {
   const canvas = map.getCanvas();
   const container = map.getContainer();
 
   if (enabled) {
+    // ✅ FULLSCREEN: full interactions
     map.scrollZoom.enable();
     map.dragPan.enable();
     map.dragRotate.enable();
@@ -2102,28 +2233,41 @@ function setMapInteractions(map, enabled) {
     map.keyboard.enable();
     map.touchZoomRotate.enable();
 
-    // allow map to fully capture touch gestures in fullscreen
     container.classList.add('is-fullscreen');
     canvas.style.touchAction = 'none';
+    canvas.style.pointerEvents = 'auto';
   } else {
+    // ✅ NORMAL STORY VIEW:
+    // Always keep scrollZoom OFF so page scroll doesn't zoom the map
     map.scrollZoom.disable();
-    map.dragPan.disable();          // ✅ key for mobile scroll
-    map.dragRotate.disable();
+
+    // Keep these OFF in story mode (prevents accidental zoom/rotate)
     map.doubleClickZoom.disable();
     map.boxZoom.disable();
     map.keyboard.disable();
-    map.touchZoomRotate.disable();  // ✅ key for mobile scroll
+    map.dragRotate.disable();
+    map.touchZoomRotate.disable();
 
-    // allow page to scroll over the map
     container.classList.remove('is-fullscreen');
-    canvas.style.touchAction = 'pan-y';
+    canvas.style.pointerEvents = 'auto';
+
+    if (isLaptopView()) {
+      // ✅ Laptop: allow drag + click without fullscreen
+      map.dragPan.enable();
+      canvas.style.touchAction = 'auto';
+    } else {
+      // ✅ Mobile/Tablet: lock map so page scroll works
+      map.dragPan.disable();
+      canvas.style.touchAction = 'pan-y';
+    }
   }
 }
+
 
 function bindFullscreenInteraction(map, sectionInfo = {}) {
   const el = map.getContainer();
 
-  // start: interactions OFF in normal story view
+  // start in normal story view mode
   setMapInteractions(map, false);
 
   let wasFs = false;
@@ -2131,39 +2275,37 @@ function bindFullscreenInteraction(map, sectionInfo = {}) {
   function onFsChange() {
     const isFs = document.fullscreenElement === el;
 
-    // toggle interactions
     setMapInteractions(map, isFs);
 
-    // ✅ exiting fullscreen => reset camera to correct defaults (desktop vs mobile/tablet)
+    // (keep your existing exit fullscreen reset logic here if you want)
     if (wasFs && !isFs) {
-      const targetCenter = isSmallScreen() ? SMALL_CENTER : DEFAULT_CENTER;
-
-      // desktop: allow per-section zoom; mobile/tablet: fixed SMALL_ZOOM
-      const targetZoom = isSmallScreen()
-        ? SMALL_ZOOM
-        : (sectionInfo.defaultZoom ?? DEFAULT_ZOOM);
-
-      // sometimes fullscreen exit triggers a resize; let layout settle
-      setTimeout(() => {
-        try { map.resize(); } catch (_) {}
-        resetToDefaultView(map, {
-          center: targetCenter,
-          zoom: targetZoom,
-          duration: 600
-        });
-      }, 0);
+      resetToDefaultView(map, {
+        center: isSmallScreen() ? SMALL_CENTER : DEFAULT_CENTER,
+        zoom: isSmallScreen() ? SMALL_ZOOM : (sectionInfo.defaultZoom ?? DEFAULT_ZOOM),
+        duration: 600
+      });
     }
 
     wasFs = isFs;
   }
 
-  document.addEventListener("fullscreenchange", onFsChange);
+  function onResizeModeChange() {
+    // only re-apply when NOT fullscreen
+    if (document.fullscreenElement !== el) setMapInteractions(map, false);
+  }
 
-  // ✅ cleanup when this map is destroyed (important because you lazy-load maps)
-  map.once("remove", () => {
-    document.removeEventListener("fullscreenchange", onFsChange);
+  document.addEventListener('fullscreenchange', onFsChange);
+  window.addEventListener('resize', onResizeModeChange);
+  window.addEventListener('orientationchange', onResizeModeChange);
+
+  map.once('remove', () => {
+    document.removeEventListener('fullscreenchange', onFsChange);
+    window.removeEventListener('resize', onResizeModeChange);
+    window.removeEventListener('orientationchange', onResizeModeChange);
   });
 }
+
+
 
 
 

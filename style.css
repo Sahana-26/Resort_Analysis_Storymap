@@ -817,12 +817,6 @@ body.menu-bottom-on{
   touch-action: none;
 }
 
-
-/* Voiceover control sits under the nav control with gap */
-.mapboxgl-ctrl.mapboxgl-ctrl-audio {
-  margin-top: 12px; /* gap below reset bearing */
-}
-
 /* optional: make icon centered nicely */
 .voice-toggle-btn i {
   font-size: 14px;
@@ -844,4 +838,89 @@ body.menu-bottom-on{
   overflow: auto;
 
   z-index: 9999;
+}
+
+
+/* make sure the sidebar always paints above the sticky map on small screens too */
+.story-map-block{
+  position: relative;
+}
+
+/* map stays below */
+.map-container{
+  position: sticky;     /* keep your sticky behaviour */
+  z-index: 0;           /* ensure it is below sidebar */
+}
+
+/* sidebar above map */
+.map-sidebar{
+  position: relative;
+  z-index: 5;
+}
+
+.map-sidebar .card{
+  position: relative;
+  z-index: 6;
+}
+
+/* youtube box must be above the map canvas */
+.media-box.media-youtube{
+  width: 100%;
+  min-height: 170px;
+  position: relative;
+  z-index: 10;
+  display: block;        /* better for absolute children on mobile safari */
+  overflow: hidden;
+}
+
+/* iOS/Safari rendering help */
+.media-youtube .yt-thumb,
+.media-youtube iframe{
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+.mapboxgl-canvas{ position: relative; z-index: 0; }
+
+
+
+/* gap between stacked controls in top-right (Voice -> Ortho) */
+.mapboxgl-ctrl.mapboxgl-ctrl-audio{
+  margin-top: 12px; /* you already had this */
+}
+
+/* ✅ Ortho sits below Voice with another gap */
+.mapboxgl-ctrl.mapboxgl-ctrl-ortho{
+  margin-top: 12px;
+}
+
+/* Ortho button look */
+.mapboxgl-ctrl-ortho .ortho-btn{
+  width: 60px;
+  background: #0b3d2e;   /* dark green */
+  color: #fff;
+  font-weight: 700;
+  /* padding: 6px 6px; */
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+}
+
+/* Optional ON state */
+.mapboxgl-ctrl-ortho .ortho-btn.is-on{
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25);
+}
+
+/* ✅ Laptop only: allow map interactions even when sidebar overlays */
+@media (min-width: 992px){
+  /* the sidebar container should NOT block the map */
+  .map-sidebar{
+    pointer-events: none;
+  }
+
+  /* but the actual cards inside must remain clickable */
+  .map-sidebar .card,
+  .map-sidebar .card *{
+    pointer-events: auto;
+  }
 }
