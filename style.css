@@ -3,16 +3,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap'); /* Add Oswald font */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", serif;
-    color: rgb(0, 0, 0);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", serif;
+  color: rgb(0, 0, 0);
 }
 
-
 /* ---- Dark theme base ---- */
-html, body {
+html,
+body {
   background: #2e3b44;
   color: #000000;
 }
@@ -21,12 +21,16 @@ body {
   min-height: 100%;
 }
 
-article, .map-contents, .story-section {
+article,
+.map-contents,
+.story-section {
   background: #2e3b44;
 }
 
 /* If bootstrap is causing white backgrounds somewhere */
-.bg-white, .bg-light, .text-dark {
+.bg-white,
+.bg-light,
+.text-dark {
   background: transparent !important;
   color: #000000 !important;
 }
@@ -35,7 +39,9 @@ article, .map-contents, .story-section {
 /* IMPORTANT: set the parent of arrows + .map-list to position:relative
    If your navbar wrapper has a class, apply it there.
    If not, you can apply to the element that contains the arrows + .map-list. */
-.navbar, .map-nav, .nav-container {
+.navbar,
+.map-nav,
+.nav-container {
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -43,16 +49,27 @@ article, .map-contents, .story-section {
   color: black;
 }
 
-/* reserve space so arrows don't cover first/last items */
+/* reserve space so arrows don't cover first/last items + horizontal scroll */
 .map-list {
   padding: 0 52px;
   background-color: #2e3b44;
+  margin-bottom: 0;
 
+  white-space: nowrap; /* Prevent wrapping of list items */
+  overflow-x: auto; /* Enable horizontal scrolling */
+  display: flex; /* Flex layout for horizontal arrangement */
+  flex-wrap: nowrap; /* No wrapping of items */
+}
+
+/* Hide scrollbar for better visuals on supported browsers */
+.map-list::-webkit-scrollbar {
+  display: none;
 }
 
 /* Arrow buttons */
-#scroll-left, #scroll-right {
-  display: flex;                 /* <-- NOT media-based anymore */
+#scroll-left,
+#scroll-right {
+  display: flex; /* <-- NOT media-based anymore */
   align-items: center;
   justify-content: center;
   position: absolute;
@@ -68,278 +85,482 @@ article, .map-contents, .story-section {
 }
 
 /* left/right positions */
-#scroll-left  { left: 0; }
-#scroll-right { right: 0; }
+#scroll-left {
+  left: 0;
+}
+#scroll-right {
+  right: 0;
+}
 
 /* hidden state controlled by JS */
 .nav-arrow-hidden {
   display: none !important;
 }
 
-
 /* Optional: make section gaps dark too */
 .map-container {
   background-color: #ffffff;
 }
 
-
-
+/* ---- Story section offset ---- */
 .story-section {
-    scroll-margin-top: 10vh; /* offset for sticky navbar */
+  scroll-margin-top: 10vh; /* offset for sticky navbar */
 }
 
 /* Legend helpers (optional) */
 .legend-content {
-    font-size: 0.9rem;
-    line-height: 1.3;
+  font-size: 0.9rem;
+  line-height: 1.3;
 }
 
 .legend-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
 }
-
-/* .legend-swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 1px;
-    display: inline-block;
-    border: 1px solid rgba(236, 230, 230, 0.5);
-    background-color: #b4c6bc;
-} */
 
 .legend-meta {
-    opacity: 0.85;
-    font-size: 0.8rem;
+  opacity: 0.85;
+  font-size: 0.8rem;
 }
 
-
-h1,h2,h3,h4,h5,h6 {
-    font-family: 'Segoe UI', sans-serif;
-    letter-spacing: 2px;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Segoe UI", sans-serif;
+  letter-spacing: 2px;
 }
 
+/* ---- Hero ---- */
 .hero {
   width: 100%;
-  height: 92vh;          /* keep same height as your image */
-  overflow: hidden;      /* crop like object-fit cover */
+  height: 92vh; /* keep same height as your image */
+  overflow: hidden; /* crop like object-fit cover */
   position: relative;
 }
 
 .hero-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;     /* same as the image behavior */
+  object-fit: cover; /* same as the image behavior */
   display: block;
 }
 
-
-.hero-title, .hero-subtitle {
-    font-family: 'Segoe UI', sans-serif; /* Set font to Oswald */
-    color: #f0f0f0; /* Darker shade of grey for more contrast */
-    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8), -3px -3px 15px rgba(0, 0, 0, 0.8); /* Stronger and more pronounced shadow */
+.hero-title,
+.hero-subtitle {
+  font-family: "Segoe UI", sans-serif; /* Set font to Oswald */
+  color: #f0f0f0; /* Darker shade of grey for more contrast */
+  text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8), -3px -3px 15px rgba(0, 0, 0, 0.8); /* Stronger shadow */
 }
 
 .hero-title {
-    font-size: 4rem; 
+  font-size: 4rem;
 }
 
 .hero-subtitle {
-    font-size: 2rem; 
+  font-size: 2rem;
 }
 
-.navbar-logo1{
-  height: 44px;      /* adjust if you want bigger/smaller */
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.navbar-logo2{
-  height: 44px;      /* adjust if you want bigger/smaller */
+/* ---- Navbar logos (merged) ---- */
+.navbar-logo1,
+.navbar-logo2 {
+  height: 44px; /* adjust if you want bigger/smaller */
   width: auto;
   object-fit: contain;
   display: block;
 }
 
 .photographer h6 {
-    position: absolute;
-    bottom: 10px;
-    right: 20px;
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
 }
 
-
-
-.map-list {
-    margin-bottom: 0;
-}
-
+/* ---- Map list items ---- */
 .map-list li {
-    list-style-type: none;
-    padding: 1.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 0;
-    gap: 1rem;
-    color: white;
-    background-color: #2e3b44;
-    font-weight: bold
+  list-style-type: none;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0;
+  gap: 1rem;
+  color: white;
+  background-color: #2e3b44;
+  font-weight: bold;
 }
 
 .map-list li:hover {
-    border-radius: 0.8rem;
-    background-color: #b5d9c9;
-    color:black;
-}
-
-/* Ensure the map-list is horizontally scrollable */
-.map-list {
-    white-space: nowrap; /* Prevent wrapping of list items */
-    overflow-x: auto; /* Enable horizontal scrolling */
-    display: flex; /* Flex layout for horizontal arrangement */
-    flex-wrap: nowrap; /* No wrapping of items */
-}
-
-/* Hide scrollbar for better visuals on supported browsers */
-.map-list::-webkit-scrollbar {
-    display: none;
+  border-radius: 0.8rem;
+  background-color: #b5d9c9;
+  color: black;
 }
 
 .map-list li a {
-    text-decoration: none;    /* Remove underline */
-    color: inherit;           /* Inherit the color from the parent (list item) */
+  text-decoration: none; /* Remove underline */
+  color: inherit; /* Inherit the color from the parent (list item) */
 }
 
 .map-list li a:hover {
-    text-decoration: none;    /* Remove underline on hover */
-    color: inherit;           /* No color change on hover */
+  text-decoration: none; /* Remove underline on hover */
+  color: inherit; /* No color change on hover */
 }
 
+/* ---- Article ---- */
 article {
-    font-size: large;
-    width: 60%;
-    margin: 0 auto;
+  font-size: large;
+  width: 60%;
+  margin: 0 auto;
 }
 
-article div p{
-    padding: 1.6em 1em;
+article div p {
+  padding: 1.6em 1em;
 }
 
 article div:first-child {
-    border-bottom: 3px solid green;
+  border-bottom: 3px solid green;
 }
 
 article div:nth-child(3) {
-    border-left: 3px solid green;
+  border-left: 3px solid green;
 }
 
+/* ---- Map container (merged) ---- */
 .map-container {
-    width: 100%;
-    height: 90vh;
-    background-color: #ffffff;
-    position: sticky;
-    left: 0;
-    top: 8.5vh;
-    z-index: 0;}
+  width: 100%;
+  height: 90vh;
+  background-color: #ffffff;
+  position: sticky;
+  left: 0;
+  top: 8.5vh;
+  z-index: 0;
+
+  /* Allow page scroll (vertical) when map is embedded in the story */
+  touch-action: pan-y;
+}
+
+/* When fullscreen -> allow map gestures */
+.map-container.is-fullscreen {
+  touch-action: none;
+}
 
 .map-sidebar .card {
-    display: flex;
-    flex-direction: column;
-    margin-left: 3rem;
-    margin-top: 24rem;
-    background-color: rgba(255, 255, 255, 0.8);
-    color: rgb(0, 0, 0);
-    width: 28rem;
-    padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin-left: 3rem;
+  margin-top: 24rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: rgb(0, 0, 0);
+  width: 28rem;
+  padding: 1rem;
 }
 
 /* Keep the 2nd card in the layout, but make it invisible */
 .map-sidebar .card:nth-child(2) {
   opacity: 0;
-  visibility: hidden;     /* prevents text selection/clicks */
-  pointer-events: none;   /* avoid blocking map interactions */
+  visibility: hidden; /* prevents text selection/clicks */
+  pointer-events: none; /* avoid blocking map interactions */
 }
 
-
+/* ---- Map contents ---- */
 .map-contents {
-    padding: 1rem;
-    font-size: large;
-    width: 60%;
-    margin: 0 auto;
-    text-align: justify;
-    clear: both; /* Clear any floating elements or sticky elements */
+  padding: 1rem;
+  font-size: large;
+  width: 60%;
+  margin: 0 auto;
+  text-align: justify;
+  clear: both; /* Clear any floating elements or sticky elements */
 }
 
 .contour-contents p b {
-    font-size: 2rem;
-    color: #93d908;
+  font-size: 2rem;
+  color: #93d908;
 }
 
+/* First-letter styles */
 .first-word {
-    font-size: 3em;
-    float: left;
-    line-height: 1;
-    margin-right: 10px;
-    position: relative;
-    top: -11px; /* Adjust this value to move it further up */
-}    
+  font-size: 3em;
+  float: left;
+  line-height: 1;
+  margin-right: 10px;
+  position: relative;
+  top: -11px; /* Adjust this value to move it further up */
+}
 
 .styled-paragraph::first-letter {
-    font-size: 3em;
-    float: left;
-    line-height: 1;
-    margin-right: 10px;
-    position: relative;
-    top: -13px;
+  font-size: 3em;
+  float: left;
+  line-height: 1;
+  margin-right: 10px;
+  position: relative;
+  top: -13px;
 }
 
-
-.legend-box-swatch{
+/* ---- Legend swatches ---- */
+.legend-box-swatch {
   width: 14px;
   height: 14px;
   border-radius: 2px;
   background: var(--legend-color);
-  border: 1px solid rgba(255,255,255,0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   flex: 0 0 auto;
 }
-/* solid line swatch (you already have) */
-.legend-line-swatch{
-  width: 18px;                 /* keep your reduced width */
+
+/* solid line swatch */
+.legend-line-swatch {
+  width: 18px; /* keep your reduced width */
   height: 0;
   border-top: 3px solid var(--legend-color);
   border-radius: 2px;
   flex: 0 0 auto;
 }
 
-/* ✅ dashed line swatch */
-.legend-line-dash-swatch{
-  width: 18px;                 /* match your solid line width */
+/* dashed line swatch */
+.legend-line-dash-swatch {
+  width: 18px; /* match your solid line width */
   height: 0;
   border-top: 3px dashed var(--legend-color);
   border-radius: 2px;
   flex: 0 0 auto;
 }
 
-
-.legend-label{
-  font-size: 0.9rem;
-  line-height: 1.2;
-}
-
-.legend-circle-swatch{
+/* circle swatch */
+.legend-circle-swatch {
   width: 12px;
   height: 12px;
   border-radius: 999px;
   background: var(--legend-color);
-  border: 1px solid rgba(255,255,255,0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   flex: 0 0 auto;
 }
 
-/* Hide legends completely so they don't overlap */
+/* ✅ yellow-black dashed swatch for Safari Road */
+.legend-line-safari-swatch {
+  width: 18px; /* match your other line swatches */
+  height: 3px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+
+  /* yellow + black + gap repeating pattern */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c1, #f7d400) 0 6px,
+    var(--c2, #111111) 6px 9px,
+    transparent 9px 14px
+  );
+}
+
+/* ---- Legend base + hide logic (merged) ---- */
+.legend {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+
+  width: auto; /* ✅ JS will set exact width */
+  max-width: calc(100vw - 4rem);
+
+  background-color: rgba(190, 240, 227, 0.85);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+
+  z-index: 9999;
+  pointer-events: auto;
+}
+
 .hidden {
   display: none !important;
+}
+
+/* ✅ Force-hide legend on small/tablet when text is visible (JS adds this class) */
+.legend.legend-hide-on-small {
+  display: none !important;
+}
+
+/* ✅ Force legend visible in fullscreen on ALL screen sizes (merged with fullscreen positioning) */
+.legend.legend--in-fullscreen {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  position: absolute; /* overlay on map */
+  right: 12px;
+  bottom: 30px;
+
+  max-width: min(92vw, 420px);
+  max-height: 45vh;
+  overflow: auto;
+
+  margin: 0;
+  z-index: 99999; /* above map */
+}
+
+/* legend UI */
+.legend-title {
+  font-family: "Segoe UI", sans-serif;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.legend-items {
+  display: grid;
+  gap: 0.4rem 1.2rem; /* row gap, column gap */
+  grid-auto-flow: column; /* ✅ fill down first, then next column */
+  grid-template-rows: repeat(5, auto); /* ✅ 5 items per column */
+  align-items: start;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px; /* box shape */
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  flex: 0 0 14px;
+  background: transparent; /* actual color comes from inline style */
+}
+
+/* merged legend-label */
+.legend-label {
+  font-size: 0.85rem;
+  line-height: 1.15;
+  color: #000000;
+}
+
+.legend-columns {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.legend-note {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* ---------- Media blocks in sidebar ---------- */
+.sidebar-media {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 14px 0;
+}
+
+.media-box {
+  flex: 1 1 0;
+  height: 170px; /* adjust as you like */
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.media-box span {
+  font-family: "Segoe UI", sans-serif;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* optional: make the two boxes look slightly different */
+.media-image {
+  background: rgba(255, 255, 255, 0.05);
+}
+.media-video {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Mini YouTube player (merged) --- */
+.media-youtube {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0; /* important */
+}
+
+/* thumbnail background */
+.media-youtube .yt-thumb {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05);
+}
+
+/* subtle dark overlay for readability */
+.media-youtube .yt-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1));
+}
+
+/* play button */
+.media-youtube .yt-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.media-youtube .yt-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 14px solid white;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 3px;
+}
+
+/* iframe fills the box when playing */
+.media-youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* youtube box must be above the map canvas */
+.media-box.media-youtube {
+  width: 100%;
+  min-height: 170px;
+  position: relative;
+  z-index: 10;
+  display: block; /* better for absolute children on mobile safari */
+  overflow: hidden;
+}
+
+/* iOS/Safari rendering help */
+.media-youtube .yt-thumb,
+.media-youtube iframe {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.mapboxgl-canvas {
+  position: relative;
+  z-index: 0;
 }
 
 /* --- Alt style toggle control (iOS-like) --- */
@@ -347,7 +568,7 @@ article div:nth-child(3) {
   padding: 6px;
   background: rgba(239, 235, 235, 0.55);
   border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .alt-style-toggle {
@@ -370,7 +591,7 @@ article div:nth-child(3) {
   border-radius: 999px;
   background: #8a8a8a;
   transition: 0.2s ease-in-out;
-  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.18);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.18);
 }
 
 .alt-style-toggle .slider:before {
@@ -383,7 +604,7 @@ article div:nth-child(3) {
   border-radius: 50%;
   background: #e9eef5;
   transition: 0.2s ease-in-out;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 .alt-style-toggle .on-text {
@@ -412,15 +633,13 @@ article div:nth-child(3) {
   opacity: 1;
 }
 
-
 /* Layer stack icon button (Mapbox control style) */
-.layerstack-btn{
+.layerstack-btn {
   background-image: url("icons/layerstack-duotone.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 32px 30px;
 }
-
 
 /* ON state = darker filled top card look */
 .layerstack-btn.is-on {
@@ -432,306 +651,26 @@ article div:nth-child(3) {
   box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.85);
 }
 
-
-
-
-/* ------------------------------------------------------------------------- */
-/* For tablet screens (width 768px and below) */
-@media (max-width: 768px) {
-    .map-sidebar .card {
-      width: 100vw; /* Occupy full width */
-      margin-top: 26rem;
-      margin-left: 0;
-    }
-
-    .legend{
-        bottom: 0.5rem;
-        right: 0.5rem;
-    }
-
-    .photographer h6 {
-        bottom: 1px;
-        right: 10px;
-    }
-    
-  }
-  
-  /* For mobile screens (width 480px and below) */
-  @media (max-width: 480px) {
-
-    h1,h2,h3,h4,h5,h6 {
-        font-family: 'Segoe UI', sans-serif;
-        letter-spacing: 1px;
-    }
-
-    .hero-title {
-        font-size: 3rem; 
-    }
-    
-    .hero-subtitle {
-        font-size: 1.5rem; 
-    }
-
-    article {
-        font-size: medium;
-        width: 92%;
-        margin: 0 auto;
-        text-align: justify;
-    }
-    
-    article div p{
-        padding: 0.5em 1em;
-    }
-
-    .map-sidebar .card {
-      width: 100vw; /* Occupy full width */
-      margin-left: 0;
-      margin-top: 32rem;
-    }
-
-    .legend{
-        bottom: 0.5rem;
-        right: 0.5rem;
-    }
-
-    .map-contents {
-        padding: 1rem;
-        font-size: medium;
-        width: 90%;
-        margin: 0 auto;
-        text-align: justify;
-        clear: both; /* Clear any floating elements or sticky elements */
-        
-    }
-
-    .photographer h6 {
-        bottom: 1px;
-        right: 10px;
-    }
-  }
-
-
-@media (max-width: 768px){
-  .legend{
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: min(320px, calc(100vw - 1.5rem));
-  }
-}
-
-
-
-
-  /* ---------- Custom legend rows (colored box + label) ---------- */
-
-.legend{
-  position: fixed;
-  right: 2rem;
-  bottom: 2rem;
-
-  width: auto;                 /* ✅ JS will set exact width */
-  max-width: calc(100vw - 4rem);
-
-  background-color: rgba(190, 240, 227, 0.85);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
-
-  z-index: 9999;
-  pointer-events: auto;
-}
-
-
-/* keep your hide logic */
-.hidden{ display: none !important; }
-
-
-
-.sidebar-media{
-  display: flex;
-  gap: 12px;
-  margin: 12px 0 14px 0;
-}
-
-.media-box{
-  flex: 1 1 0;
-  height: 170px;               /* adjust as you like */
-  border-radius: 10px;
-  border: 1px dashed rgba(255,255,255,0.35);
-  background: rgba(255,255,255,0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.media-box span{
-  font-family: 'Segoe UI', sans-serif;
-  letter-spacing: 1px;
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-
-/* optional: make the two boxes look slightly different */
-.media-image{ background: rgba(255,255,255,0.05); }
-.media-video{ background: rgba(255,255,255,0.08); }
-
-/* ✅ On small screens stack image/video */
-@media (max-width: 768px){
-  .sidebar-media{
-    flex-direction: column;
-  }
-  .media-box{
-    height: 200px;
-  }
-}
-
-/* ✅ keep your hide logic */
-.hidden{
-  display: none !important;
-}
-
-.legend-title{
-  font-family: 'Segoe UI', sans-serif;
-  letter-spacing: 1px;
-  font-size: 0.95rem;
-  margin-bottom: 0.6rem;
-}
-
-.legend-items{
-  display: grid;
-  gap: 0.4rem 1.2rem;           /* row gap, column gap */
-  grid-auto-flow: column;       /* ✅ fill down first, then next column */
-  grid-template-rows: repeat(5, auto); /* ✅ 5 items per column */
-  align-items: start;
-}
-
-.legend-item{
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.legend-swatch{
-  width: 14px;
-  height: 14px;
-  border-radius: 3px; /* box shape */
-  border: 1px solid rgba(255,255,255,0.55);
-  flex: 0 0 14px;
-  background: transparent; /* actual color comes from inline style */
-}
-
-.legend-label{
-  font-size: 0.85rem;
-  line-height: 1.15;
-  color: #000000;
-}
-.legend-columns{
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.legend-columns{
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.legend-note{
-  margin-top: 0.6rem;
-  font-size: 0.78rem;
-  opacity: 0.85;
-}
-
-.story-map-block{
-  position: relative;
-}
-
-/* Legend positioning while map is fullscreen */
-.legend.legend--in-fullscreen{
-  position: absolute;      /* inside fullscreen map container */
-  right: 2rem;
-  bottom: 2rem;
-  margin: 0;
-  z-index: 99999;          /* above map */
-}
-
-/* --- Mini YouTube player --- */
-.media-youtube{
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  padding: 0; /* important */
-}
-
-/* thumbnail background */
-.media-youtube .yt-thumb{
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  filter: saturate(1.05);
-}
-
-/* subtle dark overlay for readability */
-.media-youtube .yt-overlay{
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.10));
-}
-
-/* play button */
-.media-youtube .yt-play{
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 56px;
-  height: 40px;
-  border-radius: 12px;
-  background: rgba(0,0,0,0.65);
-  border: 1px solid rgba(255,255,255,0.35);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-.media-youtube .yt-play::before{
-  content: "";
-  width: 0;
-  height: 0;
-  border-left: 14px solid white;
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-  margin-left: 3px;
-}
-
-/* iframe fills the box when playing */
-.media-youtube iframe{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
+/* Mapbox control offsets */
 .mapboxgl-ctrl-top-left,
-.mapboxgl-ctrl-top-right { top: 24px !important; }
+.mapboxgl-ctrl-top-right {
+  top: 24px !important;
+}
 
-@media (max-width: 480px){
+@media (max-width: 480px) {
   .mapboxgl-ctrl-top-left,
-  .mapboxgl-ctrl-top-right { top: 32px !important; }
+  .mapboxgl-ctrl-top-right {
+    top: 32px !important;
+  }
 }
 
 .map-container:fullscreen .mapboxgl-ctrl-top-left,
-.map-container:fullscreen .mapboxgl-ctrl-top-right { top: 10px !important; }
-
-
-/* menu top */
+.map-container:fullscreen .mapboxgl-ctrl-top-right {
+  top: 10px !important;
+}
 
 /* --- MENU BAR (single source of truth) --- */
-.menu-bar{
+.menu-bar {
   position: sticky;
   top: 0;
   z-index: 1030;
@@ -740,7 +679,7 @@ article div:nth-child(3) {
 }
 
 /* hero mode: stick to bottom */
-.menu-bar.menu-at-bottom{
+.menu-bar.menu-at-bottom {
   position: fixed;
   left: 0;
   right: 0;
@@ -749,72 +688,39 @@ article div:nth-child(3) {
 }
 
 /* story mode: stick to top */
-.menu-bar.menu-at-top{
+.menu-bar.menu-at-top {
   position: sticky;
   top: 0;
   bottom: auto;
 }
 
 /* prevent content hiding behind bar when at bottom */
-body.menu-bottom-on{
+body.menu-bottom-on {
   padding-bottom: var(--menu-h, 72px);
 }
 
-
 /* 1) Give navbar a real height so children can be 100% */
-#start-nav{
-  height: 64px;                /* adjust if you want taller */
+#start-nav {
+  height: 64px; /* adjust if you want taller */
   display: flex;
-  align-items: stretch;        /* important: lets children be full height */
+  align-items: stretch; /* important: lets children be full height */
 }
 
 /* right container should also stretch full height */
-#start-nav .navbar-right{
+#start-nav .navbar-right {
   height: 100%;
-  margin-left: auto;           /* keeps it on the right */
+  margin-left: auto; /* keeps it on the right */
   align-items: stretch;
 }
 
 /* 2) Wrapper takes 10% width and full navbar height */
-.navbar-logo2-wrap{
-  width: 10%;                  /* ✅ 10% of navbar width */
-  min-width: 90px;             /* optional safety so it won’t become too tiny */
-  height: 100%;                /* ✅ full navbar height */
+.navbar-logo2-wrap {
+  width: 10%; /* ✅ 10% of navbar width */
+  min-width: 90px; /* optional safety so it won’t become too tiny */
+  height: 100%; /* ✅ full navbar height */
   display: flex;
   align-items: center;
-  justify-content: flex-end;   /* right align inside wrapper */
-}
-
-/* ✅ yellow-black dashed swatch for Safari Road */
-.legend-line-safari-swatch{
-  width: 18px;            /* match your other line swatches */
-  height: 3px;
-  border-radius: 2px;
-  flex: 0 0 auto;
-
-  /* yellow + black + gap repeating pattern */
-  background: repeating-linear-gradient(
-    90deg,
-    var(--c1, #f7d400) 0 6px,
-    var(--c2, #111111) 6px 9px,
-    transparent 9px 14px
-  );
-}
-
-/* ✅ Force-hide legend on small/tablet when text is visible (JS adds this class) */
-.legend.legend-hide-on-small {
-  display: none !important;
-}
-
-
-/* Allow page scroll (vertical) when map is embedded in the story */
-.map-container {
-  touch-action: pan-y;
-}
-
-/* When fullscreen -> allow map gestures */
-.map-container.is-fullscreen {
-  touch-action: none;
+  justify-content: flex-end; /* right align inside wrapper */
 }
 
 /* optional: make icon centered nicely */
@@ -823,104 +729,165 @@ body.menu-bottom-on{
   line-height: 20px;
 }
 
-/* ✅ Force legend visible in fullscreen on ALL screen sizes */
-.legend.legend--in-fullscreen{
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-
-  position: absolute;     /* overlay on map */
-  right: 12px;
-  bottom: 30px;
-
-  max-width: min(92vw, 420px);
-  max-height: 45vh;
-  overflow: auto;
-
-  z-index: 9999;
-}
-
-
-/* make sure the sidebar always paints above the sticky map on small screens too */
-.story-map-block{
+/* story-map container */
+.story-map-block {
   position: relative;
 }
 
-/* map stays below */
-.map-container{
-  position: sticky;     /* keep your sticky behaviour */
-  z-index: 0;           /* ensure it is below sidebar */
-}
-
-/* sidebar above map */
-.map-sidebar{
+/* make sure the sidebar always paints above the sticky map on small screens too */
+.map-sidebar {
   position: relative;
   z-index: 5;
 }
 
-.map-sidebar .card{
+.map-sidebar .card {
   position: relative;
   z-index: 6;
 }
 
-/* youtube box must be above the map canvas */
-.media-box.media-youtube{
-  width: 100%;
-  min-height: 170px;
-  position: relative;
-  z-index: 10;
-  display: block;        /* better for absolute children on mobile safari */
-  overflow: hidden;
-}
-
-/* iOS/Safari rendering help */
-.media-youtube .yt-thumb,
-.media-youtube iframe{
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-}
-.mapboxgl-canvas{ position: relative; z-index: 0; }
-
-
-
 /* gap between stacked controls in top-right (Voice -> Ortho) */
-.mapboxgl-ctrl.mapboxgl-ctrl-audio{
-  margin-top: 12px; /* you already had this */
+.mapboxgl-ctrl.mapboxgl-ctrl-audio {
+  margin-top: 12px;
 }
 
 /* ✅ Ortho sits below Voice with another gap */
-.mapboxgl-ctrl.mapboxgl-ctrl-ortho{
+.mapboxgl-ctrl.mapboxgl-ctrl-ortho {
   margin-top: 12px;
 }
 
 /* Ortho button look */
-.mapboxgl-ctrl-ortho .ortho-btn{
+.mapboxgl-ctrl-ortho .ortho-btn {
   width: 60px;
-  background: #0b3d2e;   /* dark green */
+  background: #0b3d2e; /* dark green */
   color: #fff;
   font-weight: 700;
   /* padding: 6px 6px; */
   border-radius: 6px;
-  border: 1px solid rgba(255,255,255,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
 }
 
 /* Optional ON state */
-.mapboxgl-ctrl-ortho .ortho-btn.is-on{
+.mapboxgl-ctrl-ortho .ortho-btn.is-on {
   filter: brightness(1.08);
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+
+
+/* video auto play button */
+.hero-play-btn{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:220px;
+  height:56px;
+  border:0;
+  border-radius:14px;
+  background:rgba(0,0,0,0.65);
+  color:#fff;
+  font-weight:700;
+  z-index:5;
+}
+
+
+/* ------------------------------------------------------------------------- */
+/* Responsive */
+@media (max-width: 768px) {
+  .map-sidebar .card {
+    width: 100vw; /* Occupy full width */
+    margin-top: 26rem;
+    margin-left: 0;
+  }
+
+  .photographer h6 {
+    bottom: 1px;
+    right: 10px;
+  }
+
+  /* merged legend rules (keeps final cascade behavior) */
+  .legend {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: min(320px, calc(100vw - 1.5rem));
+  }
+
+  /* ✅ On small screens stack image/video */
+  .sidebar-media {
+    flex-direction: column;
+  }
+
+  .media-box {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Segoe UI", sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+  }
+
+  article {
+    font-size: medium;
+    width: 92%;
+    margin: 0 auto;
+    text-align: justify;
+  }
+
+  article div p {
+    padding: 0.5em 1em;
+  }
+
+  .map-sidebar .card {
+    width: 100vw; /* Occupy full width */
+    margin-left: 0;
+    margin-top: 32rem;
+  }
+
+  .legend {
+    bottom: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .map-contents {
+    padding: 1rem;
+    font-size: medium;
+    width: 90%;
+    margin: 0 auto;
+    text-align: justify;
+    clear: both; /* Clear any floating elements or sticky elements */
+  }
+
+  .photographer h6 {
+    bottom: 1px;
+    right: 10px;
+  }
 }
 
 /* ✅ Laptop only: allow map interactions even when sidebar overlays */
-@media (min-width: 992px){
+@media (min-width: 992px) {
   /* the sidebar container should NOT block the map */
-  .map-sidebar{
+  .map-sidebar {
     pointer-events: none;
   }
 
   /* but the actual cards inside must remain clickable */
   .map-sidebar .card,
-  .map-sidebar .card *{
+  .map-sidebar .card * {
     pointer-events: auto;
   }
 }
