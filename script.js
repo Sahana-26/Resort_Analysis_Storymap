@@ -205,29 +205,29 @@ const CONTOUR_LAYER_COLORS = {
 const PLACEHOLDER_LEGEND = [{ color: "#888888", label: "Legend item (add later)" }];
 
 const SECTIONS = [
-  { sectionId: "section-01", mapId: "map-01", legendId: "legend-01", title: "Master Plan", styleUrl: "mapbox://styles/midhunagsrt/cmks3w1ro006301sddusy6nyf", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr", voiceUrl: "images/section-01.mp3" },
-  { sectionId: "section-03", mapId: "map-03", legendId: "legend-03", title: "Contours", geojsonUrl: "data/boCHE_contours.geojson", colorBy: "Layer", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire Risk Assessment", tilesetId: "midhunagsrt.50qi6xo3", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood and Drought Map", tilesetId: "midhunagsrt.35cgh5sg", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", tilesetId: "midhunagsrt.93gdauwk", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", geojsonUrl: "data/road.geojson", colorBy: "road_type_", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-16", mapId: "map-16", legendId: "legend-16", title: "Site Suitability", styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg", voiceUrl: "images/section-03.mp3" },
-  { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r", defaultZoom: 10.5, voiceUrl: "images/section-03.mp3" },
+  { sectionId: "section-01", mapId: "map-01", legendId: "legend-01", title: "Master Plan", styleUrl: "mapbox://styles/midhunagsrt/cmks3w1ro006301sddusy6nyf", voiceUrl: "voice/section-01.mp3" },
+  { sectionId: "section-02", mapId: "map-02", legendId: "legend-02", title: "Average Wind Speed", tilesetId: "midhunagsrt.digo73mr", voiceUrl: "voice/section-02.mp3" },
+  { sectionId: "section-03", mapId: "map-03", legendId: "legend-03", title: "Contours", geojsonUrl: "data/boCHE_contours.geojson", colorBy: "Layer", voiceUrl: "voice/section-03.mp3" },
+  { sectionId: "section-04", mapId: "map-04", legendId: "legend-04", title: "Forest Carbon Stock Distribution", tilesetId: "midhunagsrt.0j16n4of", voiceUrl: "voice/section-04.mp3" },
+  { sectionId: "section-05", mapId: "map-05", legendId: "legend-05", title: "Fire Exposure Index", tilesetId: "midhunagsrt.5t5plgi7", voiceUrl: "voice/section-05.mp3" },
+  { sectionId: "section-06", mapId: "map-06", legendId: "legend-06", title: "Fire Outbreak Estimation", tilesetId: "midhunagsrt.0ulvfqa4", voiceUrl: "voice/section-06.mp3" },
+  { sectionId: "section-07", mapId: "map-07", legendId: "legend-07", title: "Fire Risk Assessment", tilesetId: "midhunagsrt.50qi6xo3", voiceUrl: "voice/section-07.mp3" },
+  { sectionId: "section-08", mapId: "map-08", legendId: "legend-08", title: "Flood and Drought Map", tilesetId: "midhunagsrt.35cgh5sg", voiceUrl: "voice/section-08.mp3" },
+  { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t", voiceUrl: "voice/section-09.mp3" },
+  { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7", voiceUrl: "voice/section-10.mp3" },
+  { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a", voiceUrl: "voice/section-11.mp3" },
+  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", styleUrl: "mapbox://styles/midhunagsrt/cml7y0711004h01qxb91yawag", voiceUrl: "voice/section-12.mp3" },
+  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "voice/section-13.mp3" },
+  { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9", voiceUrl: "voice/section-14.mp3" },
+  { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", geojsonUrl: "data/road.geojson", colorBy: "road_type_", voiceUrl: "voice/section-15.mp3" },
+  { sectionId: "section-16", mapId: "map-16", legendId: "legend-16", title: "Site Suitability", styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil", voiceUrl: "voice/section-16.mp3" },
+  { sectionId: "section-17", mapId: "map-17", legendId: "legend-17", title: "Slope", tilesetId: "midhunagsrt.8hzjm8yd", voiceUrl: "voice/section-17.mp3" },
+  { sectionId: "section-18", mapId: "map-18", legendId: "legend-18", title: "Soil Depth", tilesetId: "midhunagsrt.91dj41ih", voiceUrl: "voice/section-18.mp3" },
+  { sectionId: "section-19", mapId: "map-19", legendId: "legend-19", title: "Soil Porosity", tilesetId: "midhunagsrt.aixyrn1p", voiceUrl: "voice/section-19.mp3" },
+  { sectionId: "section-20", mapId: "map-20", legendId: "legend-20", title: "Annual Mean Temperature", tilesetId: "midhunagsrt.47fa35yf", voiceUrl: "voice/section-20.mp3" },
+  { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5", voiceUrl: "voice/section-21.mp3" },
+  { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg", voiceUrl: "voice/section-22.mp3" },
+  { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r", defaultZoom: 10.5, voiceUrl: "voice/section-23.mp3" },
 ];
 
 /* ==========================================================================
@@ -494,7 +494,7 @@ function initLegendObserver() {
 
       if (!bestMapId || bestRatio < 0.2) {
         hideAll();
-        pauseVoice({ saveTime: true });
+        pauseVoice({ reset: true });
         return;
       }
 
@@ -568,7 +568,6 @@ const VOICE = {
   audio: new Audio(),
   enabled: true, // audio plays by default
   activeSectionId: null,
-  timeBySection: new Map(),
   pausedByYoutube: false,
 };
 
@@ -584,13 +583,14 @@ function updateVoiceButtonsUI() {
   });
 }
 
-function pauseVoice({ saveTime = true } = {}) {
-  if (saveTime && VOICE.activeSectionId && !VOICE.audio.paused) {
-    VOICE.timeBySection.set(VOICE.activeSectionId, VOICE.audio.currentTime || 0);
-  }
+function pauseVoice({ reset = false } = {}) {
   VOICE.audio.pause();
+  if (reset) {
+    try { VOICE.audio.currentTime = 0; } catch (_) {}
+  }
   updateVoiceButtonsUI();
 }
+
 
 async function playVoice() {
   if (!VOICE.enabled) return;
@@ -608,8 +608,9 @@ async function activateVoiceForSection(section) {
 
   const nextSectionId = section.sectionId;
 
+  // stop whatever is playing (no saving)
   if (VOICE.activeSectionId && VOICE.activeSectionId !== nextSectionId) {
-    pauseVoice({ saveTime: true });
+    pauseVoice({ reset: true });
     VOICE.pausedByYoutube = false;
   }
 
@@ -618,12 +619,14 @@ async function activateVoiceForSection(section) {
   const url = getVoiceUrlForSection(section);
   const sameSrc = VOICE.audio.src && VOICE.audio.src.includes(url);
 
+  // load audio if different, then ALWAYS start at 0
   if (!sameSrc) {
-    const lastTime = VOICE.timeBySection.get(nextSectionId) || 0;
     VOICE.audio.src = url;
-    VOICE.audio.currentTime = Math.max(0, lastTime);
   }
 
+  try { VOICE.audio.currentTime = 0; } catch (_) {}
+
+  // if YouTube paused it, don't autoplay until user hits play
   if (VOICE.pausedByYoutube) {
     updateVoiceButtonsUI();
     return;
@@ -631,6 +634,7 @@ async function activateVoiceForSection(section) {
 
   if (VOICE.enabled) await playVoice();
 }
+
 
 function toggleVoice() {
   VOICE.enabled = true; // play/pause toggle (stays enabled)
@@ -645,13 +649,13 @@ function toggleVoice() {
     VOICE.pausedByYoutube = false;
     playVoice();
   } else {
-    pauseVoice({ saveTime: true });
+    pauseVoice({ reset: true });
   }
 }
 
 function pauseVoiceForYoutube() {
   VOICE.pausedByYoutube = true;
-  pauseVoice({ saveTime: true });
+  pauseVoice({ reset: false });
 }
 
 VOICE.audio.addEventListener("ended", () => updateVoiceButtonsUI());
