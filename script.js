@@ -2179,50 +2179,64 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-function initHeroVideoVisibilityControl() {
+function initHeroVideoScrollControl() {
   const hero = document.querySelector(".hero");
-  const video = document.getElementById("heroVideo");
-  const playBtn = document.getElementById("heroPlayBtn"); // if you added it
+  const heroVideo = document.getElementById("heroVideo");
+  const section1 = document.getElementById("section-01"); // first section after hero
 
-  if (!hero || !video) return;
+  if (!hero || !heroVideo || !section1) return;
 
-  let wasVisible = false;
+  // helper: restart hero video from first frame
+  function restartHeroVideo() {
+    try {
+      heroVideo.pause();
+      heroVideo.currentTime = 0;
+    } catch (_) {}
 
+    // play may be blocked (mobile autoplay policy)
+    heroVideo.play().catch(() => {});
+  }
+
+  // helper: stop hero video
+  function stopHeroVideo() {
+    try {
+      heroVideo.pause();
+      heroVideo.currentTime = 0; // ✅ always reset so next time it starts from first
+    } catch (_) {}
+  }
+
+  let heroIsActive = null;
+
+  // Switch based on when section-01 starts appearing (like your legend logic)
   const obs = new IntersectionObserver(([entry]) => {
-    const visible = entry.isIntersecting && entry.intersectionRatio > 0.15;
+    const section1Visible = entry.isIntersecting && entry.intersectionRatio > 0.01;
 
-    // ✅ leaving hero -> stop + reset so it never overlaps with section voices
-    if (!visible) {
-      video.pause();
-      video.currentTime = 0;
+    // If section-01 is visible -> hero is NOT active
+    const shouldHeroBeActive = !section1Visible;
 
-      // if you have a tap-to-play button, show it again
-      if (playBtn) playBtn.style.display = "";
-      wasVisible = false;
-      return;
+    if (heroIsActive === shouldHeroBeActive) return;
+    heroIsActive = shouldHeroBeActive;
+
+    if (shouldHeroBeActive) {
+      restartHeroVideo();
+    } else {
+      stopHeroVideo();
     }
+  }, { threshold: [0, 0.01, 0.05, 0.1] });
 
-    // ✅ entering hero -> always start from first frame
-    if (visible && !wasVisible) {
-      wasVisible = true;
+  obs.observe(section1);
 
-      // always restart
-      video.currentTime = 0;
+  // initial state
+  // if user loads mid-page, section-01 may already be visible
+  const r = section1.getBoundingClientRect();
+  const section1AlreadyVisible = r.top < window.innerHeight && r.bottom > 0;
+  heroIsActive = !section1AlreadyVisible;
 
-      // try autoplay (may fail on mobile if not muted or user hasn't interacted)
-      video.play()
-        .then(() => {
-          if (playBtn) playBtn.style.display = "none";
-        })
-        .catch(() => {
-          // autoplay blocked -> keep button visible
-          if (playBtn) playBtn.style.display = "";
-        });
-    }
-  }, { threshold: [0, 0.15, 0.3, 0.6, 1] });
-
-  obs.observe(hero);
+  if (heroIsActive) restartHeroVideo();
+  else stopHeroVideo();
 }
+
+
 
 /* ==========================================================================
    15) BOOT
@@ -2238,5 +2252,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initMiniYouTubeEmbeds();
   initLegendHideWhenTextVisibleOnSmall();
   initHeroVoiceoverSyncWithVideo();
-  initHeroVideoVisibilityControl();
+  initHeroVideoScrollControl();
 });
