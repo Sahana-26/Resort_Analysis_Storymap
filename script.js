@@ -25,6 +25,9 @@ const DEFAULT_ZOOM = 13.6;
 const SMALL_CENTER = [76.12402, 11.52985];
 const SMALL_ZOOM = 12.5;
 
+const VOICE_GAP_MS = 5000;     // ✅ 5s gap between replays
+let VOICE_REPLAY_TIMER = null;
+
 /* ==========================================================================
    1) RESPONSIVE HELPERS + SMALL UTILITIES
    ========================================================================== */
@@ -55,6 +58,20 @@ function tilesetKeySafe(id) {
   return String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
 }
 
+
+
+
+// extras for labels
+function styleHasGlyphs(map) {
+  const style = map.getStyle?.();
+  return !!style && typeof style.glyphs === "string" && style.glyphs.length > 0;
+}
+
+function safeBeforeId(map, id) {
+  return id && map.getLayer(id) ? id : undefined;
+}
+
+
 /* ==========================================================================
    2) LEGEND DATA + COLOR RULES + SECTIONS
    ========================================================================== */
@@ -70,7 +87,7 @@ const CUSTOM_LEGENDS = {
     { color: "#c8d5b4", label: "Bird Sanctuary" },
     { color: "#99ddff", label: "River", type: "line" },
     { color: "#f1fd1c", label: "Road", type: "line" },
-    { color: "#bdbbbe", label: "Building" },
+    { color: "#c45487", label: "Building" },
   ],
   "Average Wind Speed": [
     { color: "#f6ffd6", label: "Low Risk" },
@@ -130,6 +147,25 @@ const CUSTOM_LEGENDS = {
     { color: "#FD8D53", label: "High" },
     { color: "#D6321F", label: "Very High" },
   ],
+  "Land Use and Land Cover": [
+    { color: "#F1C511", label: "Adventure Spot" },
+    { color: "#4CB6AC", label: "Bird Sanctuary" },
+    { color: "#BEBEBE", label: "Building" },
+    { color: "#8BC24A", label: "Cardamom" },
+    { color: "#2D8EBF", label: "Check Dam" },
+    { color: "#BEBEBE", label: "Others" },
+    { color: "#FFD54F", label: "Parking" },
+    { color: "#8E46AE", label: "Parking Lot" },
+    { color: "#A5CEE2", label: "Pond" },
+    { color: "#2D8EBF", label: "Public Toilet" },
+    { color: "#1F78B4", label: "River" },
+    { color: "#313131", label: "Road" },
+    { color: "#E7D6AA", label: "Survey" },
+    { color: "#45A149", label: "Tea" },
+    { color: "#E67F22", label: "Tea Factory" },
+    { color: "#0A316C", label: "Water Storage" },
+  ],
+
   "Proposal for Pool Construction": [{ color: "#c7e786", label: "Proposed Suitability Zone" }],
   "Annual Mean Precipitation": [
     { color: "#B5E6FA", label: "Very Low" },
@@ -143,7 +179,7 @@ const CUSTOM_LEGENDS = {
     { color: "#ff0000", label: "Peripheral Suitability" },
     { color: "#fad59a", label: "Favourable Suitability" },
   ],
-  Slope: [
+  "Slope": [
     { color: "#F9F1CA", label: "Nearly Flat" },
     { color: "#E8D295", label: "Gentle Slope" },
     { color: "#D1A74E", label: "Moderate Slope" },
@@ -269,21 +305,29 @@ function renderLegendItemsHtml(legendItems) {
   const colCount = Math.max(1, Math.ceil(legendItems.length / itemsPerCol));
   const legendWidth = colCount === 1 ? 200 : colCount === 2 ? 300 : 420;
 
-  const swatchHtml = (item) => {
-    const color = item.color || "#888";
-    const t = String(item.type || "").toLowerCase();
+const swatchHtml = (item) => {
+  const color = item.color || "#888";
+  const t = String(item.type || "").toLowerCase();
 
-    if (t === "line") {
-      return `<span class="legend-line-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
-    }
-    if (t === "line-dash" || t === "dash") {
-      return `<span class="legend-line-dash-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
-    }
-    if (t === "line-safari") {
-      return `<span class="legend-line-safari-swatch"></span>`;
-    }
-    return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
-  };
+  if (t === "line") {
+    return `<span class="legend-line-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
+  }
+  if (t === "line-dash" || t === "dash") {
+    return `<span class="legend-line-dash-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
+  }
+  if (t === "line-safari") {
+    return `<span class="legend-line-safari-swatch"></span>`;
+  }
+
+  // ✅ NEW: dotted square (building footprint)
+  if (t === "box-dash" || t === "building-footprint") {
+    return `<span class="legend-box-dash-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
+  }
+
+  // default box
+  return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
+};
+
 
   const html = `
     <div class="legend-items">
@@ -367,11 +411,13 @@ function updateLegend(legendEl, opts) {
   const baseItems = opts.legendItems || getCustomLegendItems(title) || PLACEHOLDER_LEGEND;
 
   // always append these extra default layers
-  const EXTRA_DEFAULT_ITEMS = [
-    { color: "#000000", label: "boCHE Boundary" }, // should become first
-    { type: "line-dash", color: "#ff0000", label: "Off Road" },
-    { type: "line", color: "#5aaeff", label: "River" },
-  ];
+ const EXTRA_DEFAULT_ITEMS = [
+  { color: "#000000", label: "boCHE Boundary" }, // should become first
+  { type: "box-dash", color: "#000000", label: "Building Footprint" }, // ✅ NEW
+  { type: "line-dash", color: "#ff0000", label: "Off Road" },
+  { type: "line", color: "#5aaeff", label: "River" },
+];
+
 
   // Safari Road only for section-01 & section-15
   const t = String(title || "").toLowerCase();
@@ -560,6 +606,15 @@ function initLegendHideWhenTextVisibleOnSmall() {
    5) VOICEOVER MODULE (grouped)
    ========================================================================== */
 
+
+function clearVoiceReplayTimer() {
+  if (VOICE_REPLAY_TIMER) {
+    clearTimeout(VOICE_REPLAY_TIMER);
+    VOICE_REPLAY_TIMER = null;
+  }
+}
+
+
 function getVoiceUrlForSection(section) {
   return section?.voiceUrl || `data/${section.sectionId}.mp3`;
 }
@@ -584,6 +639,7 @@ function updateVoiceButtonsUI() {
 }
 
 function pauseVoice({ reset = false } = {}) {
+  clearVoiceReplayTimer();
   VOICE.audio.pause();
   if (reset) {
     try { VOICE.audio.currentTime = 0; } catch (_) {}
@@ -606,9 +662,10 @@ async function playVoice() {
 async function activateVoiceForSection(section) {
   if (!section) return;
 
+  clearVoiceReplayTimer();
+
   const nextSectionId = section.sectionId;
 
-  // stop whatever is playing (no saving)
   if (VOICE.activeSectionId && VOICE.activeSectionId !== nextSectionId) {
     pauseVoice({ reset: true });
     VOICE.pausedByYoutube = false;
@@ -619,14 +676,10 @@ async function activateVoiceForSection(section) {
   const url = getVoiceUrlForSection(section);
   const sameSrc = VOICE.audio.src && VOICE.audio.src.includes(url);
 
-  // load audio if different, then ALWAYS start at 0
-  if (!sameSrc) {
-    VOICE.audio.src = url;
-  }
+  if (!sameSrc) VOICE.audio.src = url;
 
   try { VOICE.audio.currentTime = 0; } catch (_) {}
 
-  // if YouTube paused it, don't autoplay until user hits play
   if (VOICE.pausedByYoutube) {
     updateVoiceButtonsUI();
     return;
@@ -634,6 +687,7 @@ async function activateVoiceForSection(section) {
 
   if (VOICE.enabled) await playVoice();
 }
+
 
 
 function toggleVoice() {
@@ -658,7 +712,23 @@ function pauseVoiceForYoutube() {
   pauseVoice({ reset: false });
 }
 
-VOICE.audio.addEventListener("ended", () => updateVoiceButtonsUI());
+VOICE.audio.addEventListener("ended", () => {
+  updateVoiceButtonsUI();
+  clearVoiceReplayTimer();
+
+  const sectionIdAtEnd = VOICE.activeSectionId;
+  if (!VOICE.enabled || VOICE.pausedByYoutube || !sectionIdAtEnd) return;
+
+  VOICE_REPLAY_TIMER = setTimeout(async () => {
+    // ✅ Only replay if still on the same section and still allowed to play
+    if (!VOICE.enabled) return;
+    if (VOICE.pausedByYoutube) return;
+    if (VOICE.activeSectionId !== sectionIdAtEnd) return;
+
+    try { VOICE.audio.currentTime = 0; } catch (_) {}
+    await playVoice();
+  }, VOICE_GAP_MS);
+});
 
 class VoiceToggleControl {
   onAdd(map) {
@@ -812,7 +882,9 @@ async function toggleOrtho(map, sectionInfo = {}) {
 
   const isOn = !!map.__ortho?.enabled;
 
-  const getBeforeId = () => map.__extraBottomLayerId || findFirstSymbolLayerId(map);
+  const getBeforeId = () =>
+  safeBeforeId(map, map.__extraBottomLayerId) || findFirstSymbolLayerId(map);
+
 
   if (isOn) {
     try { if (map.getLayer(layerId)) map.removeLayer(layerId); } catch (_) {}
@@ -1010,7 +1082,9 @@ async function addTilesetOverlay(map, { title, tilesetId, legendId }) {
 
     updateLegend(legendEl, { title, tilesetId, isVector, tilejson });
 
-    const beforeId = map.__extraBottomLayerId || findFirstSymbolLayerId(map);
+    const beforeId =
+  safeBeforeId(map, map.__extraBottomLayerId) || findFirstSymbolLayerId(map);
+
 
     const key = `${map.getContainer().id}-${tilesetKeySafe(tilesetId)}`;
     const sourceId = `section-src-${key}`;
@@ -1196,7 +1270,7 @@ async function addSectionGeojsonOverlay(map, { title, geojsonUrl, legendId, colo
     }
 
     // Contour labels (only for Contours)
-    if (title === "Contours") {
+    if (title === "Contours" && styleHasGlyphs(map)) {
       const labelLayerId = `section-gj-contour-label-${key}`;
 
       if (!map.getLayer(labelLayerId)) {
@@ -1657,43 +1731,53 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
     );
 
     // C) Road labels (road_name fallback road_type_)
-    const labelId = `extra-${ns}-road-label`;
+    // C) Road labels (road_name fallback road_type_)
+const labelId = `extra-${ns}-road-label`;
 
-    map.addLayer({
-      id: labelId,
-      type: "symbol",
-      source: srcId,
-      minzoom: 13,
-      filter: [
-        "all",
-        ["==", ["geometry-type"], "LineString"],
-        ["any", ["has", "road_name"], ["has", "road_type_"]],
-        ["!=", ["coalesce", ["get", "road_name"], ["get", "road_type_"], ""], ""],
-      ],
-      layout: {
-        "symbol-placement": "line",
-        "symbol-spacing": 350,
-        "text-field": ["coalesce", ["get", "road_name"], ["get", "road_type_"]],
-        "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 12, 17, 14, 20, 16],
-        "text-max-width": 10,
-        "text-keep-upright": true,
-        "text-rotation-alignment": "map",
-        "text-pitch-alignment": "map",
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "text-padding": 2,
-      },
-      paint: {
-        "text-color": "#111111",
-        "text-halo-color": "rgba(255,255,255,0.95)",
-        "text-halo-width": 2,
-        "text-halo-blur": 0.6,
-        "text-opacity": 1,
-      },
-    });
+if (styleHasGlyphs(map)) {
+  map.addLayer({
+    id: labelId,
+    type: "symbol",
+    source: srcId,
+    minzoom: 13,
+    filter: [
+      "all",
+      ["==", ["geometry-type"], "LineString"],
+      ["any", ["has", "road_name"], ["has", "road_type_"]],
+      ["!=", ["coalesce", ["get", "road_name"], ["get", "road_type_"], ""], ""],
+    ],
+    layout: {
+      "symbol-placement": "line",
+      "symbol-spacing": 350,
+      "text-field": ["coalesce", ["get", "road_name"], ["get", "road_type_"]],
+      "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 13, 12, 17, 14, 20, 16],
+      "text-max-width": 10,
+      "text-keep-upright": true,
+      "text-rotation-alignment": "map",
+      "text-pitch-alignment": "map",
+      "text-allow-overlap": false,
+      "text-ignore-placement": false,
+      "text-padding": 2,
+    },
+    paint: {
+      "text-color": "#111111",
+      "text-halo-color": "rgba(255,255,255,0.95)",
+      "text-halo-width": 2,
+      "text-halo-blur": 0.6,
+      "text-opacity": 1,
+    },
+  });
+} else {
+  console.warn("Skipping road labels: style.glyphs missing");
+}
 
-    map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [solidId, offId, labelId] });
+
+    map.__extraOverlays.items.push({
+  sourceId: srcId,
+  layerIds: styleHasGlyphs(map) ? [solidId, offId, labelId] : [solidId, offId],
+});
+
   }
 
   // 3) Rivers
@@ -1729,18 +1813,21 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
     map.addSource(srcId, { type: "geojson", data: poi });
 
     const layerId = `extra-${ns}-poi-symbol`;
-    map.addLayer(
-      {
-        id: layerId,
-        type: "symbol",
-        source: srcId,
-        filter: ["==", ["geometry-type"], "Point"],
-        layout: {
-          "icon-image": ["get", "_iconId"],
-          "icon-size": 0.75,
-          "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
 
+const poiLayer = {
+  id: layerId,
+  type: "symbol",
+  source: srcId,
+  filter: ["==", ["geometry-type"], "Point"],
+  layout: {
+    "icon-image": ["get", "_iconId"],
+    "icon-size": 0.75,
+    "icon-allow-overlap": true,
+    "icon-ignore-placement": true,
+
+    // text only if glyphs exist
+    ...(styleHasGlyphs(map)
+      ? {
           "text-field": ["get", "_label"],
           "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
           "text-size": ["interpolate", ["linear"], ["zoom"], 0, 0, 14, 0, 14.01, 14, 22, 18],
@@ -1749,17 +1836,22 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
           "text-allow-overlap": true,
           "text-ignore-placement": true,
           "text-padding": 2,
-        },
-        paint: {
-          "text-color": "#000000",
-          "text-halo-color": "rgba(255, 255, 255, 1)",
-          "text-halo-width": ["interpolate", ["linear"], ["zoom"], 14, 2.2, 18, 2.6, 22, 3.0],
-          "text-halo-blur": 0.6,
-          "text-opacity": 1,
-        },
-      },
-      beforeId
-    );
+        }
+      : {}),
+  },
+  paint: styleHasGlyphs(map)
+    ? {
+        "text-color": "#000000",
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-halo-width": ["interpolate", ["linear"], ["zoom"], 14, 2.2, 18, 2.6, 22, 3.0],
+        "text-halo-blur": 0.6,
+        "text-opacity": 1,
+      }
+    : {},
+};
+
+map.addLayer(poiLayer, beforeId);
+
 
     trackBottomLayer(layerId);
     map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [layerId] });
@@ -1793,36 +1885,45 @@ async function enableExtraGeojsonOverlays(map, sectionInfo = {}) {
     }
 
     const labelId = `extra-${ns}-building-label`;
-    if (!map.getLayer(labelId)) {
-      map.addLayer(
-        {
-          id: labelId,
-          type: "symbol",
-          source: srcId,
-          minzoom: 15,
-          filter: ["all", ["==", ["geometry-type"], "Polygon"], ["has", "Names"], ["!=", ["get", "Names"], ""]],
-          layout: {
-            "text-field": ["get", "Names"],
-            "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
-            "text-size": ["interpolate", ["linear"], ["zoom"], 15, 13, 18, 15, 22, 17],
-            "text-anchor": "center",
-            "text-allow-overlap": false,
-            "text-ignore-placement": false,
-            "text-padding": 2,
-          },
-          paint: {
-            "text-color": "#111111",
-            "text-halo-color": "rgba(255,255,255,0.95)",
-            "text-halo-width": 1.8,
-            "text-halo-blur": 0.4,
-            "text-opacity": 1,
-          },
+  if (styleHasGlyphs(map)) {
+  if (!map.getLayer(labelId)) {
+    map.addLayer(
+      {
+        id: labelId,
+        type: "symbol",
+        source: srcId,
+        minzoom: 15,
+        filter: ["all", ["==", ["geometry-type"], "Polygon"], ["has", "Names"], ["!=", ["get", "Names"], ""]],
+        layout: {
+          "text-field": ["get", "Names"],
+          "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 15, 13, 18, 15, 22, 17],
+          "text-anchor": "center",
+          "text-allow-overlap": false,
+          "text-ignore-placement": false,
+          "text-padding": 2,
         },
-        beforeId
-      );
-    }
+        paint: {
+          "text-color": "#111111",
+          "text-halo-color": "rgba(255,255,255,0.95)",
+          "text-halo-width": 1.8,
+          "text-halo-blur": 0.4,
+          "text-opacity": 1,
+        },
+      },
+      beforeId
+    );
+  }
+} else {
+  console.warn("Skipping building labels: style.glyphs missing");
+}
 
-    map.__extraOverlays.items.push({ sourceId: srcId, layerIds: [outlineId, labelId] });
+
+    map.__extraOverlays.items.push({
+  sourceId: srcId,
+  layerIds: styleHasGlyphs(map) ? [outlineId, labelId] : [outlineId],
+});
+
   }
 
   // 6) Safari Offroad Ant Path (ONLY for section-01 and section-15)
@@ -2027,6 +2128,9 @@ async function ensureMapForIndex(idx) {
         await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
       }
 
+      if (s.sectionId === "section-12"){
+        initSection12PolygonPopup(map,s)
+      }
       resolve(map);
     });
   });
@@ -2269,6 +2373,93 @@ function initHeroVideoController() {
 
   // initial
   applyState();
+}
+
+// sectio-12 LULC
+
+function initSection12PolygonPopup(map, sectionInfo) {
+  if (!map || sectionInfo?.sectionId !== "section-12") return;
+
+  // pick fill layers that likely belong to the LULC style (exclude your extras)
+  const fillLayerIds = (map.getStyle()?.layers || [])
+    .filter(l =>
+      l.type === "fill" &&
+      typeof l.id === "string" &&
+      !l.id.startsWith("extra-") &&
+      !l.id.startsWith("section-gj-") &&
+      !l.id.startsWith("section-") // safety
+    )
+    .map(l => l.id);
+
+  if (!fillLayerIds.length) {
+    console.warn("section-12 popup: no candidate fill layers found");
+    return;
+  }
+
+  let popup = null;
+
+  function formatarea_acreSqm(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return null;
+    return Math.round(n).toLocaleString();
+  }
+
+  function pickBestFeature(features) {
+    // Prefer a feature that has Names /  area_acre
+    for (const f of features) {
+      const p = f?.properties || {};
+      if (p.Names || p.Name || p. area_acre || p. area_acre) return f;
+    }
+    return features[0] || null;
+  }
+
+  function onMouseMove(e) {
+    const feats = map.queryRenderedFeatures(e.point, { layers: fillLayerIds });
+    map.getCanvas().style.cursor = feats.length ? "pointer" : "";
+  }
+
+  function onClick(e) {
+    const feats = map.queryRenderedFeatures(e.point, { layers: fillLayerIds });
+    if (!feats.length) return;
+
+    const f = pickBestFeature(feats);
+    if (!f) return;
+
+    const p = f.properties || {};
+    const name = String(p.Names ?? p.Name ?? p.names ?? p.name ?? "").trim();
+    const area_acreVal = p. area_acre ?? p. area_acre ?? p. area_acre ?? p.area_acre ?? null;
+    const area_acreText = formatarea_acreSqm(area_acreVal);
+
+    const title = name || "Feature";
+    const sub = area_acreText ? `(${area_acreText} acres)` : "";
+
+    const html = `
+      <div class="lulc-popup">
+        <div class="lulc-popup__title">${safeHtml(title)}</div>
+        ${sub ? `<div class="lulc-popup__sub">${safeHtml(sub)}</div>` : ``}
+      </div>
+    `;
+
+    if (popup) popup.remove();
+
+    popup = new mapboxgl.Popup({
+      closeButton: true,
+      closeOnClick: true,
+      maxWidth: "260px",
+    })
+      .setLngLat(e.lngLat)
+      .setHTML(html)
+      .addTo(map);
+  }
+
+  map.on("mousemove", onMouseMove);
+  map.on("click", onClick);
+
+  map.once("remove", () => {
+    try { map.off("mousemove", onMouseMove); } catch (_) {}
+    try { map.off("click", onClick); } catch (_) {}
+    try { popup?.remove(); } catch (_) {}
+  });
 }
 
 

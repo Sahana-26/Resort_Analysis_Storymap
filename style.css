@@ -296,14 +296,6 @@ article div:nth-child(3) {
 }
 
 
-.legend-box-swatch{
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-  background: var(--legend-color);
-  border: 1px solid rgba(255,255,255,0.35);
-  flex: 0 0 auto;
-}
 /* solid line swatch (you already have) */
 .legend-line-swatch{
   width: 18px;                 /* keep your reduced width */
@@ -312,6 +304,17 @@ article div:nth-child(3) {
   border-radius: 2px;
   flex: 0 0 auto;
 }
+
+/* ✅ dotted square swatch for Building Footprint */
+.legend-box-dash-swatch{
+  width: 18px;
+  height: 14px;
+  border: 3px dashed var(--legend-color);
+  border-radius: 3px;
+  background: transparent;
+  flex: 0 0 auto;
+}
+
 
 /* ✅ dashed line swatch */
 .legend-line-dash-swatch{
@@ -938,4 +941,29 @@ body.menu-bottom-on{
   color:#fff;
   font-weight:700;
   z-index:5;
+}
+
+/* popup */
+
+.lulc-popup{
+  font-family: "Segoe UI", sans-serif;
+}
+
+.lulc-popup__title{
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 2px;
+  color: #0b0b0b;
+}
+
+.lulc-popup__sub{
+  font-size: 12px;
+  opacity: 0.85;
+  color: #0b0b0b;
+}
+
+/* nicer popup box */
+.mapboxgl-popup-content{
+  border-radius: 10px;
+  padding: 10px 12px;
 }
