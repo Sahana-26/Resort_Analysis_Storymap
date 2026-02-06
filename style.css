@@ -605,7 +605,7 @@ article div:nth-child(3) {
   display: grid;
   gap: 0.4rem 1.2rem;           /* row gap, column gap */
   grid-auto-flow: column;       /* ✅ fill down first, then next column */
-  grid-template-rows: repeat(5, auto); /* ✅ 5 items per column */
+  grid-template-rows: repeat(6, auto); /* ✅ 5 items per column */
   align-items: start;
 }
 
@@ -966,4 +966,595 @@ body.menu-bottom-on{
 .mapboxgl-popup-content{
   border-radius: 10px;
   padding: 10px 12px;
+}
+
+
+/* dashboard LULC */
+
+/* ---------- Section-12 LULC Pie Chart ---------- */
+
+.lulc-chart__hint {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 6px;
+  line-height: 1.2;
+}
+
+.lulc-chart__legend {
+  margin-top: 8px;
+  max-height: 120px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.lulc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lulc-item:hover {
+  opacity: 0.85;
+}
+
+.lulc-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.2);
+  flex: 0 0 auto;
+}
+
+.lulc-item.is-active {
+  font-weight: 700;
+}
+
+.lulc-chart {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background: rgba(255,255,255,0.92);
+  border-radius: 10px;
+  padding: 10px 10px 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  width: 240px;
+  pointer-events: auto;
+}
+
+.lulc-chart.hidden { display: none; }
+
+.lulc-chart__title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.lulc-chart canvas {
+  width: 220px;
+  height: 220px;
+  display: block;
+}
+
+.lulc-chart--in-fullscreen {
+  z-index: 9999;
+}
+
+
+/* =========================
+   SECTION-12 LULC DASHBOARD
+   ========================= */
+
+.lulc12-dashboard{
+  position:absolute;
+  left:12px;
+  top:12px;
+  z-index:6;
+  width:320px;
+  max-height: calc(100% - 24px);
+  overflow:auto;
+
+  background: rgba(255,255,255,0.92);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  pointer-events:auto;
+}
+
+.lulc12-dashboard.hidden{ display:none !important; }
+
+.lulc12-title{
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+
+.lulc12-total{
+  margin: 6px 0 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(46,59,68,0.08);
+}
+
+.lulc12-total .big{
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+}
+
+.lulc12-total .sub{
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.lulc12-pie{
+  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lulc12-pie canvas{
+  width: 260px;
+  height: 260px;
+  display:block;
+}
+
+.lulc12-legend{
+  margin-top: 10px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px;
+  max-height: 180px;
+  overflow:auto;
+}
+
+.lulc12-legend .item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding: 4px 2px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.lulc12-legend .item:hover{ opacity: 0.85; }
+
+.lulc12-legend .sw{
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.18);
+  flex: 0 0 auto;
+}
+
+.lulc12-legend .item.active{
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* bottom attribute table overlay */
+.lulc12-table{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  z-index:6;
+
+  background: rgba(255,255,255,0.92);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  pointer-events:auto;
+
+  max-height: 28vh;
+  overflow:auto;
+}
+
+.lulc12-table.hidden{ display:none !important; }
+
+.lulc12-table table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.lulc12-table th,
+.lulc12-table td{
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 6px 8px;
+  white-space: nowrap; /* horizontal table feel */
+}
+
+.lulc12-table th{
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.98);
+  font-weight: 800;
+  z-index: 2;
+}
+
+/* make highlight super noticeable */
+
+/* =========================
+   SECTION-12 Attribute table interactions
+   ========================= */
+.lulc12-table .lulc12-table-head{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.lulc12-table .lulc12-table-search{
+  width: 220px;
+  max-width: 45vw;
+  border: 1px solid rgba(0,0,0,0.18);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+  background: rgba(255,255,255,0.96);
+}
+
+.lulc12-table tbody tr{
+  cursor: pointer;
+}
+
+.lulc12-table tbody tr:hover{
+  background: rgba(46,59,68,0.06);
+}
+
+.lulc12-table tbody tr.active{
+  background: rgba(255,235,59,0.22);
+  font-weight: 800;
+}
+
+.lulc12-highlight-glow{
+  filter: drop-shadow(0 0 6px rgba(255,235,59,0.85));
+}
+
+/* fullscreen: keep dashboard/table visible + make dashboard fill the left side */
+.map-container:fullscreen .lulc12-dashboard,
+.map-container:fullscreen .lulc12-table{
+  z-index: 99999;
+}
+
+/* In fullscreen, stretch the left dashboard from top->bottom so it looks like a real dashboard */
+.map-container:fullscreen .lulc12-dashboard{
+  top: 12px;
+  bottom: 12px;      /* ✅ stretch down */
+  height: auto;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* In fullscreen, show legend items as a full list (avoid nested scrollbars) */
+.map-container:fullscreen .lulc12-legend{
+  max-height: none;
+  overflow: visible;
+}
+/* ✅ SECTION-12: remove the normal sidebar card completely */
+#section-12 .map-sidebar{
+  display: none !important;
+}
+
+
+/* =========================
+   SECTION-12 ONLY: hide the LULC left dashboard on tablet/mobile
+   ========================= */
+@media (max-width: 991.98px){
+  #map-12 .lulc12-dashboard{ display: none !important; }
+}
+
+/* =========================================================
+   SECTION-12 LULC DASHBOARD — "REAL DASHBOARD" STYLING PACK
+   Paste at END of style.css
+   ========================================================= */
+
+#map-12 .lulc12-dashboard{
+  /* nicer glass panel */
+  background: rgba(255,255,255,0.94);
+  border: 1px solid rgba(46,59,68,0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.22),
+    0 2px 0 rgba(255,255,255,0.35) inset;
+
+  padding: 12px;
+  border-radius: 16px;
+
+  /* make it feel like a dashboard column */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* sticky header bar */
+#map-12 .lulc12-title{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  padding: 10px 12px;
+  margin: 0;
+
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(46,59,68,0.98), rgba(46,59,68,0.90));
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* KPI card */
+#map-12 .lulc12-total{
+  margin: 0;
+  padding: 12px 12px;
+
+  border-radius: 14px;
+  background: rgba(46,59,68,0.06);
+  border: 1px solid rgba(46,59,68,0.10);
+
+  display: grid;
+  gap: 4px;
+}
+
+#map-12 .lulc12-total .big{
+  font-size: 30px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  line-height: 1.05;
+  color: #111;
+}
+
+#map-12 .lulc12-total .sub{
+  font-size: 12px;
+  opacity: 0.82;
+}
+
+/* donut/pie “card” */
+#map-12 .lulc12-pie{
+  margin: 0;
+  padding: 12px;
+
+  border-radius: 14px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(46,59,68,0.10);
+
+  box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* keep canvas crisp */
+#map-12 .lulc12-pie canvas{
+  border-radius: 999px;
+}
+
+/* Legend container becomes a “list card” */
+#map-12 .lulc12-legend{
+  margin-top: 0;
+  padding: 10px;
+
+  border-radius: 14px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(46,59,68,0.10);
+
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+
+  /* allow it to grow but look intentional */
+  max-height: 210px;
+  overflow: auto;
+}
+
+/* nicer legend rows */
+#map-12 .lulc12-legend .item{
+  padding: 8px 8px;
+  border-radius: 12px;
+  transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+#map-12 .lulc12-legend .item:hover{
+  background: rgba(46,59,68,0.06);
+  transform: translateY(-1px);
+}
+
+#map-12 .lulc12-legend .sw{
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+#map-12 .lulc12-legend .item.active{
+  background: rgba(255,235,59,0.20);
+  box-shadow: inset 0 0 0 2px rgba(255,235,59,0.45);
+  text-decoration: none; /* remove underline */
+  font-weight: 900;
+}
+
+/* Make scrollbars look nicer (Chrome/Edge) */
+#map-12 .lulc12-dashboard::-webkit-scrollbar,
+#map-12 .lulc12-legend::-webkit-scrollbar{
+  width: 10px;
+}
+#map-12 .lulc12-dashboard::-webkit-scrollbar-thumb,
+#map-12 .lulc12-legend::-webkit-scrollbar-thumb{
+  background: rgba(46,59,68,0.20);
+  border-radius: 999px;
+  border: 3px solid rgba(255,255,255,0.70);
+}
+
+/* Attribute table card polish */
+#map-12 .lulc12-table{
+  border: 1px solid rgba(46,59,68,0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.94);
+  border-radius: 16px;
+}
+
+#map-12 .lulc12-table .lulc12-table-head{
+  padding: 8px 4px 10px 4px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#map-12 .lulc12-table th{
+  background: rgba(46,59,68,0.06);
+  border-bottom: 1px solid rgba(46,59,68,0.10);
+}
+
+/* FULLSCREEN: make left dashboard feel like a real side panel */
+.map-container:fullscreen #map-12 .lulc12-dashboard,
+#map-12:fullscreen .lulc12-dashboard{
+  width: 360px;                 /* more “panel-like” */
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.map-container:fullscreen #map-12 .lulc12-legend,
+#map-12:fullscreen .lulc12-legend{
+  max-height: none;
+  overflow: visible;            /* show all legend items as a list */
+}
+
+/* Section-12: Title bar should NOT be sticky; only the <th> headers should stick */
+#map-12 .lulc12-table .lulc12-table-head{
+  position: static !important;
+  top: auto !important;
+}
+
+
+/* Section-12: make sticky column headers fully opaque + above rows */
+#map-12 .lulc12-table table thead th{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  /* IMPORTANT: opaque background so rows don't show through */
+  background: #ffffff !important;
+  opacity: 1 !important;
+
+  /* nice separation */
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+}
+
+/* keep tbody below sticky header */
+#map-12 .lulc12-table table tbody td{
+  position: relative;
+  z-index: 1;
+}
+
+/* Section-12: never show ortho button */
+#section-12 .ortho-btn,
+#map-12 .ortho-btn{
+  display: none !important;
+}
+
+/* =========================
+   Section-12 fullscreen: sticky header blocks, scroll legend only
+   ========================= */
+
+/* dashboard becomes a "panel" with internal scrolling only in legend */
+.map-container:fullscreen #map-12 .lulc12-dashboard,
+#map-12:fullscreen .lulc12-dashboard{
+  overflow: hidden !important;     /* prevent whole panel scrolling */
+  display: flex;
+  flex-direction: column;
+}
+
+/* make legend the only scroll area */
+.map-container:fullscreen #map-12 .lulc12-legend,
+#map-12:fullscreen .lulc12-legend{
+  flex: 1 1 auto;
+  overflow: auto !important;
+  max-height: none !important;
+}
+
+/* sticky blocks inside the panel */
+.map-container:fullscreen #map-12 .lulc12-title,
+#map-12:fullscreen .lulc12-title{
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* total card sticky under title */
+.map-container:fullscreen #map-12 .lulc12-total,
+#map-12:fullscreen .lulc12-total{
+  position: sticky;
+  top: 54px;      /* adjust if your title height differs */
+  z-index: 4;
+  background: rgba(255,255,255,0.96);
+}
+
+/* pie sticky under total */
+.map-container:fullscreen #map-12 .lulc12-pie,
+#map-12:fullscreen .lulc12-pie{
+  position: sticky;
+  top: 150px;     /* adjust if needed */
+  z-index: 3;
+  background: rgba(255,255,255,0.96);
+}
+
+
+/* Mobile/tablet total badge for Section-12 */
+#map-12 .lulc12-mobile-total{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 7;
+
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(46,59,68,0.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  display: none; /* default off */
+}
+
+#map-12 .lulc12-mobile-total .big{
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+#map-12 .lulc12-mobile-total .sub{
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+/* show only below laptop */
+@media (max-width: 991.98px){
+  #map-12 .lulc12-mobile-total{ display: block; }
+}
+
+/* hide on laptop (dashboard already shows total) */
+@media (min-width: 992px){
+  #map-12 .lulc12-mobile-total{ display: none !important; }
 }

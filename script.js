@@ -252,8 +252,8 @@ const SECTIONS = [
   { sectionId: "section-09", mapId: "map-09", legendId: "legend-09", title: "Annual Mean Relative Humidity", tilesetId: "midhunagsrt.97h7mf8t", voiceUrl: "voice/section-09.mp3" },
   { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7", voiceUrl: "voice/section-10.mp3" },
   { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a", voiceUrl: "voice/section-11.mp3" },
-  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", styleUrl: "mapbox://styles/midhunagsrt/cml7y0711004h01qxb91yawag", voiceUrl: "voice/section-12.mp3" },
-  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "voice/section-13.mp3" },
+  { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", geojsonUrl: "data/Boche_LULC_sir.geojson", colorBy: "Names", voiceUrl: "voice/section-12.mp3" },
+ { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "voice/section-13.mp3" },
   { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9", voiceUrl: "voice/section-14.mp3" },
   { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", geojsonUrl: "data/road.geojson", colorBy: "road_type_", voiceUrl: "voice/section-15.mp3" },
   { sectionId: "section-16", mapId: "map-16", legendId: "legend-16", title: "Site Suitability", styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil", voiceUrl: "voice/section-16.mp3" },
@@ -301,7 +301,7 @@ function getCustomLegendItems(title) {
 }
 
 function renderLegendItemsHtml(legendItems) {
-  const itemsPerCol = 5;
+  const itemsPerCol = 6;
   const colCount = Math.max(1, Math.ceil(legendItems.length / itemsPerCol));
   const legendWidth = colCount === 1 ? 200 : colCount === 2 ? 300 : 420;
 
@@ -565,42 +565,44 @@ function initLegendObserver() {
   }
 }
 
-/* Hide legend on small/tablet when text is visible (per your JS class) */
-function initLegendHideWhenTextVisibleOnSmall() {
-  const mqLaptop = window.matchMedia("(min-width: 992px)");
+
+function initLegendHideWhenCardTextVisibleOnSmall() {
+  const mqSmall = window.matchMedia("(max-width: 991.98px)");
+
+  // Observe the "theory content" card (the first sidebar card in each section)
   const cardEls = document.querySelectorAll(".story-section .map-sidebar .card:first-child");
 
+  const applyForEntry = (entry) => {
+    const section = entry.target.closest(".story-section");
+    const legend = section?.querySelector(".legend");
+    if (!legend) return;
+
+    // Only act on tablet/mobile
+    if (!mqSmall.matches) {
+      legend.classList.remove("legend-hide-on-small");
+      return;
+    }
+
+    // When the theory card is visible enough, hide legend
+    const textVisible = entry.isIntersecting && entry.intersectionRatio > 0.12;
+    legend.classList.toggle("legend-hide-on-small", textVisible);
+  };
+
   const obs = new IntersectionObserver(
-    (entries) => {
-      if (mqLaptop.matches) {
-        for (const entry of entries) {
-          const section = entry.target.closest(".story-section");
-          const legend = section?.querySelector(".legend");
-          if (legend) legend.classList.remove("legend-hide-on-small");
-        }
-        return;
-      }
-
-      for (const entry of entries) {
-        const section = entry.target.closest(".story-section");
-        const legend = section?.querySelector(".legend");
-        if (!legend) continue;
-
-        const textVisible = entry.isIntersecting && entry.intersectionRatio > 0.12;
-        legend.classList.toggle("legend-hide-on-small", textVisible);
-      }
-    },
-    { threshold: [0, 0.12, 0.25, 0.5, 0.75, 1] }
+    (entries) => entries.forEach(applyForEntry),
+    { threshold: [0, 0.05, 0.12, 0.2, 0.35, 0.5, 0.75, 1] }
   );
 
   cardEls.forEach((el) => obs.observe(el));
 
-  mqLaptop.addEventListener?.("change", () => {
-    if (mqLaptop.matches) {
+  // On resize: remove the hide class when switching to laptop view
+  mqSmall.addEventListener?.("change", () => {
+    if (!mqSmall.matches) {
       document.querySelectorAll(".legend").forEach((l) => l.classList.remove("legend-hide-on-small"));
     }
   });
 }
+
 
 /* ==========================================================================
    5) VOICEOVER MODULE (grouped)
@@ -863,7 +865,19 @@ function initHeroMenuToggle() {
   heroObs.observe(hero);
   s1Obs.observe(section1);
 
-  setMode("bottom");
+  
+  // ✅ If user clicks a section link while the hero is visible, switch the menu to TOP immediately
+  // (so the navbar is already at the top by the time the section scrolls into view)
+  menuBar.querySelectorAll('.map-list a[href^="#section-"]').forEach((a) => {
+    a.addEventListener("click", () => setMode("top"), { passive: true });
+  });
+
+  // ✅ Also handle manual hash navigation (back/forward or direct #section-xx links)
+  window.addEventListener("hashchange", () => {
+    if (location.hash && location.hash.startsWith("#section-")) setMode("top");
+  }, { passive: true });
+
+setMode("bottom");
 }
 
 /* ==========================================================================
@@ -1941,7 +1955,11 @@ function addControls(map, legendId, sectionInfo = {}) {
   map.addControl(new mapboxgl.FullscreenControl(), "top-right");
   map.addControl(new mapboxgl.NavigationControl(), "top-right");
   map.addControl(new VoiceToggleControl(), "top-right");
+  // ✅ Disable ortho control only for section-12
+if (sectionInfo?.sectionId !== "section-12") {
   map.addControl(new OrthoToggleControl(sectionInfo), "top-right");
+}
+
 
   registerLegendForFullscreen(map.getContainer().id, legendId);
 
@@ -2129,7 +2147,7 @@ async function ensureMapForIndex(idx) {
       }
 
       if (s.sectionId === "section-12"){
-        initSection12PolygonPopup(map,s)
+        initSection12LulcGeojsonDashboard(map,s)
       }
       resolve(map);
     });
@@ -2163,11 +2181,6 @@ function initLazyMaps() {
   const initialIdx = Math.max(0, SECTIONS.findIndex((s) => s.sectionId === hash));
   setActiveSectionByIndex(initialIdx);
 }
-
-/* ==========================================================================
-   14) HERO VIDEO LOOP (kept, merged into single boot)
-   ========================================================================== */
-
 
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -2375,90 +2388,639 @@ function initHeroVideoController() {
   applyState();
 }
 
-// sectio-12 LULC
 
-function initSection12PolygonPopup(map, sectionInfo) {
+// LULC Dashboard
+/* ======================================================================
+   SECTION-12 (NEW): GEOJSON LAYER + LEFT DASHBOARD + PIE + LEGEND + TABLE
+   Source of truth: data/LULC.geojson
+   ====================================================================== */
+
+// Base colors you provided
+const LULC_COLORS = {
+  "Adventure Spot": "#F1C511",
+  "Bird Sanctuary": "#4CB6AC",
+  "Building": "#BEBEBE",
+  "Cardamom": "#8BC24A",
+  "Check Dam": "#2D8EBF",
+  "Others": "#BEBEBE",
+  "Parking": "#FFD54F",
+  "Parking Lot": "#FFB303",
+  "Pond": "#A5CEE2",
+  "Public Toilet": "#8E46AE",
+  "River": "#1F78B4",
+  "Road": "#313131",
+  "Survey": "#E7D6AA",
+  "Tea": "#45A149",
+  "Tea Factory": "#E67F22",
+  "Water Storage": "#0A316C",
+};
+
+// normalize: "Pond 1", "Pond 2" -> "Pond" ; "Pool 1" -> "Pond" (as per your note)
+function lulcBaseClass(nameRaw) {
+  const s = String(nameRaw ?? "").trim();
+  if (!s) return "Others";
+
+  const low = s.toLowerCase();
+
+  if (low.startsWith("pond")) return "Pond";
+  if (low.startsWith("pool")) return "Pond"; // you asked pool to use pond color
+  if (low.startsWith("parking lot")) return "Parking Lot";
+  if (low.startsWith("parking")) return "Parking";
+
+  // exact match fallback (case-insensitive)
+  for (const k of Object.keys(LULC_COLORS)) {
+    if (k.toLowerCase() === low) return k;
+  }
+  return s; // keep as-is if it’s a new category
+}
+
+function lulcColorForClass(cls) {
+  return LULC_COLORS[cls] || "#BEBEBE";
+}
+
+function getAreaValue(props) {
+  // Your earlier pipeline used SUM_Area; keep support for other names too.
+  const v =
+    props?.SUM_Area ??
+    props?.SUM_area ??
+    props?.sum_area ??
+    props?.area_acre ??
+    props?.Area_Acre ??
+    props?.AREA_ACRE;
+
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function decorateLulcGeojson(gj) {
+  const copy = JSON.parse(JSON.stringify(gj));
+  for (const f of copy.features || []) {
+    if (!f.properties) f.properties = {};
+    const base = lulcBaseClass(f.properties.Names ?? f.properties.Name);
+    f.properties.__class = base;
+    f.properties.__color = lulcColorForClass(base);
+    f.properties.__area = getAreaValue(f.properties);
+  }
+  return copy;
+}
+
+function buildLulcStatsFromGeojson(gj) {
+  const sums = new Map();
+  let total = 0;
+
+  for (const f of gj.features || []) {
+    const p = f.properties || {};
+    const cls = p.__class || lulcBaseClass(p.Names ?? p.Name);
+    const a = Number(p.__area ?? getAreaValue(p)) || 0;
+    if (!cls) continue;
+    if (!a) continue;
+
+    total += a;
+    sums.set(cls, (sums.get(cls) || 0) + a);
+  }
+
+  const rows = [...sums.entries()]
+    .map(([name, area]) => ({ name, area }))
+    .sort((a, b) => b.area - a.area);
+
+  return { total, rows };
+}
+
+function ensureSection12LegendHiddenForever() {
+  const el = document.getElementById("legend-12");
+  if (el) el.classList.add("hidden");
+}
+
+function initSection12LulcGeojsonDashboard(map, sectionInfo) {
   if (!map || sectionInfo?.sectionId !== "section-12") return;
 
-  // pick fill layers that likely belong to the LULC style (exclude your extras)
-  const fillLayerIds = (map.getStyle()?.layers || [])
-    .filter(l =>
-      l.type === "fill" &&
-      typeof l.id === "string" &&
-      !l.id.startsWith("extra-") &&
-      !l.id.startsWith("section-gj-") &&
-      !l.id.startsWith("section-") // safety
-    )
-    .map(l => l.id);
+  // hide the standard section legend permanently (section-12 uses its own dashboard)
+  ensureSection12LegendHiddenForever();
 
-  if (!fillLayerIds.length) {
-    console.warn("section-12 popup: no candidate fill layers found");
-    return;
+  const mapEl = map.getContainer();
+
+  // ---------------- UI containers ----------------
+  const dash = document.createElement("div");
+  dash.className = "lulc12-dashboard";
+  dash.innerHTML = `
+    <div class="lulc12-title">LAND USE AND LAND COVER</div>
+
+    <div class="lulc12-total">
+      <div class="big" id="lulc12TotalBig">—</div>
+      <div class="sub" id="lulc12TotalSub">Total Area</div>
+    </div>
+
+    <div class="lulc12-pie">
+      <canvas width="260" height="260"></canvas>
+    </div>
+
+    <div class="lulc12-legend" id="lulc12Legend"></div>
+  `;
+
+  const tableWrap = document.createElement("div");
+  tableWrap.className = "lulc12-table";
+  tableWrap.classList.add("lulc-attr-table-wrap");
+  tableWrap.innerHTML = `
+    <div class="lulc12-table-head">
+      <div style="font-weight:800;">Attribute Table</div>
+      <input id="lulc12TableSearch" class="lulc12-table-search" type="text"
+             placeholder="Search…" aria-label="Search attribute table"/>
+    </div>
+    <div id="lulc12TableInner"></div>
+  `;
+
+  mapEl.appendChild(dash);
+  mapEl.appendChild(tableWrap);
+
+  // ✅ Mobile-only total badge (since full dashboard is hidden on <992px)
+const mobileTotal = document.createElement("div");
+mobileTotal.className = "lulc12-mobile-total";
+mobileTotal.innerHTML = `
+  <div class="big" id="lulc12MobileTotalBig">—</div>
+  <div class="sub">Total Area (acres)</div>
+`;
+mapEl.appendChild(mobileTotal);
+
+const mobileTotalBig = mobileTotal.querySelector("#lulc12MobileTotalBig");
+
+
+  // keep table from going under the left dashboard (laptop only)
+  function offsetTableFromDashboard() {
+    const dashW = dash.getBoundingClientRect().width || 320;
+    const gap = 16;
+
+    const isLaptop = window.matchMedia("(min-width: 992px)").matches;
+    const dashVisible = isLaptop && dash.offsetParent !== null;
+
+    tableWrap.style.left = dashVisible ? `${Math.round(dashW + gap)}px` : "12px";
+    tableWrap.style.right = "12px";
+    tableWrap.style.bottom = "12px";
   }
 
-  let popup = null;
+  offsetTableFromDashboard();
+  window.addEventListener("resize", offsetTableFromDashboard);
+  map.once("remove", () => window.removeEventListener("resize", offsetTableFromDashboard));
 
-  function formatarea_acreSqm(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return null;
-    return Math.round(n).toLocaleString();
+  const totalBig = dash.querySelector("#lulc12TotalBig");
+  const totalSub = dash.querySelector("#lulc12TotalSub");
+  const legendBox = dash.querySelector("#lulc12Legend");
+
+  const tableInner = tableWrap.querySelector("#lulc12TableInner");
+  const tableSearch = tableWrap.querySelector("#lulc12TableSearch");
+
+  const canvas = dash.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+
+  // ---------------- table interaction state ----------------
+  // columns: Name | Area (sq.m) | Area_ac (acres)
+  let tableSortKey = "acres";  // 'name' | 'sqm' | 'acres'
+  let tableSortDir = "desc";   // 'asc' | 'desc'
+  let tableQuery = "";
+
+  function compareRows(a, b, key, dir) {
+    const mul = dir === "asc" ? 1 : -1;
+    if (key === "name") return String(a.name || "").localeCompare(String(b.name || "")) * mul;
+    if (key === "sqm") return ((a.sqm || 0) - (b.sqm || 0)) * mul;
+    return ((a.acres || 0) - (b.acres || 0)) * mul;
   }
 
-  function pickBestFeature(features) {
-    // Prefer a feature that has Names /  area_acre
-    for (const f of features) {
-      const p = f?.properties || {};
-      if (p.Names || p.Name || p. area_acre || p. area_acre) return f;
+  function formatSqm(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return "0";
+    return v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  function formatAcres(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return "0";
+    return v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  function renderTable(rowsAll) {
+    const q = String(tableQuery || "").trim().toLowerCase();
+    let rows = rowsAll || [];
+    if (q) rows = rows.filter((r) => String(r.name || "").toLowerCase().includes(q));
+
+    rows = rows.slice().sort((a, b) => compareRows(a, b, tableSortKey, tableSortDir));
+
+    const cols = [
+      { key: "name", label: "Name" },
+      { key: "sqm", label: "Area in sq.m" },
+      { key: "acres", label: "Area in acres" },
+    ];
+
+    const sortArrow = (k) => (k === tableSortKey ? (tableSortDir === "asc" ? " ▲" : " ▼") : "");
+
+    const head = `<tr>${cols
+      .map((c) => `<th data-key="${safeHtml(c.key)}">${safeHtml(c.label)}${sortArrow(c.key)}</th>`)
+      .join("")}</tr>`;
+
+    const body = rows
+      .map((r) => {
+        const isActive = activeClass && r.name === activeClass;
+        return `<tr data-cls="${safeHtml(r.name)}" class="${isActive ? "active" : ""}">
+          <td>${safeHtml(r.name)}</td>
+          <td>${safeHtml(formatSqm(r.sqm))}</td>
+          <td>${safeHtml(formatAcres(r.acres))}</td>
+        </tr>`;
+      })
+      .join("");
+
+    tableInner.innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  }
+
+  if (tableSearch) {
+    tableSearch.addEventListener(
+      "input",
+      () => {
+        tableQuery = tableSearch.value || "";
+        const raw = tableInner.__rowsAll || [];
+        renderTable(raw);
+      },
+      { passive: true }
+    );
+  }
+
+  // sort + row click
+  tableInner.addEventListener("click", (ev) => {
+    const th = ev.target.closest("th[data-key]");
+    if (th) {
+      const key = th.getAttribute("data-key");
+      if (key) {
+        if (tableSortKey === key) tableSortDir = tableSortDir === "asc" ? "desc" : "asc";
+        else {
+          tableSortKey = key;
+          tableSortDir = key === "name" ? "asc" : "desc";
+        }
+        const raw = tableInner.__rowsAll || [];
+        renderTable(raw);
+      }
+      return;
     }
-    return features[0] || null;
+
+    const tr = ev.target.closest("tbody tr[data-cls]");
+    if (tr) {
+      const cls = tr.getAttribute("data-cls");
+      if (cls) setHighlight(activeClass === cls ? null : cls);
+    }
+  });
+
+  // ---------------- Map layer ids ----------------
+  const SRC_ID = "lulc12-src";
+  const FILL_ID = "lulc12-fill";
+  const OUTLINE_ID = "lulc12-outline";
+  const HL_FILL_ID = "lulc12-hl-fill";
+  const HL_LINE_ID = "lulc12-hl-line";
+
+  // ---------------- State ----------------
+  let activeClass = null;
+  let slices = [];
+  let gjDecorated = null;
+
+  function setHighlight(clsOrNull) {
+    activeClass = clsOrNull;
+
+    const never = ["==", ["get", "__never__"], "__nope__"];
+    const filt = clsOrNull ? ["==", ["get", "__class"], clsOrNull] : never;
+
+    if (map.getLayer(HL_FILL_ID)) {
+      map.setFilter(HL_FILL_ID, filt);
+      map.setPaintProperty(HL_FILL_ID, "fill-opacity", clsOrNull ? 0.55 : 0.0);
+    }
+    if (map.getLayer(HL_LINE_ID)) {
+      map.setFilter(HL_LINE_ID, filt);
+      map.setPaintProperty(HL_LINE_ID, "line-opacity", clsOrNull ? 1.0 : 0.0);
+    }
+
+    // legend active style
+    legendBox.querySelectorAll(".item").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-cls") === clsOrNull);
+    });
+
+    // table active style
+    try {
+      tableInner.querySelectorAll("tbody tr[data-cls]").forEach((tr) => {
+        tr.classList.toggle("active", tr.getAttribute("data-cls") === clsOrNull);
+      });
+    } catch (_) {}
+
+    drawPie();
   }
 
-  function onMouseMove(e) {
-    const feats = map.queryRenderedFeatures(e.point, { layers: fillLayerIds });
-    map.getCanvas().style.cursor = feats.length ? "pointer" : "";
+  // ---------------- Legend ----------------
+  function buildLegend(rows) {
+    legendBox.innerHTML = rows
+      .map((r) => {
+        const c = lulcColorForClass(r.name);
+        return `
+          <div class="item" data-cls="${safeHtml(r.name)}">
+            <span class="sw" style="background:${safeHtml(c)}"></span>
+            <span>${safeHtml(r.name)}</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    legendBox.querySelectorAll(".item").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const cls = el.getAttribute("data-cls");
+        setHighlight(activeClass === cls ? null : cls);
+      });
+    });
   }
 
-  function onClick(e) {
-    const feats = map.queryRenderedFeatures(e.point, { layers: fillLayerIds });
-    if (!feats.length) return;
+  // ---------------- Group rows by Name ----------------
+  function buildRowsFromGeojson(gj) {
+    const feats = (gj && gj.features) ? gj.features : [];
+    const groups = new Map();
 
-    const f = pickBestFeature(feats);
-    if (!f) return;
+    for (const f of feats) {
+      const p = f.properties || {};
 
-    const p = f.properties || {};
-    const name = String(p.Names ?? p.Name ?? p.names ?? p.name ?? "").trim();
-    const area_acreVal = p. area_acre ?? p. area_acre ?? p. area_acre ?? p.area_acre ?? null;
-    const area_acreText = formatarea_acreSqm(area_acreVal);
+      // NEW schema: Name, Area (sq.m), Area_ac (acres)
+      const cls = String(p.__class || p.Name || p.Names || p.name || "").trim();
+      if (!cls) continue;
 
-    const title = name || "Feature";
-    const sub = area_acreText ? `(${area_acreText} acres)` : "";
+      const sqm = Number(p.Area ?? p.area ?? 0) || 0;
+      const acres = Number(p.Area_ac ?? p.area_ac ?? p.area_acre ?? p.area_acres ?? 0) || 0;
 
-    const html = `
-      <div class="lulc-popup">
-        <div class="lulc-popup__title">${safeHtml(title)}</div>
-        ${sub ? `<div class="lulc-popup__sub">${safeHtml(sub)}</div>` : ``}
-      </div>
-    `;
+      if (!groups.has(cls)) groups.set(cls, { name: cls, sqm: 0, acres: 0 });
+      const g = groups.get(cls);
+      g.sqm += sqm;
+      g.acres += acres;
+    }
 
-    if (popup) popup.remove();
-
-    popup = new mapboxgl.Popup({
-      closeButton: true,
-      closeOnClick: true,
-      maxWidth: "260px",
-    })
-      .setLngLat(e.lngLat)
-      .setHTML(html)
-      .addTo(map);
+    return Array.from(groups.values());
   }
 
-  map.on("mousemove", onMouseMove);
-  map.on("click", onClick);
+  // ---------------- Pie slices (use acres) ----------------
+  function buildSlices(rows) {
+    const totalAcres = rows.reduce((sum, r) => sum + (r.acres || 0), 0);
+    if (!totalAcres) {
+      slices = [];
+      return { totalAcres: 0 };
+    }
 
+    let ang = -Math.PI / 2;
+    slices = rows.map((r) => {
+      const frac = (r.acres || 0) / totalAcres;
+      const start = ang;
+      const end = ang + frac * Math.PI * 2;
+      ang = end;
+      return {
+        name: r.name,
+        acres: r.acres || 0,
+        sqm: r.sqm || 0,
+        frac,
+        start,
+        end,
+        color: lulcColorForClass(r.name),
+      };
+    });
+
+    return { totalAcres };
+  }
+
+  function drawPie() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const r = Math.min(cx, cy) - 6;
+
+    // base ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.03)";
+    ctx.fill();
+
+    for (const s of slices) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, s.start, s.end);
+      ctx.closePath();
+
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = (activeClass && s.name !== activeClass) ? 0.25 : 0.92;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // donut hole
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.94)";
+    ctx.fill();
+
+    // center label
+    ctx.fillStyle = "#111";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    if (activeClass) {
+      const hit = slices.find((x) => x.name === activeClass);
+      ctx.font = "800 12px Arial";
+      ctx.fillText(activeClass, cx, cy - 16);
+
+      if (hit) {
+        ctx.font = "12px Arial";
+        ctx.fillText(`${formatAcres(hit.acres)} acres`, cx, cy + 2);
+        ctx.fillText(`${(hit.frac * 100).toFixed(1)}% of total`, cx, cy + 20);
+      }
+    } else {
+      ctx.font = "800 12px Arial";
+      ctx.fillText("Click a slice", cx, cy);
+    }
+  }
+
+  function pointToSlice(x, y) {
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const dx = x - cx;
+    const dy = y - cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    const r = Math.min(cx, cy) - 6;
+    const inner = r * 0.55;
+    if (dist < inner || dist > r) return null;
+
+    let ang = Math.atan2(dy, dx);
+    if (ang < -Math.PI / 2) ang += Math.PI * 2;
+
+    for (const s of slices) {
+      if (ang >= s.start && ang <= s.end) return s;
+    }
+    return null;
+  }
+
+  function bindPieEvents() {
+    const onMove = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (ev.clientY - rect.top) * (canvas.height / rect.height);
+      canvas.style.cursor = pointToSlice(x, y) ? "pointer" : "";
+    };
+
+    const onClick = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (ev.clientY - rect.top) * (canvas.height / rect.height);
+      const hit = pointToSlice(x, y);
+      if (!hit) return;
+      setHighlight(activeClass === hit.name ? null : hit.name);
+    };
+
+    canvas.addEventListener("mousemove", onMove);
+    canvas.addEventListener("click", onClick);
+
+    map.once("remove", () => {
+      try { canvas.removeEventListener("mousemove", onMove); } catch (_) {}
+      try { canvas.removeEventListener("click", onClick); } catch (_) {}
+    });
+  }
+
+  // ---------------- Add geojson layer + wire interactions ----------------
+  async function addLulcLayerFromGeojson() {
+    const raw = await fetchGeojsonCached(sectionInfo.geojsonUrl || "data/LULC.geojson");
+
+    // IMPORTANT: decorateLulcGeojson must set __class + __color.
+    // Update your decorator to read p.Name if you changed the schema.
+    gjDecorated = decorateLulcGeojson(raw);
+
+    if (!map.getSource(SRC_ID)) map.addSource(SRC_ID, { type: "geojson", data: gjDecorated });
+
+    const beforeId = map.__extraBottomLayerId || findFirstSymbolLayerId(map);
+
+    if (!map.getLayer(FILL_ID)) {
+      map.addLayer(
+        {
+          id: FILL_ID,
+          type: "fill",
+          source: SRC_ID,
+          paint: {
+            "fill-color": ["get", "__color"],
+            "fill-opacity": 0.70,
+          },
+        },
+        beforeId
+      );
+    }
+
+    if (!map.getLayer(OUTLINE_ID)) {
+      map.addLayer(
+        {
+          id: OUTLINE_ID,
+          type: "line",
+          source: SRC_ID,
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: {
+            "line-color": "rgba(0,0,0,0.25)",
+            "line-width": 1.0,
+          },
+        },
+        beforeId
+      );
+    }
+
+    if (!map.getLayer(HL_FILL_ID)) {
+      map.addLayer(
+        {
+          id: HL_FILL_ID,
+          type: "fill",
+          source: SRC_ID,
+          paint: { "fill-color": "#ffeb3b", "fill-opacity": 0.0 },
+          filter: ["==", ["get", "__never__"], "__nope__"],
+        },
+        beforeId
+      );
+    }
+
+    if (!map.getLayer(HL_LINE_ID)) {
+      map.addLayer(
+        {
+          id: HL_LINE_ID,
+          type: "line",
+          source: SRC_ID,
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: {
+            "line-color": "#ffeb3b",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.0, 14, 5.5, 18, 9.0],
+            "line-opacity": 0.0,
+            "line-blur": 1.2,
+          },
+          filter: ["==", ["get", "__never__"], "__nope__"],
+        },
+        beforeId
+      );
+    }
+
+    // popup on click (reads new properties: Name, Area_ac)
+    let popup = null;
+
+    const onMove = (e) => {
+      const feats = map.queryRenderedFeatures(e.point, { layers: [FILL_ID] });
+      map.getCanvas().style.cursor = feats.length ? "pointer" : "";
+    };
+
+    const onClick = (e) => {
+      const feats = map.queryRenderedFeatures(e.point, { layers: [FILL_ID] });
+      if (!feats.length) return;
+
+      const p = feats[0].properties || {};
+      const nm = String(p.Name ?? p.Names ?? p.name ?? "").trim() || "Feature";
+      const acres = Number(p.Area_ac ?? p.area_ac ?? p.area_acre ?? 0) || 0;
+
+      const html = `
+        <div class="lulc-popup">
+          <div class="lulc-popup__title">${safeHtml(nm)}</div>
+          <div class="lulc-popup__sub">${safeHtml(formatAcres(acres))} acres</div>
+        </div>
+      `;
+
+      try { popup?.remove(); } catch (_) {}
+      popup = new mapboxgl.Popup({ closeButton: true, closeOnClick: true, maxWidth: "260px" })
+        .setLngLat(e.lngLat)
+        .setHTML(html)
+        .addTo(map);
+    };
+
+    map.on("mousemove", onMove);
+    map.on("click", onClick);
+
+    map.once("remove", () => {
+      try { map.off("mousemove", onMove); } catch (_) {}
+      try { map.off("click", onClick); } catch (_) {}
+      try { popup?.remove(); } catch (_) {}
+    });
+
+    // Build stats + UI from NEW schema
+    const rows = buildRowsFromGeojson(gjDecorated);
+
+    // total from grouped rows (acres)
+    const { totalAcres } = buildSlices(rows);
+    totalBig.textContent = `${formatAcres(totalAcres)} acres`;
+    if (mobileTotalBig) mobileTotalBig.textContent = `${formatAcres(totalAcres)} acres`;
+
+    totalSub.textContent = "Total Area";
+
+    buildLegend(rows);
+    tableInner.__rowsAll = rows;
+    renderTable(rows);
+    drawPie();
+    bindPieEvents();
+  }
+
+  addLulcLayerFromGeojson().catch(console.error);
+
+  // cleanup
   map.once("remove", () => {
-    try { map.off("mousemove", onMouseMove); } catch (_) {}
-    try { map.off("click", onClick); } catch (_) {}
-    try { popup?.remove(); } catch (_) {}
+    try { dash.remove(); } catch (_) {}
+    try { tableWrap.remove(); } catch (_) {}
   });
 }
 
@@ -2475,7 +3037,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initLazyMaps();
   initLegendObserver();
   initMiniYouTubeEmbeds();
-  initLegendHideWhenTextVisibleOnSmall();
+  initLegendHideWhenCardTextVisibleOnSmall(); // ✅ add this
   initHeroVideoController();
   initHeroVoiceoverSyncWithVideo();
 });
+
