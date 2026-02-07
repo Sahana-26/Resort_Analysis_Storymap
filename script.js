@@ -635,8 +635,8 @@ function updateVoiceButtonsUI() {
   document.querySelectorAll('[data-voice-btn="1"]').forEach((btn) => {
     const isPlaying = !VOICE.audio.paused && !!VOICE.audio.src;
     btn.innerHTML = isPlaying ? "⏸" : "▶";
-    btn.setAttribute("aria-label", isPlaying ? "Pause voiceover" : "Play voiceover");
-    btn.title = isPlaying ? "Pause voiceover" : "Play voiceover";
+    btn.setAttribute("aria-label", isPlaying ? "Restart voiceover" : "Restart voiceover");
+    btn.title = isPlaying ? "Restart voiceover" : "Restart voiceover";
   });
 }
 
