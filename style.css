@@ -1741,10 +1741,10 @@ body[data-active-section^="section-"] .voice-player{
   display: flex;
 }
 
-/* default hidden */
-.voice-player { display: none !important; }
-
 /* show only when hero is NOT in view AND a section is active */
 body:not(.hero-in-view)[data-active-section^="section-"] .voice-player {
   display: flex !important;
 }
+
+/* default hidden */
+.voice-player { display: none !important; }
