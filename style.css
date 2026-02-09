@@ -1558,3 +1558,193 @@ body.menu-bottom-on{
 @media (min-width: 992px){
   #map-12 .lulc12-mobile-total{ display: none !important; }
 }
+
+/* =========================
+   Compact Black Voice Player
+   ========================= */
+
+.voice-player{
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 10px;
+  border-radius: 999px;
+
+  background: rgba(16,16,18,0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.38);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Small buttons */
+.voice-player .vp-btn{
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+
+  transition: background 160ms ease, transform 160ms ease;
+}
+.voice-player .vp-btn:hover{ background: rgba(255,255,255,0.18); }
+.voice-player .vp-btn:active{ transform: scale(0.98); }
+
+.voice-player .vp-bar{
+  width: 220px;       /* compact */
+  min-width: 180px;
+  max-width: 260px;
+  display: grid;
+  gap: 4px;
+}
+
+.voice-player .vp-title{
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Time row: smaller + subtle */
+.voice-player .vp-time{
+  font-size: 10px;
+  color: rgba(255,255,255,0.70);
+  display: flex;
+  gap: 6px;
+}
+
+/* Hide native audio element */
+.voice-player .vp-audio{ display: none; }
+
+/* ===== Seek bar with visible moving progress ===== */
+.voice-player .vp-range{
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffffff var(--vp-pct, 0%),
+    rgba(255,255,255,0.22) var(--vp-pct, 0%)
+  );
+  outline: none;
+}
+
+/* thumb */
+.voice-player .vp-range::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 0 2px rgba(16,16,18,0.65);
+  cursor: pointer;
+}
+.voice-player .vp-range::-moz-range-thumb{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+}
+
+/* track for Firefox */
+.voice-player .vp-range::-moz-range-track{
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.22);
+}
+
+/* Make it even smaller on mobile */
+@media (max-width: 576px){
+  .voice-player{ gap: 6px; padding: 7px 9px; }
+  .voice-player .vp-bar{ width: 170px; min-width: 160px; }
+  .voice-player .vp-btn{ width: 28px; height: 28px; font-size: 12px; }
+}
+
+body[data-active-section="section-12"] .voice-player{
+  bottom: 120px;
+  z-index: 10050;
+}
+
+.voice-player .vp-title{ display:none !important; }
+
+/* Ultra thin + smooth */
+.voice-player{
+  padding: 6px 8px !important;
+  gap: 6px !important;
+  border-radius: 999px !important;
+}
+
+.voice-player .vp-btn{
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 12px !important;
+}
+
+.voice-player .vp-bar{
+  width: 180px !important;
+  min-width: 160px !important;
+  max-width: 220px !important;
+  gap: 4px !important;
+}
+
+.voice-player .vp-time{
+  font-size: 9.5px !important;
+  opacity: 0.75 !important;
+}
+
+/* thinner seek bar */
+.voice-player .vp-range{
+  height: 3px !important;
+}
+
+.voice-player .vp-range::-webkit-slider-thumb{
+  width: 9px !important;
+  height: 9px !important;
+}
+.voice-player .vp-range::-moz-range-thumb{
+  width: 9px !important;
+  height: 9px !important;
+}
+/* Hide player by default (hero/front page) */
+.voice-player{
+  display: none;
+}
+
+/* Show only when a story section is active */
+body[data-active-section^="section-"] .voice-player{
+  display: flex;
+}
+
+/* default hidden */
+.voice-player { display: none !important; }
+
+/* show only when hero is NOT in view AND a section is active */
+body:not(.hero-in-view)[data-active-section^="section-"] .voice-player {
+  display: flex !important;
+}

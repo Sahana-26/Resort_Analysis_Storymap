@@ -28,6 +28,256 @@ const SMALL_ZOOM = 12.5;
 const VOICE_GAP_MS = 5000;     // ✅ 5s gap between replays
 let VOICE_REPLAY_TIMER = null;
 
+// ================================
+// GLOBAL VOICE PLAYER UI (NEW)
+// ================================
+const VOICE_PLAYER = {
+  el: null,
+  audio: null,
+  titleEl: null,
+  playBtn: null,
+  backBtn: null,
+  fwdBtn: null,
+  range: null,
+  curEl: null,
+  durEl: null,
+  seeking: false,
+};
+
+function fmtTime(sec) {
+  sec = Math.max(0, Number(sec) || 0);
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+// Force hide player when hero visible
+(function bindHeroPlayerVisibility(){
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  const obs = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle("hero-in-view", entry.isIntersecting && entry.intersectionRatio > 0.2);
+  }, { threshold: [0, 0.2, 0.4] });
+
+  obs.observe(hero);
+})();
+
+
+function syncVoicePlayerUI() {
+  if (!VOICE_PLAYER.el || !VOICE?.audio) return;
+
+  const a = VOICE.audio;
+  const playing = !!a.src && !a.paused;
+
+  VOICE_PLAYER.playBtn.textContent = playing ? "⏸" : "▶";
+
+  const cur = Number(a.currentTime) || 0;
+  const dur = Number(a.duration) || 0;
+
+  VOICE_PLAYER.curEl.textContent = fmtTime(cur);
+  VOICE_PLAYER.durEl.textContent = Number.isFinite(dur) && dur > 0 ? fmtTime(dur) : "0:00";
+
+  if (!VOICE_PLAYER.seeking) {
+    const max = Number(VOICE_PLAYER.range.max) || 1000;
+    const frac = (Number.isFinite(dur) && dur > 0) ? (cur / dur) : 0;
+
+    VOICE_PLAYER.range.value = String(Math.round(frac * max));
+
+    // ✅ ADD THESE 2 LINES HERE
+    const pct = Math.round(frac * 100);
+    VOICE_PLAYER.range.style.setProperty("--vp-pct", `${pct}%`);
+  }
+}
+
+
+function bindVoiceEndedReplayHandler() {
+  if (!VOICE.audio || VOICE.audio.__endedBound) return;
+  VOICE.audio.__endedBound = true;
+
+  VOICE.audio.addEventListener("ended", () => {
+    syncVoicePlayerUI();
+    clearVoiceReplayTimer();
+
+    const sectionIdAtEnd = VOICE.activeSectionId;
+    if (!VOICE.enabled || VOICE.pausedByYoutube || !sectionIdAtEnd) return;
+
+    VOICE_REPLAY_TIMER = setTimeout(async () => {
+      if (!VOICE.enabled) return;
+      if (VOICE.pausedByYoutube) return;
+      if (VOICE.activeSectionId !== sectionIdAtEnd) return;
+
+      try { VOICE.audio.currentTime = 0; } catch (_) {}
+      await playVoice();
+    }, VOICE_GAP_MS);
+  });
+}
+
+
+function setVoicePlayerTitleForSection(section) {
+  if (!VOICE_PLAYER.titleEl) return;
+  const t = section?.title ? `${section.title} — Voiceover` : "Voiceover";
+  VOICE_PLAYER.titleEl.textContent = t;
+  VOICE_PLAYER.titleEl.title = t;
+}
+
+function createGlobalVoicePlayer() {
+  if (VOICE_PLAYER.el) return;
+
+  const el = document.createElement("div");
+  el.className = "voice-player";
+  el.innerHTML = `
+    <button class="vp-btn vp-skip" data-skip="-10" aria-label="Back 10 seconds">⏪</button>
+    <button class="vp-btn vp-play" aria-label="Play/Pause">⏸</button>
+    <button class="vp-btn vp-skip" data-skip="10" aria-label="Forward 10 seconds">⏩</button>
+
+    <div class="vp-bar">
+      <div class="vp-title" title="Voiceover">Voiceover</div>
+      <input class="vp-range" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek"/>
+      <div class="vp-time">
+        <span class="vp-cur">0:00</span>
+        <span class="vp-sep">/</span>
+        <span class="vp-dur">0:00</span>
+      </div>
+    </div>
+
+    <audio class="vp-audio" preload="auto" playsinline></audio>
+  `;
+  document.body.appendChild(el);
+
+  VOICE_PLAYER.el = el;
+  VOICE_PLAYER.audio = el.querySelector(".vp-audio");
+  VOICE_PLAYER.titleEl = el.querySelector(".vp-title");
+  VOICE_PLAYER.playBtn = el.querySelector(".vp-play");
+  VOICE_PLAYER.backBtn = el.querySelector('.vp-skip[data-skip="-10"]');
+  VOICE_PLAYER.fwdBtn  = el.querySelector('.vp-skip[data-skip="10"]');
+  VOICE_PLAYER.range = el.querySelector(".vp-range");
+  VOICE_PLAYER.curEl = el.querySelector(".vp-cur");
+  VOICE_PLAYER.durEl = el.querySelector(".vp-dur");
+
+  // ✅ set VOICE audio to this UI's <audio>
+  VOICE.audio = VOICE_PLAYER.audio;
+
+  // ✅ bind progress updates from the real playing audio
+VOICE.audio.addEventListener("timeupdate", () => {
+  if (!VOICE_PLAYER.seeking) syncVoicePlayerUI();
+});
+VOICE.audio.addEventListener("loadedmetadata", syncVoicePlayerUI);
+VOICE.audio.addEventListener("play", syncVoicePlayerUI);
+VOICE.audio.addEventListener("pause", syncVoicePlayerUI);
+
+  // play/pause
+  VOICE_PLAYER.playBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!VOICE.audio.src) return;
+
+    if (VOICE.audio.paused) {
+      VOICE.pausedByYoutube = false;
+      try { await VOICE.audio.play(); } catch (_) {}
+    } else {
+      VOICE.audio.pause();
+    }
+
+    bindVoiceEndedReplayHandler();
+
+    syncVoicePlayerUI();
+  });
+
+  // skip buttons
+  el.querySelectorAll(".vp-skip").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const dt = Number(btn.getAttribute("data-skip") || "0");
+      try {
+        VOICE.audio.currentTime = Math.max(0, (VOICE.audio.currentTime || 0) + dt);
+      } catch (_) {}
+      syncVoicePlayerUI();
+    });
+  });
+
+  // seek
+ VOICE_PLAYER.range.addEventListener("input", () => {
+  VOICE_PLAYER.seeking = true;
+
+  const max = Number(VOICE_PLAYER.range.max) || 1000;
+  const v = Number(VOICE_PLAYER.range.value) || 0;
+  const frac = max ? v / max : 0;
+
+  // ✅ ADD THESE 2 LINES HERE
+  const pct = Math.round(frac * 100);
+  VOICE_PLAYER.range.style.setProperty("--vp-pct", `${pct}%`);
+
+  const dur = Number(VOICE.audio.duration) || 0;
+  if (Number.isFinite(dur) && dur > 0) {
+    VOICE_PLAYER.curEl.textContent = fmtTime(frac * dur);
+  }
+});
+
+
+  VOICE_PLAYER.range.addEventListener("change", () => {
+    const max = Number(VOICE_PLAYER.range.max) || 1000;
+    const v = Number(VOICE_PLAYER.range.value) || 0;
+    const frac = max ? v / max : 0;
+
+    const dur = Number(VOICE.audio.duration) || 0;
+    if (Number.isFinite(dur) && dur > 0) {
+      try { VOICE.audio.currentTime = frac * dur; } catch (_) {}
+    }
+
+    VOICE_PLAYER.seeking = false;
+    syncVoicePlayerUI();
+  });
+
+  // audio events
+
+  syncVoicePlayerUI();
+}
+
+function bindVoicePlayerFullscreenMover() {
+  if (document.__vpFsBound) return;
+  document.__vpFsBound = true;
+
+  let originalParent = null;
+  let originalNext = null;
+
+  document.addEventListener("fullscreenchange", () => {
+    const vp = document.querySelector(".voice-player");
+    if (!vp) return;
+
+    const fsEl = document.fullscreenElement;
+
+    // entering fullscreen: move player inside fullscreen element
+    if (fsEl) {
+      originalParent = vp.parentNode;
+      originalNext = vp.nextSibling;
+      fsEl.appendChild(vp);
+      vp.style.position = "absolute";
+      vp.style.left = "50%";
+      vp.style.bottom = "14px";
+      vp.style.transform = "translateX(-50%)";
+      vp.style.zIndex = "999999";
+      return;
+    }
+
+    // exiting fullscreen: restore player back to body
+    if (originalParent) {
+      if (originalNext && originalNext.parentNode === originalParent) {
+        originalParent.insertBefore(vp, originalNext);
+      } else {
+        originalParent.appendChild(vp);
+      }
+    }
+
+    vp.style.position = "fixed";
+    vp.style.left = "50%";
+    vp.style.bottom = "14px";
+    vp.style.transform = "translateX(-50%)";
+    vp.style.zIndex = "99999";
+  });
+}
+
 /* ==========================================================================
    1) RESPONSIVE HELPERS + SMALL UTILITIES
    ========================================================================== */
@@ -253,7 +503,7 @@ const SECTIONS = [
   { sectionId: "section-10", mapId: "map-10", legendId: "legend-10", title: "Landslide Echo-change Assessment", tilesetId: "midhunagsrt.73pn9tr7", voiceUrl: "voice/section-10.mp3" },
   { sectionId: "section-11", mapId: "map-11", legendId: "legend-11", title: "Land Surface Temperature", tilesetId: "midhunagsrt.au6p1i2a", voiceUrl: "voice/section-11.mp3" },
   { sectionId: "section-12", mapId: "map-12", legendId: "legend-12", title: "Land Use and Land Cover", geojsonUrl: "data/Boche_LULC_sir.geojson", colorBy: "Names", voiceUrl: "voice/section-12.mp3" },
- { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "voice/section-13.mp3" },
+  { sectionId: "section-13", mapId: "map-13", legendId: "legend-13", title: "Proposal for Pool Construction", tilesetId: "midhunagsrt.cbstqah7", voiceUrl: "voice/section-13.mp3" },
   { sectionId: "section-14", mapId: "map-14", legendId: "legend-14", title: "Annual Mean Precipitation", tilesetId: "midhunagsrt.8cdpyrn9", voiceUrl: "voice/section-14.mp3" },
   { sectionId: "section-15", mapId: "map-15", legendId: "legend-15", title: "Road Networks", geojsonUrl: "data/road.geojson", colorBy: "road_type_", voiceUrl: "voice/section-15.mp3" },
   { sectionId: "section-16", mapId: "map-16", legendId: "legend-16", title: "Site Suitability", styleUrl: "mapbox://styles/midhunagsrt/cmkrwnqup002o01s92iom8vil", voiceUrl: "voice/section-16.mp3" },
@@ -622,47 +872,44 @@ function getVoiceUrlForSection(section) {
 }
 
 const VOICE = {
-  audio: new Audio(),
-  enabled: true, // audio plays by default
+  audio: null,                 // ✅ audio comes from the global player
+  enabled: true,               // keep autoplay intent
   activeSectionId: null,
   pausedByYoutube: false,
 };
 
-VOICE.audio.preload = "auto";
-VOICE.audio.playsInline = true;
-
-function updateVoiceButtonsUI() {
-  document.querySelectorAll('[data-voice-btn="1"]').forEach((btn) => {
-    const isPlaying = !VOICE.audio.paused && !!VOICE.audio.src;
-    btn.innerHTML = isPlaying ? "⏸" : "▶";
-    btn.setAttribute("aria-label", isPlaying ? "Restart voiceover" : "Restart voiceover");
-    btn.title = isPlaying ? "Restart voiceover" : "Restart voiceover";
-  });
-}
 
 function pauseVoice({ reset = false } = {}) {
   clearVoiceReplayTimer();
+  if (!VOICE.audio) return;
+
   VOICE.audio.pause();
   if (reset) {
     try { VOICE.audio.currentTime = 0; } catch (_) {}
   }
-  updateVoiceButtonsUI();
+  syncVoicePlayerUI();
 }
+
 
 
 async function playVoice() {
   if (!VOICE.enabled) return;
+  if (!VOICE.audio) return;
 
   try {
     await VOICE.audio.play();
   } catch (_) {
-    // Autoplay may be blocked until user interaction; fail silently.
+    // autoplay may be blocked until user gesture
   }
-  updateVoiceButtonsUI();
+  syncVoicePlayerUI();
 }
+
 
 async function activateVoiceForSection(section) {
   if (!section) return;
+
+  createGlobalVoicePlayer();
+  setVoicePlayerTitleForSection(section);
 
   clearVoiceReplayTimer();
 
@@ -683,90 +930,18 @@ async function activateVoiceForSection(section) {
   try { VOICE.audio.currentTime = 0; } catch (_) {}
 
   if (VOICE.pausedByYoutube) {
-    updateVoiceButtonsUI();
+    syncVoicePlayerUI();
     return;
   }
 
   if (VOICE.enabled) await playVoice();
 }
-
-
-
-function toggleVoice() {
-  VOICE.enabled = true; // play/pause toggle (stays enabled)
-
-  if (!VOICE.audio.src) {
-    const s = SECTIONS.find((x) => x.sectionId === VOICE.activeSectionId) || SECTIONS[0];
-    activateVoiceForSection(s);
-    return;
-  }
-
-  if (VOICE.audio.paused) {
-    VOICE.pausedByYoutube = false;
-    playVoice();
-  } else {
-    pauseVoice({ reset: true });
-  }
-}
-
 function pauseVoiceForYoutube() {
   VOICE.pausedByYoutube = true;
   pauseVoice({ reset: false });
 }
 
-VOICE.audio.addEventListener("ended", () => {
-  updateVoiceButtonsUI();
-  clearVoiceReplayTimer();
 
-  const sectionIdAtEnd = VOICE.activeSectionId;
-  if (!VOICE.enabled || VOICE.pausedByYoutube || !sectionIdAtEnd) return;
-
-  VOICE_REPLAY_TIMER = setTimeout(async () => {
-    // ✅ Only replay if still on the same section and still allowed to play
-    if (!VOICE.enabled) return;
-    if (VOICE.pausedByYoutube) return;
-    if (VOICE.activeSectionId !== sectionIdAtEnd) return;
-
-    try { VOICE.audio.currentTime = 0; } catch (_) {}
-    await playVoice();
-  }, VOICE_GAP_MS);
-});
-
-class VoiceToggleControl {
-  onAdd(map) {
-    this.map = map;
-
-    const container = document.createElement("div");
-    container.className = "mapboxgl-ctrl voice-ctrl";
-
-    const group = document.createElement("div");
-    group.className = "mapboxgl-ctrl-group";
-    container.appendChild(group);
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.setAttribute("data-voice-btn", "1");
-    btn.setAttribute("aria-label", "Pause voiceover");
-    btn.title = "Pause voiceover";
-    btn.innerHTML = "⏸";
-    group.appendChild(btn);
-
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleVoice();
-    });
-
-    updateVoiceButtonsUI();
-    this.container = container;
-    return container;
-  }
-
-  onRemove() {
-    this.container?.remove();
-    this.map = null;
-  }
-}
 
 /* ==========================================================================
    6) NAVBAR SCROLLER + MENU BAR MODE (grouped)
@@ -906,6 +1081,10 @@ async function toggleOrtho(map, sectionInfo = {}) {
 
     map.__ortho = { enabled: false, sourceId: srcId, layerId };
     ORTHO_STATE_BY_SECTION.set(sectionId, false);
+    // ✅ Buildings: black dashed when ortho OFF
+    setBuildingFootprintColorForMap(map, "#000000");
+    setBuildingFootprintLegendColor(sectionId, "#000000");
+
     return false;
   }
 
@@ -935,6 +1114,10 @@ async function toggleOrtho(map, sectionInfo = {}) {
 
   map.__ortho = { enabled: true, sourceId: srcId, layerId };
   ORTHO_STATE_BY_SECTION.set(sectionId, true);
+  // ✅ Buildings: white dashed when ortho ON
+  setBuildingFootprintColorForMap(map, "#ffffff");
+  setBuildingFootprintLegendColor(sectionId, "#ffffff");
+
   return true;
 }
 
@@ -1898,6 +2081,13 @@ map.addLayer(poiLayer, beforeId);
       );
     }
 
+    // ✅ If ortho is currently ON for this section, make buildings white immediately
+    const currentSectionId = sectionInfo?.sectionId || ns;
+    if (ORTHO_STATE_BY_SECTION.get(currentSectionId)) {
+      setBuildingFootprintColorForMap(map, "#ffffff");
+    }
+
+
     const labelId = `extra-${ns}-building-label`;
   if (styleHasGlyphs(map)) {
   if (!map.getLayer(labelId)) {
@@ -1947,6 +2137,39 @@ map.addLayer(poiLayer, beforeId);
   }
 }
 
+
+function setBuildingFootprintColorForMap(map, color) {
+  try {
+    const ns = map.getContainer().id;
+    const outlineId = `extra-${ns}-building-outline`;
+    if (map.getLayer(outlineId)) {
+      map.setPaintProperty(outlineId, "line-color", color);
+    }
+  } catch (_) {}
+}
+
+function setBuildingFootprintLegendColor(sectionId, color) {
+  try {
+    const sec = SECTIONS.find((s) => s.sectionId === sectionId);
+    if (!sec) return;
+
+    const legendEl = document.getElementById(sec.legendId);
+    if (!legendEl) return;
+
+    // Find the legend row by label text and update its swatch
+    legendEl.querySelectorAll(".legend-item").forEach((row) => {
+      const labelEl = row.querySelector(".legend-label");
+      const label = (labelEl?.textContent || "").trim().toLowerCase();
+
+      if (label === "building footprint") {
+        const sw = row.querySelector(".legend-box-dash-swatch");
+        if (sw) sw.style.setProperty("--legend-color", color);
+      }
+    });
+  } catch (_) {}
+}
+
+
 /* ==========================================================================
    11) MAP CONTROLS (Fullscreen/Nav + Voice + Ortho) - grouped
    ========================================================================== */
@@ -1954,7 +2177,6 @@ map.addLayer(poiLayer, beforeId);
 function addControls(map, legendId, sectionInfo = {}) {
   map.addControl(new mapboxgl.FullscreenControl(), "top-right");
   map.addControl(new mapboxgl.NavigationControl(), "top-right");
-  map.addControl(new VoiceToggleControl(), "top-right");
   // ✅ Disable ortho control only for section-12
 if (sectionInfo?.sectionId !== "section-12") {
   map.addControl(new OrthoToggleControl(sectionInfo), "top-right");
@@ -2160,6 +2382,8 @@ async function ensureMapForIndex(idx) {
 function setActiveSectionByIndex(nextIdx) {
   if (nextIdx === activeSectionIndex || nextIdx < 0) return;
   activeSectionIndex = nextIdx;
+  document.body.dataset.activeSection = SECTIONS[nextIdx]?.sectionId || "";
+
 
   const keep = new Set();
   for (let i = nextIdx - ACTIVE_WINDOW; i <= nextIdx + ACTIVE_WINDOW; i++) {
@@ -2858,6 +3082,7 @@ const mobileTotalBig = mobileTotal.querySelector("#lulc12MobileTotalBig");
     return null;
   }
 
+
   function bindPieEvents() {
     const onMove = (ev) => {
       const rect = canvas.getBoundingClientRect();
@@ -3031,6 +3256,9 @@ const mobileTotalBig = mobileTotal.querySelector("#lulc12MobileTotalBig");
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  createGlobalVoicePlayer();
+  bindVoicePlayerFullscreenMover();
+
   initNavbarScroller(".map-list", "scroll-left", "scroll-right");
   initHeroMenuToggle();
 
@@ -3040,5 +3268,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initLegendHideWhenCardTextVisibleOnSmall(); // ✅ add this
   initHeroVideoController();
   initHeroVoiceoverSyncWithVideo();
+  bindHeroPlayerVisibility();
 });
 
