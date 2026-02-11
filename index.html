@@ -14,7 +14,7 @@
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style1.css" />
 </head>
 
 <body>
@@ -60,6 +60,7 @@
         <ul class="map-list d-flex flex-row align-items-center justify-content-start">
             <li><a href="#section-01">Master plan</a></li>
             <li><a href="#section-12">Land Use and Land Cover</a></li>
+            <li><a href="#section-24">Watershed and Streams</a></li>
             <li><a href="#section-02">Average Wind Speed</a></li>
             <li><a href="#section-03">Contours</a></li>
             <li><a href="#section-04">Forest Carbon Stock Distribution</a></li>
@@ -70,7 +71,7 @@
             <li><a href="#section-09">Annual Mean Relative Humidity</a></li>
             <li><a href="#section-10">Landslide Echo-change Assessment</a></li>
             <li><a href="#section-11">Land Surface Temperature</a></li>
-            
+
             <li><a href="#section-13">Proposal for Pool Construction</a></li>
             <li><a href="#section-14">Annual Mean Precipitation</a></li>
             <li><a href="#section-15">Road Networks</a></li>
@@ -180,7 +181,7 @@
 
 
 
-        <!-- LULC start -->
+    <!-- LULC start -->
     <section id="section-12" class="story-section">
         <div class="story-map-block">
             <div id="map-12" class="map-container" data-legend="legend-12" data-tileset="midhunagsrt.bnq42xt6"></div>
@@ -259,8 +260,89 @@
     <!-- LULC end -->
 
 
+<!-- watershed -->
+     <section id="section-24" class="story-section">
+        <div class="story-map-block">
+            <div id="map-24" class="map-container" data-legend="legend-24" data-tileset="midhunagsrt.bnq42xt6"></div>
 
-    
+            <div class="map-sidebar">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Watershed and Streams</h5>
+                        <p class="card-text">
+
+
+                            <!-- ✅ image + video placeholders (side-by-side) -->
+                        <div class="sidebar-media">
+                            <!-- YOUTUBE (was Image Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 1">
+                            </div>
+
+                            <!-- YOUTUBE (was Video Placeholder) -->
+                            <div class="media-box media-youtube"
+                                data-youtube="https://www.youtube.com/watch?v=yU6CIoGDY2Q&t=88s"
+                                aria-label="YouTube video 2">
+                            </div>
+                        </div>
+
+                        <!-- your text content (part 2 continues after media) -->
+                        <p>
+                            <strong>This map illustrates the watershed structure and stream order hierarchy across the
+                                boCHE 1000-acre estate.</strong> The purpose is straightforward: to understand how water
+                            naturally collects, flows, and concentrates, and to identify zones that are suitable for
+                            development versus zones that require protection or water sensitive design.
+                            <br><br>
+                            From the map, the estate shows a well-defined drainage system:
+                            <br>
+                        <ul>
+                            <li><strong>Lower-order streams (1st 2nd order) dominate the upper slopes and ridge
+                                    areas</strong>, representing small seasonal flow paths that respond quickly to
+                                rainfall.</li>
+                            <li><strong>Moderate-order streams (3rd 4th order) form along the mid-slopes and central
+                                    valleys</strong>, indicating zones of sustained runoff and higher moisture
+                                influence.</li>
+                            <li><strong>Higher-order streams (5th order) occur where multiple channels
+                                    converge</strong>, marking major drainage corridors that carry larger volumes of
+                                water.</li>
+                        </ul>
+                        <br>
+                        <strong>Design action:</strong> Keep permanent structures, roads, and utilities away from
+                        higher-order stream corridors, use lower-order zones for controlled development with proper
+                        drainage, and treat major stream paths as blue green infrastructure zones for water
+                        conservation, flood control, and ecological stability.
+                        </p>
+
+                        </p>
+                        <div id="legend-24" class="legend hidden">
+                            <!-- <h6>Legend</h6> -->
+                            <div class="legend-content">Loading…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            Tip: click the fullscreen button on the map to enable scroll-zoom. When not in fullscreen,
+                            scroll-zoom is disabled so page scrolling stays smooth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="map-contents">
+            <p class="styled-paragraph">
+            </p>
+        </div>
+    </section>
+
+    <!-- watershed -->
+
     <!-- Average_Wind_Speed_Layout -->
 
     <section id="section-02" class="story-section" data-voice="images/section-03.mp3">
@@ -1972,7 +2054,8 @@
     <!-- Wayanad Historical Landslide end -->
 
 
-    <script src="script.js"></script>
+
+    <script src="script1.js"></script>
 </body>
 
 </html>

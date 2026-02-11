@@ -472,6 +472,15 @@ const CUSTOM_LEGENDS = {
     { color: "#ef0e0e", label: "Landslide Path" },
     { color: "#5d1605", label: "boCHE 1000 Acre Boundary" },
   ],
+  "Watershed and Streams": [
+    { color: "rgba(66, 165, 245, 0.30)", label: "Watershed", type: "box" },
+      { color: "rgba(0, 188, 212, 0.95)", label: "Stream", type: "line" },
+      { color: "#bbdefb", label: "Stream Order 1", type: "line" },
+      { color: "#64b5f6", label: "Stream Order 2", type: "line" },
+      { color: "#1e88e5", label: "Stream Order 3", type: "line" },
+      { color: "#1565c0", label: "Stream Order 4", type: "line" },
+      { color: "#0d47a1", label: "Stream Order 5", type: "line" }
+  ],
 };
 
 // GeoJSON color rules
@@ -514,6 +523,34 @@ const SECTIONS = [
   { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5", voiceUrl: "voice/section-21.mp3" },
   { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg", voiceUrl: "voice/section-22.mp3" },
   { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r", defaultZoom: 10.5, voiceUrl: "voice/section-23.mp3" },
+  {
+  sectionId: "section-24",
+  mapId: "map-24",
+  legendId: "legend-24",
+  title: "Watershed and Streams",
+  voiceUrl: "voice/section-24.mp3",
+
+  // ✅ multiple overlays
+  geojsonOverlays: [
+    {
+      id: "watershed",
+      url: "data/boche_watershed.geojson",
+      type: "fill",
+    },
+    {
+      id: "stream",
+      url: "data/boche_Stream.geojson",
+      type: "line",
+    },
+    {
+      id: "stream_order",
+      url: "data/boche_Stream_order_1_5.geojson",
+      type: "line",
+    },
+  ],
+},
+
+
 ];
 
 /* ==========================================================================
@@ -573,6 +610,10 @@ const swatchHtml = (item) => {
   if (t === "box-dash" || t === "building-footprint") {
     return `<span class="legend-box-dash-swatch" style="--legend-color:${safeHtml(color)}"></span>`;
   }
+  if (t === "fill") {
+  return `<span class="legend-swatch" style="background:${safeHtml(color)}; opacity:0.55;"></span>`;
+}
+
 
   // default box
   return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
@@ -2357,20 +2398,29 @@ async function ensureMapForIndex(idx) {
           isVector: false,
           tilejson: null,
         });
-      } else if (s.geojsonUrl) {
-        await addSectionGeojsonOverlay(map, {
-          title: s.title,
-          geojsonUrl: s.geojsonUrl,
-          legendId: s.legendId,
-          colorBy: s.colorBy,
-        });
-      } else {
+      }  else if (s.geojsonOverlays && Array.isArray(s.geojsonOverlays)) {
+  await addMultiGeojsonOverlay(map, {
+    title: s.title,
+    legendId: s.legendId,
+    overlays: s.geojsonOverlays,
+  });
+} else if (s.geojsonUrl) {
+  await addSectionGeojsonOverlay(map, {
+    title: s.title,
+    geojsonUrl: s.geojsonUrl,
+    legendId: s.legendId,
+    colorBy: s.colorBy,
+  });
+}
+ else {
         await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
       }
 
       if (s.sectionId === "section-12"){
         initSection12LulcGeojsonDashboard(map,s)
       }
+
+
       resolve(map);
     });
   });
@@ -3249,6 +3299,97 @@ const mobileTotalBig = mobileTotal.querySelector("#lulc12MobileTotalBig");
   });
 }
 
+// ---------------------------section-24--------------------------
+async function addMultiGeojsonOverlay(map, { title, legendId, overlays = [] }) {
+  const legendEl = document.getElementById(legendId);
+
+  try {
+    // Use normal legend pipeline (CUSTOM_LEGENDS -> updateLegend)
+    updateLegend(legendEl, { title, tilesetId: null, isVector: false, tilejson: null });
+
+    const beforeId =
+      safeBeforeId(map, map.__extraBottomLayerId) || findFirstSymbolLayerId(map);
+
+    const ns = map.getContainer().id;
+
+    for (const o of overlays) {
+      const key = `${ns}-${tilesetKeySafe(title)}-${tilesetKeySafe(o.id || o.url)}`;
+      const sourceId = `section-mgj-src-${key}`;
+
+      const gj = await fetchGeojsonCached(o.url);
+      if (!map.getSource(sourceId)) map.addSource(sourceId, { type: "geojson", data: gj });
+
+      // --- Watershed polygon ---
+      if (o.type === "fill") {
+        const fillId = `section-mgj-fill-${key}`;
+        const lineId = `section-mgj-outline-${key}`;
+
+        if (!map.getLayer(fillId)) {
+          map.addLayer(
+            {
+              id: fillId,
+              type: "fill",
+              source: sourceId,
+              paint: {
+                "fill-color": "#4aa3ff",
+                "fill-opacity": 0.18,
+              },
+            },
+            beforeId
+          );
+        }
+
+        if (!map.getLayer(lineId)) {
+          map.addLayer(
+            {
+              id: lineId,
+              type: "line",
+              source: sourceId,
+              layout: { "line-join": "round", "line-cap": "round" },
+              paint: {
+                "line-color": "#4aa3ff",
+                "line-width": 2,
+                "line-opacity": 0.85,
+              },
+            },
+            beforeId
+          );
+        }
+      }
+
+      // --- Streams ---
+      if (o.type === "line") {
+        const lineId = `section-mgj-line-${key}`;
+
+        // Different styling depending on which stream file
+        const isOrder = String(o.id || "").toLowerCase().includes("order");
+
+        if (!map.getLayer(lineId)) {
+          map.addLayer(
+            {
+              id: lineId,
+              type: "line",
+              source: sourceId,
+              layout: { "line-join": "round", "line-cap": "round" },
+              paint: {
+                "line-color": isOrder ? "#005eff" : "#00c2ff",
+                "line-width": isOrder
+                  ? ["interpolate", ["linear"], ["zoom"], 10, 1.2, 14, 2.2, 18, 3.2]
+                  : ["interpolate", ["linear"], ["zoom"], 10, 1.0, 14, 2.0, 18, 3.0],
+                "line-opacity": 0.95,
+              },
+            },
+            beforeId
+          );
+        }
+      }
+    }
+  } catch (error) {
+    console.error(error);
+    updateLegend(legendEl, { title, error });
+  }
+}
+
 
 
 /* ==========================================================================
@@ -3268,6 +3409,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initLegendHideWhenCardTextVisibleOnSmall(); // ✅ add this
   initHeroVideoController();
   initHeroVoiceoverSyncWithVideo();
-  bindHeroPlayerVisibility();
 });
 
