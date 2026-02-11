@@ -15,6 +15,20 @@ const SMALL_CENTER = [76.12402, 11.52985];
 const SMALL_ZOOM = 12.5;
 const VOICE_GAP_MS = 5000;
 let VOICE_REPLAY_TIMER = null;
+
+
+
+let FS_TRANSITION_UNTIL = 0;
+
+function isFullscreenTransitioning() {
+  return isSmallScreen() && Date.now() < FS_TRANSITION_UNTIL;
+}
+
+// mark a short window whenever fullscreen changes
+document.addEventListener("fullscreenchange", () => {
+  if (isSmallScreen()) FS_TRANSITION_UNTIL = Date.now() + 900; // ~0.9s is enough
+});
+
 const VOICE_PLAYER = {
   el: null,
   audio: null,
@@ -386,14 +400,20 @@ const CUSTOM_LEGENDS = {
     { color: "#5d1605", label: "boCHE 1000 Acre Boundary" },
   ],
   "Watershed and Streams": [
-    { color: "rgba(66, 165, 245, 0.30)", label: "Watershed", type: "box" },
-      { color: "rgba(0, 188, 212, 0.95)", label: "Stream", type: "line" },
-      { color: "#bbdefb", label: "Stream Order 1", type: "line" },
-      { color: "#64b5f6", label: "Stream Order 2", type: "line" },
-      { color: "#1e88e5", label: "Stream Order 3", type: "line" },
-      { color: "#1565c0", label: "Stream Order 4", type: "line" },
-      { color: "#0d47a1", label: "Stream Order 5", type: "line" }
-  ],
+  { color: "rgba(66, 165, 245, 0.70)", label: "Watershed", type: "box-outline" },
+
+  // ✅ add these
+  { color: "#ff9800", label: "Check Dam", type: "box-outline" },
+  { color: "#2196f3", label: "Pond", type: "box-outline" },
+
+  { color: "rgba(108, 12, 218, 1)", label: "Stream", type: "line" },
+  { color: "#FFD600", label: "Stream Order 1", type: "line" },
+  { color: "#00E5FF", label: "Stream Order 2", type: "line" },
+  { color: "#7C4DFF", label: "Stream Order 3", type: "line" },
+  { color: "#76FF03", label: "Stream Order 4", type: "line" },
+  { color: "#FF3D00", label: "Stream Order 5", type: "line" },
+],
+
 };
 const ROAD_TYPE_COLORS = {
   "Primary Road": "#9ca3af",
@@ -431,30 +451,24 @@ const SECTIONS = [
   { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5", voiceUrl: "voice/section-21.mp3" },
   { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg", voiceUrl: "voice/section-22.mp3" },
   { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r", defaultZoom: 10.5, voiceUrl: "voice/section-23.mp3" },
-  {
+{
   sectionId: "section-24",
   mapId: "map-24",
   legendId: "legend-24",
   title: "Watershed and Streams",
   voiceUrl: "voice/section-24.mp3",
   geojsonOverlays: [
-    {
-      id: "watershed",
-      url: "data/boche_watershed.geojson",
-      type: "fill",
-    },
-    {
-      id: "stream",
-      url: "data/boche_Stream.geojson",
-      type: "line",
-    },
-    {
-      id: "stream_order",
-      url: "data/boche_Stream_order_1_5.geojson",
-      type: "line",
-    },
+    { id: "watershed", url: "data/boche_watershed.geojson", type: "fill" },
+    { id: "stream", url: "data/boche_Stream.geojson", type: "line" },
+    { id: "stream_order", url: "data/boche_Stream_order_1_5.geojson", type: "line" },
+
+    // ✅ new
+    { id: "river", url: "data/river.geojson", type: "line" },
+    { id: "check_dam", url: "data/boche_Check_dam.geojson", type: "fill" },
+    { id: "pond", url: "data/boche_Pond.geojson", type: "fill" },
   ],
 },
+
 ];
 async function fetchTilejson(tilesetId) {
   const url = `https://api.mapbox.com/v4/${tilesetId}.json?access_token=${mapboxgl.accessToken}`;
@@ -500,6 +514,10 @@ const swatchHtml = (item) => {
   if (t === "fill") {
   return `<span class="legend-swatch" style="background:${safeHtml(color)}; opacity:0.55;"></span>`;
 }
+if (t === "box-outline") {
+  return `<span class="legend-box-outline-swatch" style="--legend-fill:${safeHtml(color)}"></span>`;
+}
+
   return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
 };
   const html = `
@@ -650,6 +668,7 @@ function initLegendObserver() {
   }
   const observer = new IntersectionObserver(
     (entries) => {
+      if (isFullscreenTransitioning()) return;
       for (const entry of entries) {
         ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
       }
@@ -2706,7 +2725,7 @@ async function addMultiGeojsonOverlay(map, { title, legendId, overlays = [] }) {
               source: sourceId,
               paint: {
                 "fill-color": "#4aa3ff",
-                "fill-opacity": 0.18,
+                "fill-opacity": 0.5,
               },
             },
             beforeId
@@ -2720,8 +2739,8 @@ async function addMultiGeojsonOverlay(map, { title, legendId, overlays = [] }) {
               source: sourceId,
               layout: { "line-join": "round", "line-cap": "round" },
               paint: {
-                "line-color": "#4aa3ff",
-                "line-width": 2,
+                "line-color": "#000000",
+                "line-width": 1,
                 "line-opacity": 0.85,
               },
             },
@@ -2729,28 +2748,68 @@ async function addMultiGeojsonOverlay(map, { title, legendId, overlays = [] }) {
           );
         }
       }
-      if (o.type === "line") {
-        const lineId = `section-mgj-line-${key}`;
-        const isOrder = String(o.id || "").toLowerCase().includes("order");
-        if (!map.getLayer(lineId)) {
-          map.addLayer(
-            {
-              id: lineId,
-              type: "line",
-              source: sourceId,
-              layout: { "line-join": "round", "line-cap": "round" },
-              paint: {
-                "line-color": isOrder ? "#005eff" : "#00c2ff",
-                "line-width": isOrder
-                  ? ["interpolate", ["linear"], ["zoom"], 10, 1.2, 14, 2.2, 18, 3.2]
-                  : ["interpolate", ["linear"], ["zoom"], 10, 1.0, 14, 2.0, 18, 3.0],
-                "line-opacity": 0.95,
-              },
-            },
-            beforeId
-          );
-        }
-      }
+if (o.type === "line") {
+  const lineId = `section-mgj-line-${key}`;
+
+  const idLower = String(o.id || "").toLowerCase();
+  const isOrder = idLower.includes("order");
+  const isRiver = idLower === "river";
+  const isStream = idLower === "stream";
+
+  if (!map.getLayer(lineId)) {
+    map.addLayer(
+      {
+        id: lineId,
+        type: "line",
+        source: sourceId,
+        layout: {
+          "line-join": "round",
+          "line-cap": "round",
+        },
+        paint: {
+          // ----- COLORS -----
+          "line-color": isOrder
+            ? [
+                "match",
+                ["to-number", ["get", "grid_code"]],
+                5, "#fff32d",
+                6, "#1feddb",
+                7, "#5c05d5",
+                8, "#db38f4",
+                9, "#f22d11",
+                "#000000"
+              ]
+            : isRiver
+              ? "rgb(13, 115, 210)"     // river (thick)
+              : isStream
+                ? "rgba(108, 12, 218, 1)"     // stream (thin)
+                : "rgba(108, 12, 218, 1)",   // fallback
+
+          // ----- WIDTHS -----
+          "line-width": isRiver
+            // ✅ VERY THICK: looks like polygon ribbon
+            ? ["interpolate", ["linear"], ["zoom"],
+                10, 2,
+                12, 3,
+                14, 5,
+                16, 6,
+                18, 7
+              ]
+            : isOrder
+              ? ["interpolate", ["linear"], ["zoom"], 10, 0.8, 14, 1.8, 18, 2.2]
+              : ["interpolate", ["linear"], ["zoom"], 10, 0.4, 14, 0.8, 18, 2.2],
+
+          "line-opacity": 1,
+
+          // optional (nice for thick river edges)
+          "line-blur": 0,
+        },
+      },
+      beforeId
+    );
+  }
+}
+
     }
   } catch (error) {
     console.error(error);

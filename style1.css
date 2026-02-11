@@ -1297,3 +1297,12 @@ body:not(.hero-in-view)[data-active-section^="section-"] .voice-player {
   display: flex !important;
 }
 .voice-player { display: none !important; }
+.legend-box-outline-swatch{
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--legend-fill, #888);
+  border: 2px solid #000;
+  box-sizing: border-box;
+  display: inline-block;
+}
