@@ -2415,12 +2415,9 @@ async function ensureMapForIndex(idx) {
  else {
         await addTilesetOverlay(map, { title: s.title, tilesetId: s.tilesetId, legendId: s.legendId });
       }
-
       if (s.sectionId === "section-12"){
         initSection12LulcGeojsonDashboard(map,s)
       }
-
-
       resolve(map);
     });
   });
@@ -2536,7 +2533,6 @@ function initHeroVoiceoverSyncWithVideo() {
 
   obs.observe(hero);
 }
-
 
 // hero video autoplay
 
@@ -3338,7 +3334,6 @@ async function addMultiGeojsonOverlay(map, { title, legendId, overlays = [] }) {
             beforeId
           );
         }
-
         if (!map.getLayer(lineId)) {
           map.addLayer(
             {
@@ -3410,4 +3405,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroVideoController();
   initHeroVoiceoverSyncWithVideo();
 });
+
+
+
+
 

@@ -24,7 +24,6 @@ function isFullscreenTransitioning() {
   return isSmallScreen() && Date.now() < FS_TRANSITION_UNTIL;
 }
 
-// mark a short window whenever fullscreen changes
 document.addEventListener("fullscreenchange", () => {
   if (isSmallScreen()) FS_TRANSITION_UNTIL = Date.now() + 900; // ~0.9s is enough
 });
@@ -451,7 +450,7 @@ const SECTIONS = [
   { sectionId: "section-21", mapId: "map-21", legendId: "legend-21", title: "Total Carbon Stock Distribution", tilesetId: "midhunagsrt.axy92kt5", voiceUrl: "voice/section-21.mp3" },
   { sectionId: "section-22", mapId: "map-22", legendId: "legend-22", title: "Topographic Wetness Index (TWI)", tilesetId: "midhunagsrt.60lwcxlg", voiceUrl: "voice/section-22.mp3" },
   { sectionId: "section-23", mapId: "map-23", legendId: "legend-23", title: "Wayanad Historical Landslide", styleUrl: "mapbox://styles/midhunagsrt/cmkrws2el001d01sh77ouf10r", defaultZoom: 10.5, voiceUrl: "voice/section-23.mp3" },
-{
+  {
   sectionId: "section-24",
   mapId: "map-24",
   legendId: "legend-24",
@@ -462,12 +461,11 @@ const SECTIONS = [
     { id: "stream", url: "data/boche_Stream.geojson", type: "line" },
     { id: "stream_order", url: "data/boche_Stream_order_1_5.geojson", type: "line" },
 
-    // ✅ new
     { id: "river", url: "data/river.geojson", type: "line" },
     { id: "check_dam", url: "data/boche_Check_dam.geojson", type: "fill" },
     { id: "pond", url: "data/boche_Pond.geojson", type: "fill" },
   ],
-},
+  },
 
 ];
 async function fetchTilejson(tilesetId) {
@@ -513,13 +511,12 @@ const swatchHtml = (item) => {
   }
   if (t === "fill") {
   return `<span class="legend-swatch" style="background:${safeHtml(color)}; opacity:0.55;"></span>`;
-}
-if (t === "box-outline") {
-  return `<span class="legend-box-outline-swatch" style="--legend-fill:${safeHtml(color)}"></span>`;
-}
-
-  return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
-};
+  }
+  if (t === "box-outline") {
+    return `<span class="legend-box-outline-swatch" style="--legend-fill:${safeHtml(color)}"></span>`;
+  }
+    return `<span class="legend-swatch" style="background:${safeHtml(color)}"></span>`;
+  };
   const html = `
     <div class="legend-items">
       ${legendItems
@@ -545,6 +542,7 @@ function legendTypeRank(item) {
   if (t === "line") return 2;
   return 1;
 }
+
 function sortLegendItems(items) {
   const arr = [...(items || [])];
   const isBoundary = (it) => {
@@ -783,10 +781,8 @@ async function resumeAfterTab() {
   } else {
     syncVoicePlayerUI();
   }
-
   VOICE.wasPlayingBeforeTabHide = false;
 }
-
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseForTab();
@@ -842,7 +838,6 @@ if (VOICE.pausedByYoutube) {
 
 if (VOICE.enabled) {
   VOICE_START_TIMER = setTimeout(async () => {
-    // ✅ safety checks: don’t play if user moved away / paused / youtube paused
     if (!VOICE.enabled) return;
     if (VOICE.pausedByYoutube) return;
     if (VOICE.activeSectionId !== nextSectionId) return;
@@ -938,6 +933,7 @@ function initHeroMenuToggle() {
   }, { passive: true });
 setMode("bottom");
 }
+
 const ORTHO_TILESET_ID = "midhunagsrt.bnq42xt6";
 const ORTHO_STATE_BY_SECTION = new Map();
 async function toggleOrtho(map, sectionInfo = {}) {
@@ -2286,7 +2282,9 @@ function ensureSection12LegendHiddenForever() {
   const el = document.getElementById("legend-12");
   if (el) el.classList.add("hidden");
 }
+
 function initSection12LulcGeojsonDashboard(map, sectionInfo) {
+  const ROAD_LENGTH_SQM = 40.87
   if (!map || sectionInfo?.sectionId !== "section-12") return;
   ensureSection12LegendHiddenForever();
   const mapEl = map.getContainer();
@@ -2379,11 +2377,21 @@ const mobileTotalBig = mobileTotal.querySelector("#lulc12MobileTotalBig");
     const body = rows
       .map((r) => {
         const isActive = activeClass && r.name === activeClass;
-        return `<tr data-cls="${safeHtml(r.name)}" class="${isActive ? "active" : ""}">
-          <td>${safeHtml(r.name)}</td>
-          <td>${safeHtml(formatSqm(r.sqm))}</td>
-          <td>${safeHtml(formatAcres(r.acres))}</td>
-        </tr>`;
+return `<tr data-cls="${safeHtml(r.name)}" class="${isActive ? "active" : ""}">
+  <td>${safeHtml(r.name)}</td>
+
+  <td>
+    ${safeHtml(formatSqm(r.sqm))}
+    ${
+      String(r.name).trim().toLowerCase() === "road"
+        ? `<div class="lulc-road-length">Length : ${safeHtml(formatSqm(ROAD_LENGTH_SQM))} sq m</div>`
+        : ""
+    }
+  </td>
+
+  <td>${safeHtml(formatAcres(r.acres))}</td>
+</tr>`;
+
       })
       .join("");
     tableInner.innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
