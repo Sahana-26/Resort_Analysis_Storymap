@@ -16,8 +16,6 @@ const SMALL_ZOOM = 12.5;
 const VOICE_GAP_MS = 5000;
 let VOICE_REPLAY_TIMER = null;
 
-
-
 let FS_TRANSITION_UNTIL = 0;
 
 function isFullscreenTransitioning() {
@@ -57,6 +55,7 @@ function fmtTime(sec) {
   const s = Math.floor(sec % 60);
   return `${m}:${String(s).padStart(2, "0")}`;
 }
+
 (function bindHeroPlayerVisibility(){
   const hero = document.querySelector(".hero");
   if (!hero) return;
@@ -65,6 +64,7 @@ function fmtTime(sec) {
   }, { threshold: [0, 0.2, 0.4] });
   obs.observe(hero);
 })();
+
 function syncVoicePlayerUI() {
   if (!VOICE_PLAYER.el || !VOICE?.audio) return;
   const a = VOICE.audio;
@@ -82,6 +82,7 @@ function syncVoicePlayerUI() {
     VOICE_PLAYER.range.style.setProperty("--vp-pct", `${pct}%`);
   }
 }
+
 function bindVoiceEndedReplayHandler() {
   if (!VOICE.audio || VOICE.audio.__endedBound) return;
   VOICE.audio.__endedBound = true;
@@ -99,12 +100,14 @@ function bindVoiceEndedReplayHandler() {
     }, VOICE_GAP_MS);
   });
 }
+
 function setVoicePlayerTitleForSection(section) {
   if (!VOICE_PLAYER.titleEl) return;
   const t = section?.title ? `${section.title} — Voiceover` : "Voiceover";
   VOICE_PLAYER.titleEl.textContent = t;
   VOICE_PLAYER.titleEl.title = t;
 }
+
 function createGlobalVoicePlayer() {
   if (VOICE_PLAYER.el) return;
   const el = document.createElement("div");
@@ -190,6 +193,7 @@ VOICE.audio.addEventListener("pause", syncVoicePlayerUI);
   });
   syncVoicePlayerUI();
 }
+
 function bindVoicePlayerFullscreenMover() {
   if (document.__vpFsBound) return;
   document.__vpFsBound = true;
@@ -224,9 +228,11 @@ function bindVoicePlayerFullscreenMover() {
     vp.style.zIndex = "99999";
   });
 }
+
 function isLaptopView() {
   return window.matchMedia("(min-width: 992px)").matches;
 }
+
 function isSmallScreen() {
   return !isLaptopView();
 }
@@ -481,15 +487,18 @@ async function fetchTilejsonCached(tilesetId) {
   TILEJSON_CACHE.set(tilesetId, tj);
   return tj;
 }
+
 function tilesetLooksVector(tilejson) {
   if (Array.isArray(tilejson.vector_layers) && tilejson.vector_layers.length) return true;
   if (tilejson.format && String(tilejson.format).toLowerCase() === "pbf") return true;
   if (Array.isArray(tilejson.tiles) && tilejson.tiles.some((t) => String(t).includes("vector.pbf"))) return true;
   return false;
 }
+
 function getCustomLegendItems(title) {
   return CUSTOM_LEGENDS[title] || null;
 }
+
 function renderLegendItemsHtml(legendItems) {
   const itemsPerCol = 6;
   const colCount = Math.max(1, Math.ceil(legendItems.length / itemsPerCol));
@@ -533,9 +542,11 @@ const swatchHtml = (item) => {
   `;
   return { html, legendWidth };
 }
+
 function normLegendLabel(s) {
   return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
+
 function legendTypeRank(item) {
   const t = String(item?.type || "").toLowerCase();
   if (t === "line-dash" || t === "dash" || t === "line-safari") return 3;
@@ -559,6 +570,7 @@ function sortLegendItems(items) {
   });
   return [...boundaryItems, ...rest];
 }
+
 function mergeLegendItems(baseItems, extraItems) {
   const out = [];
   const seen = new Set();
@@ -571,6 +583,7 @@ function mergeLegendItems(baseItems, extraItems) {
   }
   return out;
 }
+
 function updateLegend(legendEl, opts) {
   if (!legendEl) return;
   const contentEl = legendEl.querySelector(".legend-content");
@@ -2038,7 +2051,7 @@ function initLazyMaps() {
 let HERO_AUDIO = null;
 const HERO_VOICE_START_DELAY_MS = 3000; // 3s gap
 let HERO_VOICE_TIMER = null;
-let HERO_VISIBLE = false;               // ✅ single source of truth
+let HERO_VISIBLE = false;               
 
 function clearHeroVoiceTimer() {
   if (HERO_VOICE_TIMER) {

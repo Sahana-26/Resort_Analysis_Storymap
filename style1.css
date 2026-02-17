@@ -1297,6 +1297,7 @@ body:not(.hero-in-view)[data-active-section^="section-"] .voice-player {
   display: flex !important;
 }
 .voice-player { display: none !important; }
+
 .legend-box-outline-swatch{
   width: 14px;
   height: 14px;
