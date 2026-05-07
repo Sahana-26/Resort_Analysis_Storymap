@@ -1111,14 +1111,14 @@ body.menu-bottom-on{
 .map-container:fullscreen #map-12 .lulc12-total,
 #map-12:fullscreen .lulc12-total{
   position: sticky;
-  top: 54px;      /* adjust if your title height differs */
+  top: 54px;
   z-index: 4;
   background: rgba(255,255,255,0.96);
 }
 .map-container:fullscreen #map-12 .lulc12-pie,
 #map-12:fullscreen .lulc12-pie{
   position: sticky;
-  top: 150px;     /* adjust if needed */
+  top: 150px;
   z-index: 3;
   background: rgba(255,255,255,0.96);
 }

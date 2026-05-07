@@ -1,10 +1,3 @@
-actually i made all the changes u have specfied but the pie chart is still not showing on fullscreen, let us actualy ignore that for now, also remove the present legend of section-12, i have shared you a reference image which contains dashboard on the right and bottom section along with the map on the left side, similarly only for section-12 i.e Land use and Land Cover, in my screenshot whatever is there on the right panel add it on the left panel of section-12, i.e first display the total area(1024.72 acres)(highlight this with big font size and styling), below that add the pie chart(similar to what we are using now, so when user clicks on Adventure Spot on the pie chart only the Adventure spot polygon should highlight), below the pie chart add the legend, then add a horizontal div section and display the complete attribute table of the data in the horizontal table format
-these should also display in the full screen 
-
-
-explain what u have understood by this prompt if corrections are there i will suggest and provide u the existing script code of mine after which u can add above features to my script code 
-
-
 table content : 
 Sl. No.	Specific Land Use Feature	Land Use Category	Area (Sq. m)	Area (Acres)	Percentage of Total Area (%)
 1	Adventure Spot	Built-up	22,340.26	5.52	0.54
@@ -27,12 +20,7 @@ Grand Total	4,146,913.81	1,024.72	100
 
 
 
-let use do one thing, lets remove all the extra code related to Land use and Land Cover i.e fetchig values from mapbox vector tileset, showing popup, pie chart, calculating total area, etc
 
-and add a geojson layer(data/LULC.geojson), for each polygon provide color based on the "Names" column( i will give color codes), and add onclick popup function to this data only and for pie chart and attribute table also use the attribute table of this geojson data only 
-A layout like the reference: right panel + bottom table, but in your site you want it “moved to left”?
-yes as i shared the image which has right panel but i need left panel
-color codes:
 | Adventure Spot  | Golden yellow                        | #F1C511           |
 | Bird Sanctuary  | Teal / turquoise                     | #4CB6AC           |
 | Building        | Light gray                           | #BEBEBE           |
@@ -49,24 +37,3 @@ color codes:
 | Tea             | Leaf green                           | #45A149           |
 | Tea Factory     | Orange                               | #E67F22           |
 | Water Storage   | Navy blue                            | #0A316C           |
-use same color codes for pond 1 pond 2..... similarly for pool 1 pool 2 and other attributes
-
-now i will provide my html code 
-understand this first in the next prompt i will give my full existing css and js code 
-
-
-yes all the functionalities are completely working, this is how the dashboard is looking, 
-updates: let the legend items be be divided into 2 sections(6 on left and 6 on right) so more legends will be visible, 
-also donot display left panel in any view except for laptop,i.e donot display in tab or mobile view, also as shown in the 2nd image the left panel is sticked at the top creating empty space so only in the fullscreen increase the height so that all legends will be shown in the single line as a list so the space covers and looks like a real dashboard
-
-
-
-
-this is the zip file of layout storymap created with html,css,js and mapbox. study the complete zip folder and do the following, remove the repeated code or functions and also in the css file combine the style if style is applied multiple times and if it is creating overlaps, also in the js code combine functions if they are doing the same task, donot remove any functionality,
-issues to be corrected : as shown in the image this is how the dashboard is looking, 
-updates: let the legend items be be divided into 2 sections(6 on left and 6 on right) so more legends will be visible, 
-also donot display left panel in any view except for laptop,i.e donot display in tab or mobile view, also as shown in the 2nd image the left panel is sticked at the top creating empty space so only in the fullscreen increase the height so that all legends will be shown in the single line as a list so the space covers and looks like a real dashboard
-also when showing the attribute table combine rows with same "Names", and provide interaction to the tabel also, when the user clicks on any row corresponding polygon should highlight
-
-also adjust the map-list menu-bar style code, it should be fixed at the bottom when hero-video displayed but later when user scrolls to section it should be fixed at the top, and also when user is in front page(hero-video) and clicks any section button from the map-list then it is navigating to that section right, there also the nav-bar should be fixed at the top
-provide complete corrected zip file

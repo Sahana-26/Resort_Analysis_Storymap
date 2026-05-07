@@ -1,5 +1,5 @@
 mapboxgl.accessToken =
-  "pk.eyJ1IjoibWlkaHVuYWdzcnQiLCJhIjoiY2xvZDltY29jMDRmeDJqbWxzMjA1bXo0dCJ9.Sl1qAid2pq6viD8pZUMIOw";
+  "add mapbox token here";
 const COMMON_MAP_STYLE = "mapbox://styles/midhunagsrt/cmknkihv1002001sdhxmmgsqh";
 const EXTRA_GEOJSON = {
   boundary: "data/boCHE_boundary.geojson",
@@ -629,6 +629,7 @@ function registerLegendForFullscreen(mapId, legendId) {
     });
   }
 }
+
 function restoreActiveLegend() {
   if (!FS_ACTIVE) return;
   const { mapId, legendEl } = FS_ACTIVE;
@@ -656,9 +657,11 @@ document.addEventListener("fullscreenchange", () => {
     FS_ACTIVE = { mapId: fsEl.id, legendEl };
   }
 });
+
 function sectionIndexByMapId(mapId) {
   return SECTIONS.findIndex((s) => s.mapId === mapId);
 }
+
 function initLegendObserver() {
   const mapToLegend = new Map(SECTIONS.map((s) => [s.mapId, s.legendId]));
   const ratios = new Map(SECTIONS.map((s) => [s.mapId, 0]));
@@ -842,7 +845,7 @@ async function activateVoiceForSection(section) {
     syncVoicePlayerUI();
     return;
   }
-  clearVoiceStartTimer(); // ✅ ADD (right before scheduling)
+  clearVoiceStartTimer();
 
 if (VOICE.pausedByYoutube) {
   syncVoicePlayerUI();
